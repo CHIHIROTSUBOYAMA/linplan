@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5DVGF39S');</script>
+<!-- End Google Tag Manager -->
+<title>WordPressとCloudflare、お店のHPはどっち？｜ Linplan</title>
+<link rel="canonical" href="https://linplan.jp/blog/wordpress-vs-cloudflare.html">
+<meta name="description" content="更新がお知らせやメニュー程度で、安全と速さを重視するならCloudflare、ブログをたくさん書くならWordPress。小さなお店のホームページ向けに、2つの違いと費用・安全性・注意点を、船橋のWeb制作者が専門用語をできるだけ使わずに解説します。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linplan">
+<meta property="og:title" content="WordPressとCloudflare、小さなお店のホームページはどっちで作る？">
+<meta property="og:description" content="更新がお知らせやメニュー程度で、安全と速さを重視するならCloudflare、ブログをたくさん書くならWordPress。小さなお店のホームページ向けに、2つの違いと費用・安全性・注意点を、船橋のWeb制作者が専門用語をできるだけ使わずに解説します。">
+<meta property="og:url" content="https://linplan.jp/blog/wordpress-vs-cloudflare.html">
+<meta property="og:image" content="https://linplan.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "WordPressとCloudflare、小さなお店のホームページはどっちで作る？",
+  "description": "更新がお知らせやメニュー程度で、安全と速さを重視するならCloudflare、ブログをたくさん書くならWordPress。小さなお店のホームページ向けに、2つの違いと費用・安全性・注意点を、船橋のWeb制作者が専門用語をできるだけ使わずに解説します。",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {"@type": "Person","name": "坪山ちひろ","url": "https://linplan.jp/about.html"},
+  "publisher": {"@type": "Organization","name": "Linplan"},
+  "mainEntityOfPage": "https://linplan.jp/blog/wordpress-vs-cloudflare.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"今のWordPressのサイトをCloudflareに移せますか？","acceptedAnswer":{"@type":"Answer","text":"移せます。文章や写真はそのまま引き継げますが、ページの作りは一部作り直しになります。ページのアドレス（URL）が変わる場合は、古いアドレスから新しいアドレスへの転送も設定します。"}},
+    {"@type":"Question","name":"Cloudflareにすると、検索で不利になりませんか？","acceptedAnswer":{"@type":"Answer","text":"Cloudflareだからという理由で不利になることはありません。表示が速いのはむしろプラスです。検索で大事なのは、使う仕組みよりも、ページの中身と書き方です。"}},
+    {"@type":"Question","name":"自分で更新できなくなりませんか？","acceptedAnswer":{"@type":"Answer","text":"お知らせやメニューなど、必要なところだけ直せる管理画面を付ければ、自分で更新できます。"}},
+    {"@type":"Question","name":"ドメインは今の会社との契約のままでいいですか？","acceptedAnswer":{"@type":"Answer","text":"多くの場合、契約はそのままで大丈夫です。ドメインを契約している会社の画面で、ネームサーバーの設定をCloudflareに向けます。切り替える前に、メールの設定も移してあるかを必ず確認してください。"}}
+  ]
+}
+</script>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/ZenKakuGothicNew-Regular.subset.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/ZenKakuGothicNew-Medium.subset.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/ZenKakuGothicNew-Bold.subset.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/KleeOne-Regular.subset.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/KleeOne-SemiBold.subset.woff2" crossorigin>
+<link rel="stylesheet" href="../base.css">
+<link rel="icon" href="../favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>@media(max-width:560px){.btn{white-space:normal}}</style>
+<style>
+/* ============================================================
+   BLOG 固有スタイル（V4スクラップブック準拠）
+   ============================================================ */
+.blog-hero{padding:72px 0 40px;text-align:center;position:relative}
+.blog-hero__kicker{font-family:var(--en);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600;margin:0 0 14px}
+.blog-hero__title{font-family:var(--hand);font-size:clamp(1.9rem,5vw,3rem);font-weight:600;line-height:1.4;margin:0 0 16px;color:var(--ink)}
+.blog-hero__lead{font-size:.98rem;line-height:2;color:var(--ink-soft);max-width:620px;margin:0 auto}
+
+/* カテゴリチップ */
+.blog-cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 8px}
+.blog-cat{font-size:.82rem;font-weight:600;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink-soft);text-decoration:none;transition:all .2s var(--ease);cursor:pointer}
+.blog-cat:hover,.blog-cat.is-active{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-deep)}
+
+/* 記事カード一覧 */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px;margin:44px 0 20px}
+.post-card{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s var(--ease);position:relative}
+.post-card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 34px rgba(44,39,34,.13)}
+.post-card__thumb{aspect-ratio:16/9;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:700;font-size:1.1rem;color:var(--orange-deep);position:relative;overflow:hidden}
+.post-card__thumb span{position:relative;z-index:1;padding:0 18px;text-align:center;line-height:1.4}
+.post-card__cat{position:absolute;top:12px;left:12px;z-index:2;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.post-card__body{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column}
+.post-card__title{font-size:1.04rem;font-weight:700;line-height:1.55;margin:0 0 10px}
+.post-card__excerpt{font-size:.84rem;color:var(--ink-soft);line-height:1.85;margin:0 0 16px;flex:1}
+.post-card__meta{font-family:var(--en);font-size:.74rem;color:var(--ink-faint);display:flex;gap:12px;align-items:center}
+
+/* ===== 記事本文ページ ===== */
+.post-wrap{max-width:760px;margin:0 auto;padding:0 28px}
+.post-breadcrumb{font-size:.78rem;color:var(--ink-faint);margin:116px 0 0;font-family:var(--en)}
+.post-breadcrumb a{color:var(--ink-soft);text-decoration:none}
+.post-breadcrumb a:hover{color:var(--orange-deep)}
+.post-head{padding:26px 0 24px;border-bottom:2px dashed var(--line);margin-bottom:34px}
+.post-head__cat{display:inline-block;font-size:.74rem;font-weight:700;padding:5px 13px;border-radius:999px;background:var(--orange-soft);color:var(--orange-deep);margin:0 0 16px}
+.post-head__title{font-family:var(--hand);font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:600;line-height:1.45;margin:0 0 18px;color:var(--ink)}
+.post-head__meta{font-family:var(--en);font-size:.78rem;color:var(--ink-faint);display:flex;gap:16px;flex-wrap:wrap}
+
+/* 目次 */
+.post-toc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 26px;margin:0 0 38px}
+.post-toc__ttl{font-family:var(--hand);font-weight:600;font-size:1rem;margin:0 0 12px;color:var(--ink)}
+.post-toc ol{margin:0;padding-left:1.3em}
+.post-toc li{font-size:.88rem;line-height:1.95;color:var(--ink-soft)}
+.post-toc a{color:var(--ink-soft);text-decoration:none}
+.post-toc a:hover{color:var(--orange-deep);text-decoration:underline}
+
+/* 本文 typography */
+.post-body{font-size:.97rem;line-height:2.05;color:var(--ink)}
+.post-body > p{margin:0 0 22px}
+.post-body h2{font-family:var(--hand);font-size:1.5rem;font-weight:600;line-height:1.5;margin:48px 0 18px;padding:0 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.post-body h3{font-size:1.16rem;font-weight:700;line-height:1.6;margin:34px 0 14px;color:var(--ink);scroll-margin-top:90px}
+.post-body h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--orange);border-radius:2px;margin-right:9px;transform:rotate(8deg)}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:1.4em}
+.post-body li{margin:0 0 9px;line-height:1.9}
+.post-body strong{font-weight:700;background:linear-gradient(transparent 62%,var(--yellow-soft) 62%)}
+.post-body a{color:var(--orange-deep);text-decoration:underline;text-underline-offset:3px}
+
+/* 結論ボックス（AEO最適化：冒頭の即答） */
+.post-answer{background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:0 6px 6px 0;padding:20px 24px;margin:0 0 34px}
+.post-answer__label{font-family:var(--en);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.post-answer p{margin:0;font-size:.96rem;line-height:1.95;font-weight:500}
+
+/* 表 */
+.post-table-wrap{overflow-x:auto;margin:0 0 26px}
+.post-body table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:440px}
+.post-body th,.post-body td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.post-body thead th{background:var(--ink);color:var(--paper);font-weight:600}
+.post-body tbody tr:nth-child(even){background:var(--paper)}
+
+/* 引用・補足 */
+.post-note{background:var(--orange-soft);border-radius:6px;padding:16px 20px;margin:0 0 26px;font-size:.88rem;line-height:1.9;color:var(--ink-soft)}
+.post-note strong{background:none}
+
+/* FAQ */
+.post-faq{margin:44px 0 0}
+.post-faq__ttl{font-family:var(--hand);font-size:1.5rem;font-weight:600;margin:0 0 20px}
+.post-faq__item{border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin:0 0 14px;background:var(--white)}
+.post-faq__q{font-weight:700;font-size:.96rem;margin:0 0 10px;padding-left:26px;position:relative}
+.post-faq__q::before{content:"Q";position:absolute;left:0;top:-2px;font-family:var(--en);font-weight:700;color:var(--orange-deep);background:var(--orange-soft);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.76rem}
+.post-faq__a{font-size:.88rem;line-height:1.9;color:var(--ink-soft);margin:0;padding-left:26px;position:relative}
+.post-faq__a::before{content:"A";position:absolute;left:0;top:-2px;font-family:var(--en);font-weight:700;color:var(--teal);background:var(--teal-soft);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.76rem}
+
+/* 著者 */
+.post-author{display:flex;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:44px 0 0}
+.post-author__avatar{width:56px;height:56px;border-radius:50%;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:700;color:var(--orange-deep);flex-shrink:0;font-size:1.2rem}
+.post-author__name{font-weight:700;font-size:.96rem;margin:0 0 5px}
+.post-author__bio{font-size:.82rem;color:var(--ink-soft);line-height:1.8;margin:0}
+
+/* 記事末CTA */
+.post-cta{text-align:center;background:var(--ink);border-radius:8px;padding:40px 28px;margin:48px 0 0;position:relative;overflow:hidden}
+.post-cta__ttl{font-family:var(--hand);font-size:1.4rem;font-weight:600;color:var(--paper);margin:0 0 12px}
+.post-cta__txt{font-size:.9rem;color:rgba(251,248,241,.78);line-height:1.9;margin:0 0 22px}
+
+/* 関連記事 */
+.post-related{margin:52px 0 0}
+.post-related__ttl{font-family:var(--hand);font-size:1.3rem;font-weight:600;margin:0 0 20px;text-align:center}
+
+@media(max-width:560px){
+  .blog-grid{grid-template-columns:1fr;gap:22px}
+  .post-body{font-size:.94rem}
+}
+</style>
+
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DVGF39S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- エントランスアニメーション（ローダー廃止：読み込み時に見出しをフェードアップ） -->
+<style>
+.site-nav{animation:lpEnterNav .65s var(--ease) both}.phero .eyebrow,.post-head__cat,.blog-hero__kicker{animation:lpEnter .7s var(--ease) both}
+.phero h1,.post-head__title,.blog-hero__title{animation:lpEnter .78s var(--ease) .12s both}
+.phero p,.post-head__meta,.blog-hero__lead{animation:lpEnter .78s var(--ease) .26s both}
+@keyframes lpEnter{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}@keyframes lpEnterNav{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.phero .eyebrow,.phero h1,.phero p,.post-head__cat,.post-head__title,.post-head__meta,.blog-hero__kicker,.blog-hero__title,.blog-hero__lead,.site-nav{animation:none}}
+</style>
+
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="site-nav__inner">
+    <a href="../" class="site-nav__logo" aria-label="Linplan ホーム"><span style="display:inline-flex;align-items:center;gap:4px;font-family:var(--hand);font-weight:600;font-size:1.5rem;color:var(--ink);letter-spacing:-.01em;line-height:1"><span style="display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:0 60% 0 60%;transform:rotate(8deg)"></span>Linplan<span style="color:var(--orange)">.</span></span></a>
+    <div class="site-nav__links">
+      <a href="../about.html">私について</a>
+      <a href="../services.html">サービス</a>
+      <a href="../ai-taisaku.html">AI対策</a>
+      <a href="../pricing.html">料金</a>
+      <a href="../works.html">制作実績</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="./">BLOG</a>
+      <a href="../contact.html" class="btn site-nav__cta">無料で相談！</a>
+    </div>
+    <button class="hamburger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <div class="mobile-menu__bar">
+    <button class="mobile-menu__close" aria-label="閉じる">×</button>
+  </div>
+  <a href="../about.html">私について</a>
+  <a href="../services.html">サービス</a>
+  <a href="../ai-taisaku.html">AI対策</a>
+  <a href="../pricing.html">料金</a>
+  <a href="../works.html">制作実績</a>
+  <a href="../faq.html">よくある質問</a>
+  <a href="./">BLOG</a>
+  <a href="../contact.html" class="btn site-nav__cta">無料で相談！</a>
+</div>
+
+
+<main>
+  <div class="post-wrap">
+    <nav class="post-breadcrumb"><a href="../">ホーム</a> ／ <a href="./">相談室</a> ／ WordPressとCloudflare</nav>
+  </div>
+
+  <article>
+   <div class="post-wrap">
+    <header class="post-head">
+      <span class="post-head__cat">選び方・比較</span>
+      <h1 class="post-head__title">WordPressとCloudflare、<br>小さなお店のホームページは<span style="display:inline-block">どっちで作る？</span></h1>
+      <div class="post-head__meta"><span>公開 <time datetime="2026-12-13">2026.12.13</time></span><span>更新 <time datetime="2026-12-13">2026.12.13</time></span><span>約6分で読めます</span><span>カテゴリ：選び方・比較</span></div>
+    </header>
+
+    <!-- AEO最適化：冒頭の即答ボックス -->
+    <div class="post-answer">
+      <p class="post-answer__label">先に結論</p>
+      <p>お店や小さな会社のホームページなら、更新はお知らせやメニュー程度で、<strong>安全と速さを重視したい場合はCloudflare</strong>、<strong>ブログを自分でたくさん書きたい場合はWordPress</strong>が向いています。</p>
+    </div>
+
+    <!-- 目次 -->
+    <nav class="post-toc">
+      <p class="post-toc__ttl">この記事でわかること</p>
+      <ol>
+        <li><a href="#a1">WordPressとCloudflareの違い</a></li>
+        <li><a href="#a2">Cloudflareにすると良いこと</a></li>
+        <li><a href="#a3">Cloudflareにするときに気をつけること</a></li>
+        <li><a href="#a4">WordPressとCloudflareの比較</a></li>
+        <li><a href="#a5">タイプ別のおすすめ</a></li>
+        <li><a href="#a6">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <div class="post-body">
+      <p>この記事では、ホームページの作り方の代表的な2つ、WordPress（ワードプレス）とCloudflare（クラウドフレア）の違いを、専門用語をできるだけ使わずに説明します。最後に、どちらを選べばいいかをタイプ別にまとめています。</p>
+
+      <h2 id="a1">WordPressとCloudflareの違い</h2>
+      <p>ひとことで言うと、WordPressは<strong>「注文が入るたびに料理を作るお店」</strong>、Cloudflareは<strong>「できあがったお弁当を届けるお店」</strong>です。</p>
+      <ul>
+        <li><strong>WordPress</strong>：見る人が来るたびに、サーバーの中でプログラムが動いてページを組み立てるのが基本です。管理画面から文章を直せて便利な反面、プログラムやログイン画面がインターネットに出ているため、そこが狙われる入口になります。</li>
+        <li><strong>Cloudflare</strong>：あらかじめ完成させたページを、世界中にある配送拠点から届けます。その場でページを組み立てる仕組みがないので、狙われる入口が少なくなります。</li>
+      </ul>
+      <p>Cloudflareは、サイトを速く安全に届けるサービスで知られる会社です。今はホームページそのものを置く場所としても使えます。</p>
+      <div class="post-note"><strong>この記事での「Cloudflare」の意味</strong><br>
+      WordPressのサイトの手前にCloudflareを置いて、速さや安全性を補う使い方もあります。この記事では、完成したページをCloudflareに置いて公開する作り方を「Cloudflare」と呼んで比べています。</div>
+
+      <h2 id="a2">Cloudflareにすると良いこと</h2>
+      <p>いちばん大きいのは、<strong>乗っ取りや改ざんの心配を減らせる</strong>ことです。</p>
+      <h3>1. 乗っ取り・改ざんされにくい</h3>
+      <p>WordPressの弱点のほとんどは、あとから機能を足す「プラグイン」で見つかっています。WordPressのセキュリティ会社<a href="https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/" target="_blank" rel="noopener">Patchstackの調査</a>では、2025年に見つかったWordPress関連の弱点は11,334件で、そのうち<strong>91%がプラグイン</strong>でした。</p>
+      <p>同じ調査では、特に激しく狙われた弱点の場合、公表から攻撃が始まるまでの時間は<strong>中央値で5時間</strong>だったと報告されています。気づいてから更新するのでは、間に合わないこともある速さです。</p>
+      <p>完成したページを届ける形なら、WordPress本体やプラグインの更新に追われることがありません。ただし、Cloudflareやドメインの管理画面のパスワードが漏れれば、書き換えられるおそれはあります。<strong>2段階認証は必ず設定しておきましょう</strong>。</p>
+      <h3>2. 表示が速い</h3>
+      <p>見る人の近くの拠点からページを届けるので、スマホでも待たされにくくなります。</p>
+      <h3>3. サーバー代がほとんどかからない</h3>
+      <p>Cloudflareの公式ドキュメントでは、完成したページや画像を届けるだけなら<strong>無料で、回数の制限もない</strong>と案内されています（<a href="https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/" target="_blank" rel="noopener">Cloudflare公式</a>）。小さなお店のサイトなら、サーバー代はほぼ0円です。</p>
+      <p>別にかかるのは、ドメイン代や、制作・更新を頼む費用です。予約の保存のようにプログラムを動かす部分には無料の上限があり、超えて使う場合は有料になります。</p>
+      <h3>4. 予約やお問い合わせの仕組みも作れる</h3>
+      <p>「Workers（ワーカーズ）」という機能で、ページと、予約を保存するような処理を1か所にまとめられます。お店に合わせて作れるぶん、<strong>開発の作業と、お客様の情報を守る設計が必要</strong>です。</p>
+
+      <h2 id="a3">Cloudflareにするときに気をつけること</h2>
+      <p>いちばん大事なのは、<strong>「文章をどうやって直すか」を先に決めておく</strong>ことです。</p>
+      <h3>1. 更新の方法を決めておく</h3>
+      <p>WordPressのような管理画面は、最初からは付いていません。方法は3つあります。</p>
+      <ul>
+        <li>制作会社に更新を頼む（保守契約）</li>
+        <li>お知らせ・メニュー・営業日など、必要なところだけ直せる簡単な管理画面を付けてもらう</li>
+        <li>やり方を教わって、自分で更新する</li>
+      </ul>
+      <h3>2. ドメインとメールの設定に注意する</h3>
+      <p>「example.com」のような<a href="www-ari-nashi.html">wwwなしのアドレス</a>で公開するには、ドメインの設定（ネームサーバー）をCloudflareに向ける必要があります（<a href="https://developers.cloudflare.com/pages/configuration/custom-domains/" target="_blank" rel="noopener">Cloudflare公式</a>）。</p>
+      <p>このとき、<strong>メールの設定も一緒に移さないと、メールが届かなくなる</strong>ことがあります。切り替える前に今の設定を洗い出す作業が必要なので、専門家に任せたいところです。</p>
+      <h3>3. ブログを毎日書く人には少し手間</h3>
+      <p>記事を頻繁に追加したい場合は、管理画面からすぐ投稿できるWordPressの方が楽です。</p>
+
+      <h2 id="a4">WordPressとCloudflareの比較</h2>
+      <p>安全と速さとサーバー代は、Cloudflareが有利です。自分での更新のしやすさは、WordPressが有利です。</p>
+      <div class="post-table-wrap">
+        <table>
+          <thead><tr><th>比べること</th><th>WordPress</th><th>Cloudflare</th></tr></thead>
+          <tbody>
+            <tr><td>仕組み</td><td>来るたびにページを組み立てる</td><td>完成したページを届ける</td></tr>
+            <tr><td>安全性</td><td>本体とプラグインの更新が欠かせない</td><td>狙われる入口が少ない</td></tr>
+            <tr><td>表示の速さ</td><td>サーバーや設定しだい</td><td>速くしやすい</td></tr>
+            <tr><td>サーバー代</td><td>レンタルサーバー代がかかる</td><td>小さなサイトならほぼ無料</td></tr>
+            <tr><td>自分での更新</td><td>管理画面から簡単</td><td>管理画面を用意すれば可能</td></tr>
+            <tr><td>予約・問い合わせ</td><td>プラグインで追加（弱点の入口が増えやすい）</td><td>お店に合わせて作れる（開発が必要）</td></tr>
+            <tr><td>向いている人</td><td>記事をよく自分で書く</td><td>更新は少なめ、安全と速さを重視</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="a5">タイプ別のおすすめ</h2>
+      <p>飲食店や美容室のように、更新がお知らせやメニュー程度のお店なら、Cloudflareがおすすめです。</p>
+      <h3>Cloudflareが向いている</h3>
+      <ul>
+        <li>飲食店・美容室・整骨院など、更新はお知らせやメニュー程度</li>
+        <li>ホームページの管理に時間をかけたくない</li>
+        <li>予約など、お店に合わせた仕組みを入れたい</li>
+      </ul>
+      <h3>WordPressが向いている</h3>
+      <ul>
+        <li>ブログやコラムを、週に何本も自分で書く</li>
+        <li>社内に更新の担当者がいて、管理画面に慣れている</li>
+      </ul>
+      <p><strong>今のWordPressで困っていなければ、急いで乗り換える必要はありません。</strong>ただし、本体とプラグインの更新は必ず続けてください。</p>
+      <p>デザインの自由度や制作費まで含めた違いは、<a href="wordpress-vs-original.html">WordPressとオリジナル制作の比較</a>でまとめています。</p>
+
+      <h2>まとめ</h2>
+      <p>更新が少ないお店のホームページは、Cloudflareで作れば、安全で速く、サーバー代もほとんどかかりません。そのかわり、<strong>「誰がどう更新するか」</strong>と<strong>「ドメインとメールの設定」</strong>を最初に決めておくことが大切です。</p>
+      <div class="post-note"><strong>Linplanの対応について</strong><br>
+      Linplanでは、Cloudflareでの<a href="../services.html">ホームページ制作</a>から、予約などの仕組みづくり、公開後の保守までまとめてお手伝いしています。WordPressからの乗り換えや、どちらにするか迷っている場合も、お気軽にご相談ください。</div>
+
+      <h3>参考資料</h3>
+      <ul>
+        <li><a href="https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/" target="_blank" rel="noopener">State of WordPress Security in 2026</a>（Patchstack・英語）</li>
+        <li><a href="https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/" target="_blank" rel="noopener">Static Assets: Billing and Limitations</a>（Cloudflare公式・英語）</li>
+        <li><a href="https://developers.cloudflare.com/pages/configuration/custom-domains/" target="_blank" rel="noopener">Custom domains</a>（Cloudflare公式・英語）</li>
+        <li><a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/" target="_blank" rel="noopener">Set up a primary zone (Full setup)</a>（Cloudflare公式・英語）</li>
+      </ul>
+      <p class="post-note">※2026年12月13日時点の情報です。料金や仕様は今後変わる可能性があります。</p>
+    </div>
+
+    <!-- FAQ -->
+    <section class="post-faq" id="a6">
+      <h2 class="post-faq__ttl">よくある質問</h2>
+      <div class="post-faq__item">
+        <p class="post-faq__q">今のWordPressのサイトをCloudflareに移せますか？</p>
+        <p class="post-faq__a">移せます。文章や写真はそのまま引き継げますが、ページの作りは一部作り直しになります。ページのアドレス（URL）が変わる場合は、古いアドレスから新しいアドレスへの転送も設定します。</p>
+      </div>
+      <div class="post-faq__item">
+        <p class="post-faq__q">Cloudflareにすると、検索で不利になりませんか？</p>
+        <p class="post-faq__a">Cloudflareだからという理由で不利になることはありません。表示が速いのはむしろプラスです。検索で大事なのは、使う仕組みよりも、ページの中身と書き方です。</p>
+      </div>
+      <div class="post-faq__item">
+        <p class="post-faq__q">自分で更新できなくなりませんか？</p>
+        <p class="post-faq__a">お知らせやメニューなど、必要なところだけ直せる管理画面を付ければ、自分で更新できます。</p>
+      </div>
+      <div class="post-faq__item">
+        <p class="post-faq__q">ドメインは今の会社との契約のままでいいですか？</p>
+        <p class="post-faq__a">多くの場合、契約はそのままで大丈夫です。ドメインを契約している会社の画面で、ネームサーバーの設定をCloudflareに向けます。切り替える前に、メールの設定も移してあるかを必ず確認してください。</p>
+      </div>
+    </section>
+
+    <!-- 著者 -->
+    <div class="post-author">
+      <div class="post-author__avatar">坪</div>
+      <div>
+        <p class="post-author__name">坪山ちひろ｜Linplan代表</p>
+        <p class="post-author__bio">千葉県船橋市を拠点に、中小企業・店舗向けの Web・アプリ・AI を、企画から運用までひとりで一気通貫で手がけています。<a href="../about.html">プロフィールを見る →</a></p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="post-cta">
+      <p class="post-cta__ttl">どちらが合うか、一緒に考えませんか</p>
+      <p class="post-cta__txt">更新の頻度や目的をうかがって、お店に合う作り方をご提案します。<br>船橋市内・近隣の方には直接お伺いします。無料相談からお気軽にどうぞ。</p>
+      <a href="../contact.html" class="btn btn--primary">無料で相談する</a>
+    </div>
+
+    <!-- 関連記事 -->
+    <section class="post-related">
+      <h2 class="post-related__ttl">あわせて読みたい</h2>
+      <div class="blog-grid">
+        <a href="wordpress-vs-original.html" class="post-card">
+          <div class="post-card__thumb"><span class="post-card__cat">選び方・比較</span><span>WordPressとオリジナル</span></div>
+          <div class="post-card__body"><h3 class="post-card__title">WordPressとオリジナル制作、中小企業はどちらを選ぶべき？</h3><div class="post-card__meta"><span>2026.06.13</span><span>約8分</span></div></div>
+        </a>
+        <a href="www-ari-nashi.html" class="post-card">
+          <div class="post-card__thumb"><span class="post-card__cat">しくみ・基礎</span><span>wwwあり・なし</span></div>
+          <div class="post-card__body"><h3 class="post-card__title">wwwあり・なしの違いとは？ホームページのURLはどっちがいい？決め方と設定</h3><div class="post-card__meta"><span>2026.11.03</span><span>約6分</span></div></div>
+        </a>
+        <a href="how-a-website-loads.html" class="post-card">
+          <div class="post-card__thumb"><span class="post-card__cat">しくみ・基礎</span><span>表示される仕組み</span></div>
+          <div class="post-card__body"><h3 class="post-card__title">ホームページが表示されるまでの仕組み【漫画の台詞で学ぶDNSとキャッシュ】</h3><div class="post-card__meta"><span>2026.09.26</span><span>約7分</span></div></div>
+        </a>
+      </div>
+    </section>
+   </div>
+  </article>
+</main>
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="site-footer__logo"><span style="display:inline-flex;align-items:center;gap:4px;font-family:var(--hand);font-weight:600;font-size:1.5rem;color:var(--ink);letter-spacing:-.01em;line-height:1"><span style="display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:0 60% 0 60%;transform:rotate(8deg)"></span>Linplan<span style="color:var(--orange)">.</span></span></div>
+  <div class="site-footer__tag">AIから選ばれるサイト作りを。</div>
+  <nav class="site-footer__nav">
+    <a href="../about.html">私について</a>
+    <a href="../services.html">サービス</a>
+    <a href="../ai-taisaku.html">AI対策</a>
+    <a href="../pricing.html">料金</a>
+    <a href="../works.html">制作実績</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="./">相談室</a>
+    <a href="../contact.html">お問い合わせ</a>
+    <a href="../aeo-geo.html">AEO・GEO対応とは</a>
+    <a href="../">船橋のホームページ制作</a>
+    <a href="../area/funabashi.html">対応エリア・対面サポート</a>
+    <a href="../privacy.html">プライバシーポリシー</a>
+    <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+    <a href="https://www.instagram.com/linplan.wb/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <div class="site-footer__meta">千葉県船橋市を拠点に全国対応（打ち合わせはオンラインで完結） ／ c.tsuboyama@linplan.jp</div>
+  <div class="site-footer__copy">© 2026 Linplan — Web・アプリ・AI、ひとりで一気通貫。</div>
+</footer>
+
+
+
+
+<script>
+/* Linplan サイト共通スクリプト（軽量・依存なし） */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    /* ---- nav scroll state ---- */
+    var nav = document.querySelector('.site-nav');
+    function onScroll() {
+      if (!nav) return;
+      if (window.scrollY > 30) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---- mobile menu ---- */
+    var ham = document.querySelector('.hamburger');
+    var menu = document.querySelector('.mobile-menu');
+    var close = document.querySelector('.mobile-menu__close');
+    if (ham && menu) {
+      function closeMenu(){ menu.classList.remove('open'); ham.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+      function openMenu(){ menu.classList.add('open'); ham.classList.add('open'); ham.setAttribute('aria-expanded','true'); }
+      ham.addEventListener('click', function () { (menu.classList.contains('open') ? closeMenu : openMenu)(); });
+      if (close) close.addEventListener('click', closeMenu);
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    }
+
+    /* ---- scroll reveal ---- */
+    var revs = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revs.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      revs.forEach(function (el) { io.observe(el); });
+    } else {
+      revs.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    /* ---- FAQ accordion ---- */
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      var q = item.querySelector('.faq-q');
+      var a = item.querySelector('.faq-a');
+      if (!q || !a) return;
+      q.addEventListener('click', function () {
+        var isOpen = item.classList.contains('open');
+        item.classList.toggle('open');
+        a.style.maxHeight = isOpen ? null : a.scrollHeight + 'px';
+      });
+    });
+  });
+})();
+
+</script>
+<script>(function(){document.querySelectorAll('.polaroid__shot,.browser__shot').forEach(function(s){if(!s.querySelector('.scroll-hint')){var h=document.createElement('span');h.className='scroll-hint';h.textContent='⇅ スクロール';s.appendChild(h);}s.addEventListener('scroll',function(){if(s.scrollTop>4)s.classList.add('scrolled');else s.classList.remove('scrolled');},{passive:true});});})();</script>
+
+
+<script src="../theme.js"></script>
+</body>
+</html>
