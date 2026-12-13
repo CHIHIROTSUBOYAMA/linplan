@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://linplan.jp/blog/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -195,6 +195,18 @@
   <url>
     <loc>https://linplan.jp/blog/www-ari-nashi.html</loc>
     <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://linplan.jp/blog/wordpress-vs-cloudflare.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://linplan.jp/blog/what-is-jev.html</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
