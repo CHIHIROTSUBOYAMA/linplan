@@ -203,13 +203,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   transition: background .35s var(--ease), box-shadow .35s var(--ease),
     opacity .65s var(--ease), translate .65s var(--ease);
 }
-.lnhero__kicker,.lnhero__title,.lnhero__sub,.lnhero__price,.lnhero__actions,.lnhero__art,.about-me .profile{
+.lnhero__kicker,.lnhero__title,.lnhero__sub,.lnhero__price,.lnhero__rank,.lnhero__actions,.lnhero__art,.about-me .profile{
   transition: opacity .72s var(--ease), translate .72s var(--ease);
 }
 .lnhero__kicker  { transition-delay: .12s; }
 .lnhero__title   { transition-delay: .26s; }
 .lnhero__sub     { transition-delay: .42s; }
-.lnhero__price   { transition-delay: .50s; }
+.lnhero__price,
+.lnhero__rank    { transition-delay: .50s; }
 .lnhero__actions { transition-delay: .56s; }
 .lnhero__art     { transition-delay: .48s; }
 .about-me .profile { transition-delay: .68s; }
@@ -220,20 +221,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .lnhero.anim .lnhero__title,
 .lnhero.anim .lnhero__sub,
 .lnhero.anim .lnhero__price,
+.lnhero.anim .lnhero__rank,
 .lnhero.anim .lnhero__actions { opacity: 0; translate: 0 24px; }
 .lnhero.anim .lnhero__art { opacity: 0; translate: 0 18px; }
 .about-me.anim .profile { opacity: 0; translate: 0 24px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lnhero__kicker,.lnhero__title,.lnhero__sub,.lnhero__price,.lnhero__actions,.lnhero__art,.about-me .profile{ transition: none; }
+  .lnhero__kicker,.lnhero__title,.lnhero__sub,.lnhero__price,.lnhero__actions,.lnhero__art,.about-me .profile,.lnhero__rank{ transition: none; }
   .site-nav{ transition: background .35s var(--ease), box-shadow .35s var(--ease); }
   .site-nav.anim{ opacity: 1; translate: none; }
   .lnhero.anim .lnhero__kicker,.lnhero.anim .lnhero__title,.lnhero.anim .lnhero__sub,
-  .lnhero.anim .lnhero__price,.lnhero.anim .lnhero__actions,.lnhero.anim .lnhero__art,.about-me.anim .profile{ opacity: 1; translate: none; }
+  .lnhero.anim .lnhero__price,.lnhero.anim .lnhero__rank,.lnhero.anim .lnhero__actions,.lnhero.anim .lnhero__art,.about-me.anim .profile{ opacity: 1; translate: none; }
 }
 /* 月額入口バッジ（ヒーロー） */
 .lnhero__price{margin-top:16px;font-size:.9rem;color:var(--ink-soft);}
 .lnhero__price .hand{display:inline-block;font-family:var(--hand);font-weight:600;font-size:1.05rem;color:var(--orange-deep);background:linear-gradient(transparent 64%,rgba(194,74,51,.14) 64%);padding:0 2px;}
+/* 検索順位（ヒーロー。#results の成果欄へ） */
+.lnhero__rank{margin-top:8px;font-size:.9rem;line-height:1.7;color:var(--ink-soft);}
+.lnhero__rank a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;}
+.lnhero__rank span,.lnhero__rank small{white-space:nowrap;}
+.lnhero__rank b{color:var(--orange-deep);}
+#results{scroll-margin-top:130px;}
+@media(max-width:560px){.lnhero__rank{font-size:.84rem}}
 @media(max-width:560px){.lnhero__price{font-size:.84rem}.lnhero__price .hand{font-size:.98rem}}
 </style>
 <link rel="stylesheet" href="theme.css">
@@ -243,7 +252,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DVGF39S"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<noscript><style>.site-nav.anim{opacity:1;translate:none}.lnhero.anim .lnhero__kicker,.lnhero.anim .lnhero__title,.lnhero.anim .lnhero__sub,.lnhero.anim .lnhero__price,.lnhero.anim .lnhero__actions,.lnhero.anim .lnhero__art,.about-me.anim .profile{opacity:1;translate:none}</style></noscript>
+<noscript><style>.site-nav.anim{opacity:1;translate:none}.lnhero.anim .lnhero__kicker,.lnhero.anim .lnhero__title,.lnhero.anim .lnhero__sub,.lnhero.anim .lnhero__price,.lnhero.anim .lnhero__rank,.lnhero.anim .lnhero__actions,.lnhero.anim .lnhero__art,.about-me.anim .profile{opacity:1;translate:none}</style></noscript>
 <script>
 /* エントランス：読み込み時にナビ＋ヒーローをフェード表示（ローダー廃止） */
 (function(){
@@ -297,6 +306,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1 class="lnhero__title">AIから選ばれる<br>サイト作りを。</h1>
       <p class="lnhero__sub">お店の想いをじっくり聞いて、「らしさ」のあるサイトに。<br>公開してからも、長くいっしょに育てていきましょう。<br>AIに引用されやすいサイトを、<br>エンジニアの目で中身から設計します。</p>
       <p class="lnhero__price"><span class="hand">初期費用 0円〜・月額 9,900円〜</span> ではじめられます</p>
+      <p class="lnhero__rank"><a href="#results">Google検索<span>「船橋 ホームページ AI対策」で<b>1位</b></span><small>（2026年12月22日確認）</small></a></p>
       <div class="lnhero__actions">
         <a href="pricing.html" class="btn btn--outline">料金を見る</a>
         <a href="works.html" class="btn btn--outline">制作実績を見る</a>
@@ -621,13 +631,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="works-group reveal">
-      <div class="works-group__head"><h3>Own Site｜自社サイトでの成果</h3><p>このサイトも、お客様に提供するのと同じ方法で作り、運用しています。<br>自社サイトで実際に出た結果です。</p></div>
+      <div class="works-group__head" id="results"><h3>Own Site｜自社サイトでの成果</h3><p>このサイトも、お客様に提供するのと同じ方法で作り、運用しています。<br>自社サイトで実際に出た結果です。</p></div>
       <div class="results">
-        <div class="results__item"><div class="results__num">1位</div><div><h4 class="results__title">Google検索「船橋 ホームページ AI対策」で1位</h4><p class="results__text">通常の検索結果（広告を除く）の一番上に、Linplanのサービス紹介ページが表示されました。</p></div></div>
-        <div class="results__item"><div class="results__num">1社目</div><div><h4 class="results__title">GoogleのAIによる概要で、最初に紹介</h4><p class="results__text">同じ検索で、GoogleのAIが「船橋でAI検索対策に対応している会社」の1社目としてLinplanを挙げました。</p></div></div>
+        <div class="results__item"><div class="results__num">1位</div><div><h4 class="results__title">Google検索「船橋 ホームページ AI対策」で1位</h4><p class="results__text">通常の検索結果（広告とAIによる概要を除く）で、Linplanのページが1番目と2番目に続けて表示されました。</p></div></div>
+        <div class="results__item"><div class="results__num">2位</div><div><h4 class="results__title">Google検索「船橋 ホームページ制作」で2位</h4><p class="results__text">通常の検索結果（広告とAIによる概要を除く）で、Linplanのトップページが2番目に表示されました。</p></div></div>
+        <div class="results__item"><div class="results__num">1社目</div><div><h4 class="results__title">GoogleのAIによる概要で、最初に紹介</h4><p class="results__text">「船橋 ホームページ AI対策」の検索で、GoogleのAIが、船橋市周辺でAI対策を頼める先の1社目としてLinplanを挙げました。</p></div></div>
         <div class="results__item"><div class="results__num">毎朝</div><div><h4 class="results__title">インスタに投稿するだけで、ホームページが更新</h4><p class="results__text">Instagramの最新投稿を、毎朝6時にこのサイトへ自動で反映する仕組みを自作し、運用しています。投稿をもとにAIでブログ記事の下書きも作れます（1記事あたり約5円）。<a href="blog/instagram-auto-update-homepage.html">仕組みの解説 →</a></p></div></div>
       </div>
-      <p class="results__note">※ 1位・1社目は、2026年11月7日にGoogleのシークレットウィンドウで確認した結果です。検索順位やAIの回答は、日時・地域・端末によって変わります。同じ結果をお約束するものではありません。</p>
+      <p class="results__note">※ 1位・2位・1社目は、2026年12月22日に船橋市内のパソコンから、Googleで確認した結果です。検索順位やAIの回答は、日時・地域・端末によって変わります。同じ結果をお約束するものではありません。</p>
     </div>
 
     <div class="works-group reveal">
