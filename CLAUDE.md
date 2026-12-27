@@ -64,7 +64,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `tokushoho.html` | 特定商取引法に基づく表記（販売事業者・価格・支払・契約期間・解約条件などの法定表記） |
 | `area/funabashi.html` | 地域ページ（船橋市内の対面サポート・対応エリア）。**共有ファイルは blog と同じく `../` 参照** |
 | `blog/index.html` | 相談室（ブログ一覧）— 公開記事カード＋「近日公開」プレースホルダー |
-| `blog/hp-cost-2026.html` | ブログ記事「ホームページ制作費の相場は？【2026年版・中小企業向け】」 |
+| `blog/hp-cost-2026.html` | ブログ記事「個人事業主のホームページ作成費用はいくら？相場・維持費・補助金」 |
 | `blog/how-to-order-website.html` | ブログ記事（ホームページ発注の進め方） |
 | `blog/aeo-vs-seo.html` | ブログ記事（AEO と SEO の違い） |
 | `blog/wordpress-vs-original.html` | ブログ記事（WordPress と独自制作の比較） |
