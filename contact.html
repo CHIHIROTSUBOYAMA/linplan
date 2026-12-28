@@ -283,6 +283,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         localStorage.removeItem('Linplan_worries');
       }
+      /* estimate.html（料金シミュレーター）の結果を引き継ぐ */
+      var est = localStorage.getItem('Linplan_estimate');
+      if (est) {
+        var m2 = document.getElementById('message');
+        if (m2) m2.value = est + '\n' + m2.value;
+        localStorage.removeItem('Linplan_estimate');
+      }
     } catch (e) {}
     var form = document.getElementById('contactForm');
     if (form) form.addEventListener('submit', function (e) {

@@ -25,7 +25,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 外部依存
 
-- **共有ローカルファイル（全 19 ページが相対パスで読込）** — 新規ページ追加時は必ず 3 つとも入れる（＋下記 Web フォントの preload 5 行セット）：
+- **共有ローカルファイル（全 20 ページが相対パスで読込）** — 新規ページ追加時は必ず 3 つとも入れる（＋下記 Web フォントの preload 5 行セット）：
   - `base.css` … 共通コンポーネント CSS ライブラリ（ルートは `base.css`、blog / area は `../base.css`）。**インライン `<style>` より前、`theme.css` より前**に置く。
   - `theme.css` … DS スキン。**`<head>` 内・インライン `<style>` と `base.css` の後・`</head>` の前**（最後に読込して上書きする設計）。ルートは `theme.css`、blog / area は `../theme.css`。
   - `theme.js` … 共通ナビ用スクリプト（スクロールで `.site-nav` に `.past-hero` を付与、現在ページ表示、**FAQ アコーディオンのキーボード操作対応**＝`.faq-q` に `role="button"`/`tabindex` を付与し Enter/Space で開閉）。`</body>` 直前。ルートは `theme.js`、blog / area は `../theme.js`。
@@ -43,13 +43,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
     **漏れの検出方法**（目視に頼らない）：ローカルサーバーを立てて、全ページを iframe で読み込み → 各テキストノードと `::before`/`::after` の computed `font-family` が `Klee One` 始まりのものだけ文字を収集 → 各文字を canvas に「Klee One → Zen Kaku」と「Zen Kaku のみ」の2通りで描画し、**ピクセルが完全一致したらフォールバック＝サブセット漏れ**と判定する。全角文字は幅が同じなので `measureText` の幅比較では判定できない。
 
     **`✓`（U+2713）だけは直せない** — `tools/klee-chars.txt` に記載済みだが Klee One の元フォントにグリフが無いため、サブセットに入らず常に Zen Kaku で描画される（`pricing.html` の `.choice li::before` 等）。記号なので見た目の実害はない。
-- **Google Tag Manager（GTM）** — 全 19 ページの `<head>`（viewport 直後）に計測スニペット、`<body>` 直後に noscript 版を設置。コンテナ ID は `GTM-5DVGF39S`。**新規ページを追加するときは、この 2 スニペットを必ず同じ位置に入れる**（入れ忘れると計測が欠落する）。
-- **メインランドマーク（`<main>`）** — 全 19 ページとも、本文を `<main>` で囲む（モバイルメニュー閉じ `</div>` の直後に `<main>`、`<footer class="site-footer">` の直前に `</main>`）。ナビ（`.site-nav`）・モバイルメニュー・フッターは `<main>` の**外**に置く（ランドマークを入れ子にしない）。**新規ページ追加時も必ず入れる**（無いと Lighthouse の「Document does not have a main landmark」で減点される）。`<main>` はブロック要素なので見た目は変わらない。
+- **Google Tag Manager（GTM）** — 全 20 ページの `<head>`（viewport 直後）に計測スニペット、`<body>` 直後に noscript 版を設置。コンテナ ID は `GTM-5DVGF39S`。**新規ページを追加するときは、この 2 スニペットを必ず同じ位置に入れる**（入れ忘れると計測が欠落する）。
+- **メインランドマーク（`<main>`）** — 全 20 ページとも、本文を `<main>` で囲む（モバイルメニュー閉じ `</div>` の直後に `<main>`、`<footer class="site-footer">` の直前に `</main>`）。ナビ（`.site-nav`）・モバイルメニュー・フッターは `<main>` の**外**に置く（ランドマークを入れ子にしない）。**新規ページ追加時も必ず入れる**（無いと Lighthouse の「Document does not have a main landmark」で減点される）。`<main>` はブロック要素なので見た目は変わらない。
 - GSAP / SplitType / ScrollTrigger などの外部ライブラリは **使用しない**（旧 `css/` `js/vendor/` は撤去済み。リビールは自前の `IntersectionObserver` で実装）。
 - **連絡先メールは `c.tsuboyama@linplan.jp` で統一**（JSON-LD・特商法・プライバシーポリシー・フッター・mailto すべて）。個人 Gmail を使うのは Formspree の通知先だけ。**新規ページ・記事でも Gmail を書かない**。
 - **公開対象からの除外は `_config.yml` の `exclude`**（GitHub Pages＝Jekyll はフロントマターのない `.md` などもそのまま配信するため、`CLAUDE.md` と `tools` を外している）。公開したくないファイルをリポジトリ直下に置くときはここに追記する。`.` で始まるフォルダ（`.claude/` `.github/`）はもともと配信されない。
 
-## ページ一覧（19 ページ ＋ 404.html）
+## ページ一覧（20 ページ ＋ 404.html）
 
 | ファイル | 役割 |
 |---|---|
@@ -60,6 +60,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `ai-taisaku.html` | 船橋のAI対策（既存サイトにも頼めるAI対策サービス。料金：診断無料／3万・7万・12万円〜）。`aeo-geo.html`＝標準で入っている設計の説明と相互リンク |
 | `works.html` | 制作実績ギャラリー（現在の掲載は Original Products / Sample Works｜見本サイト の 2 グループ。Practice Works は非掲載） |
 | `pricing.html` | 料金プラン |
+| `estimate.html` | 料金シミュレーター（予算から／やりたい内容から）。入口は `pricing.html` のボタン |
 | `faq.html` | よくあるご質問 |
 | `contact.html` | お問い合わせフォームページ |
 | `privacy.html` | プライバシーポリシー |
@@ -177,6 +178,11 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 
 新しいプラン導線を足すときは **`#plan=` の値が `contact.html` の `<select id="plan">` の `<option value>` に必ず存在すること**を確認する（存在しないと `sel.value` が空になり、プラン未選択で着地する。`monthly-premium` が実際にこれで抜けていた）。同様に `#service=` の値は `input[name=topic]` の `value`（`web` / `app` / `ai` / `renewal` / `other`）と一致させる。
 
+## 料金シミュレーター（estimate.html）
+
+- 金額は **`pricing.html` に載せているものだけ**を使う（末尾スクリプトの `ONCE` / `MONTH` / `AI` / `INSTA_START`、すべて税別）。**料金・ページ数・含まれる内容を変えたら `estimate.html` も必ず直す**。協業先がお客様に出す金額と比べられてしまうため、公開していない単価は書かず「別途お見積もり」と表示する。
+- 「この内容で相談する」は `contact.html#plan=…` に飛び、結果の文章を `localStorage` の `Linplan_estimate` で渡して本文に入れる（読んだら消す）。プランの `id` は `contact.html` の `<option value>` と一致させる。
+
 ## Instagram「最新のお知らせ」（GitHub Actions で自動更新）
 
 `works.html`（制作実績）の Works セクションの後・CTA の前、`<!-- INSTA:START -->` 〜 `<!-- INSTA:END -->` の間は **`.github/workflows/instagram-feed.yml` が毎日 6:00 JST に自動で書き換える**（手で編集しない）。`.github/scripts/instagram-build.mjs` が Instagram Graph API から最新 6 件を取得し、画像を `insta/*.jpg`（＋`insta/posts.json`）に保存してカード HTML を生成、変化があった日だけ bot が main にコミットする。**ローカル作業前は必ず pull**（しないとコンフリクトする）。
@@ -264,7 +270,7 @@ Works の先頭（`works.html` / `index.html`）に、自社サイトで出た�
 ## SEO / sitemap
 
 - `sitemap.xml` / `robots.txt` はリポジトリルートに配置。新規ページ追加・削除時は `sitemap.xml` の `<urlset>` も更新する。ベース URL は `https://linplan.jp/`。
-- 全 19 ページの `<head>`（`<title>` 直後）に **OGP / Twitter Card / canonical** メタを設置済み。`og:image` / `twitter:image` は `https://linplan.jp/images/ogp.png`（絶対 URL）、`og:url` / canonical はページごとの絶対 URL。**新規ページ追加時は同じ一式を入れる**（`og:title` / `og:description` / URL をそのページ用に差し替える）。
+- 全 20 ページの `<head>`（`<title>` 直後）に **OGP / Twitter Card / canonical** メタを設置済み。`og:image` / `twitter:image` は `https://linplan.jp/images/ogp.png`（絶対 URL）、`og:url` / canonical はページごとの絶対 URL。**新規ページ追加時は同じ一式を入れる**（`og:title` / `og:description` / URL をそのページ用に差し替える）。
 - JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×6＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
 - `<title>` は **全角 30〜32 文字以内**に収める（Google の検索結果でそれ以上は「…」で切られる）。サフィックスの `｜ Linplan` が 9 文字ぶんを占めるので、本文側は 20 文字強が上限。`og:title` と JSON-LD の `headline` は SERP で切られないので、`<h1>` と同じフル表記のままでよい（`<title>` だけ短くする）。
 

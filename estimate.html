@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5DVGF39S');</script>
+<!-- End Google Tag Manager -->
+<title>ホームページ制作の料金シミュレーター【Linplan】</title>
+<link rel="canonical" href="https://linplan.jp/estimate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linplan">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ホームページ制作の料金シミュレーター【Linplan】">
+<meta property="og:description" content="ホームページ制作の料金をその場で試算できます。ご予算から作れる内容を見る方法と、必要なページや機能から金額を見る方法の2通り。買い切りと月額を並べて比べられます。お名前やメールアドレスの入力は不要です。">
+<meta property="og:url" content="https://linplan.jp/estimate.html">
+<meta property="og:image" content="https://linplan.jp/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ホームページ制作の料金シミュレーター【Linplan】">
+<meta name="twitter:description" content="ホームページ制作の料金をその場で試算できます。ご予算から作れる内容を見る方法と、必要なページや機能から金額を見る方法の2通り。買い切りと月額を並べて比べられます。お名前やメールアドレスの入力は不要です。">
+<meta name="twitter:image" content="https://linplan.jp/images/ogp.png">
+<meta name="description" content="ホームページ制作の料金をその場で試算できます。ご予算から作れる内容を見る方法と、必要なページや機能から金額を見る方法の2通り。買い切りと月額を並べて比べられます。お名前やメールアドレスの入力は不要です。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://linplan.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "料金プラン", "item": "https://linplan.jp/pricing.html" },
+    { "@type": "ListItem", "position": 3, "name": "料金シミュレーター", "item": "https://linplan.jp/estimate.html" }
+  ]
+}
+</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Regular.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Medium.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Bold.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-Regular.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-SemiBold.core.woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<style>
+/* estimate 固有 — 料金シミュレーター */
+.est button, .est-modes button, .est-bar button { font-family: var(--font); }
+.est { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; }
+.est > *, .est-sheet > * { min-width: 0; }
+.est [hidden] { display: none; }
+.est-modes { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 40px; }
+.est-modes button { padding: 20px 24px; background: none; border: 0; text-align: left; color: var(--ink); cursor: pointer; }
+.est-modes button + button { border-left: 1px dashed var(--border-strong); }
+.est-modes b { display: block; font-family: var(--hand); font-weight: 600; font-size: 1.25rem; line-height: 1.5; }
+.est-modes span { display: block; font-size: .85rem; color: var(--ink-soft); line-height: 1.6; }
+.est-modes [aria-pressed=true] { background: var(--orange); color: var(--on-accent); }
+.est-modes [aria-pressed=true] span { color: inherit; }
+.est :focus-visible, .est-modes :focus-visible, .est-bar :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.est .chips input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+.est-block { padding-bottom: 32px; }
+.est-block h2, .est-sheet h2 { font-family: var(--hand); font-weight: 600; font-size: 1.2rem; line-height: 1.6; }
+.est-hint { font-size: .85rem; color: var(--ink-soft); line-height: 1.7; }
+.est .chips { margin-top: 12px; }
+.est .chips label { position: relative; }
+.est-money { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+.est-money input { width: 7em; font: 700 1.8rem/1.4 var(--en); color: var(--ink); text-align: right; background: none; border: 0; border-bottom: 2px solid var(--ink); padding: 2px 8px; }
+.est input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); }
+.est-step { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: .92rem; }
+.est-step button { width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--paper); font-size: 1.2rem; color: var(--ink); cursor: pointer; }
+.est-step output { min-width: 2em; text-align: center; font-weight: 700; }
+.est-sheet { position: sticky; top: 104px; max-height: calc(100vh - 124px); overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 24px 26px; }
+.est-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 16px; }
+.est-tabs button { padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: var(--paper); text-align: left; color: var(--ink); cursor: pointer; }
+.est-tabs span, .est-tabs small { display: block; font-size: .8rem; line-height: 1.5; }
+.est-tabs b { display: block; font: 700 1.25rem/1.4 var(--en); white-space: nowrap; }
+.est-tabs [aria-pressed=true] { background: var(--orange); border-color: var(--orange); color: var(--on-accent); }
+.est-tabs--one { grid-template-columns: 1fr; }
+.est-msg { font-size: .9rem; line-height: 1.8; margin-bottom: 14px; }
+.est-sheet h3 { font-size: .9rem; font-weight: 700; margin: 16px 0 4px; }
+.est-sheet ul { list-style: none; }
+.est-sheet li, .est-row { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--border-strong); font-size: .88rem; line-height: 1.6; }
+.est-sheet li span:last-child:not(:first-child), .est-row span:last-child { flex: none; color: var(--ink-soft); }
+.est-yr { font-size: .85rem; margin-top: 8px; }
+.est-yr div { display: flex; justify-content: space-between; gap: 10px; }
+.est-yr i { display: block; height: 10px; margin-top: 3px; background: var(--border-strong); }
+.est-yr.is-on i { background: var(--orange); }
+.est-note { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 12px; }
+.est-go { position: sticky; bottom: 0; margin-top: 18px; padding: 8px 0; background: var(--bg-surface); }
+.est-act { display: grid; gap: 4px; }
+.est-go .btn { width: 100%; justify-content: center; }
+.est-act button { min-height: 44px; background: none; border: 0; font-size: .9rem; color: var(--orange-deep); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.est-act textarea { width: 100%; height: 160px; font-size: 16px; }
+.est-reset { min-height: 44px; background: none; border: 0; color: var(--ink-soft); font-size: .85rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.est-bar { display: none; }
+@media (max-width: 900px) {
+  .est { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .est-sheet { position: static; max-height: none; scroll-margin-top: 90px; }
+  .est-bar.is-on { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: fixed; inset: auto 0 0; z-index: 50; padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg-surface); border-top: 1px solid var(--border-strong); }
+  .est-bar span { display: block; font-size: .78rem; color: var(--ink-soft); line-height: 1.4; }
+  .est-bar b { font: 700 1.15rem/1.4 var(--en); }
+  .est-bar button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--orange); color: var(--on-accent); font-weight: 700; white-space: nowrap; }
+}
+@media (max-width: 560px) { .est-modes button { padding: 16px 12px; } .est-modes b { font-size: 1.05rem; } .est-sheet { padding: 20px 16px; } }
+@media print { .est-bar, .est-go, .est-act { display: none !important; } .est-sheet { position: static; max-height: none; } }
+</style>
+<link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@media(max-width:560px){br.dt{display:none}.phero h1{font-size:1.6rem;line-height:1.5;letter-spacing:0}.phero p{font-size:.95rem}}</style>
+<style>@media(max-width:560px){.btn{white-space:normal}}</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DVGF39S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- エントランスアニメーション（ローダー廃止：読み込み時に見出しをフェードアップ） -->
+<style>
+.site-nav{animation:lpEnterNav .65s var(--ease) both}.phero .eyebrow,.post-head__cat,.blog-hero__kicker{animation:lpEnter .7s var(--ease) both}
+.phero h1,.post-head__title,.blog-hero__title{animation:lpEnter .78s var(--ease) .12s both}
+.phero p,.post-head__meta,.blog-hero__lead{animation:lpEnter .78s var(--ease) .26s both}
+@keyframes lpEnter{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}@keyframes lpEnterNav{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.phero .eyebrow,.phero h1,.phero p,.post-head__cat,.post-head__title,.post-head__meta,.blog-hero__kicker,.blog-hero__title,.blog-hero__lead,.site-nav{animation:none}}
+</style>
+
+<nav class="site-nav">
+  <div class="site-nav__inner">
+    <a href="./" class="site-nav__logo" aria-label="Linplan ホーム"><span style="display:inline-flex;align-items:center;gap:4px;font-family:var(--hand);font-weight:600;font-size:1.5rem;color:var(--ink);letter-spacing:-.01em;line-height:1"><span style="display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:0 60% 0 60%;transform:rotate(8deg)"></span>Linplan<span style="color:var(--orange)">.</span></span></a>
+    <div class="site-nav__links">
+      <a href="about.html">私について</a><a href="services.html">サービス</a><a href="ai-taisaku.html">AI対策</a><a href="pricing.html">料金</a><a href="works.html">制作実績</a><a href="faq.html">よくある質問</a><a href="blog/">BLOG</a>
+      <a href="contact.html" class="btn site-nav__cta">無料で相談！</a>
+    </div>
+    <button class="hamburger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <div class="mobile-menu__bar">
+    <button class="mobile-menu__close" aria-label="閉じる">×</button>
+  </div>
+  <a href="about.html">私について</a><a href="services.html">サービス</a><a href="ai-taisaku.html">AI対策</a><a href="pricing.html">料金</a><a href="works.html">制作実績</a><a href="faq.html">よくある質問</a><a href="blog/">BLOG</a><a href="contact.html" class="btn site-nav__cta">無料で相談！</a>
+</div>
+
+<main>
+
+<header class="phero">
+  <div class="container">
+    <span class="eyebrow">Estimate</span>
+    <h1>いくらかかるか、<br>ここで試せます。</h1>
+    <p>ご予算から何が作れるかを見る。やりたい内容からいくらかかるかを見る。<br class="dt">知りたいほうを選んでください。お名前やメールアドレスの入力はいりません。</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <noscript><p>この試算はJavaScriptを使っています。料金は<a href="pricing.html">料金プラン</a>をご覧ください。</p></noscript>
+    <div class="est-modes" role="group" aria-label="試算のしかた">
+      <button type="button" data-mode="budget"><b>予算から試算</b><span>予算の中で作れるものを見る</span></button>
+      <button type="button" data-mode="wants"><b>やりたい内容から試算</b><span>必要なものを選んで金額を見る</span></button>
+    </div>
+    <div class="est">
+      <div>
+        <div id="estBudget">
+          <div class="est-block"><h2>お支払いのしかた</h2><div class="chips">
+            <label><input type="radio" name="bpay" value="once"><span>一度に払う（買い切り）</span></label>
+            <label><input type="radio" name="bpay" value="month"><span>毎月払う（月額）</span></label></div></div>
+          <div class="est-block"><h2><label for="estAmt">ご予算（税込）</label></h2>
+            <div class="est-money"><input id="estAmt" inputmode="numeric" autocomplete="off"><span id="estUnit">円</span></div>
+            <input type="range" id="estRange" aria-label="つまみを動かして予算を選ぶ"></div>
+          <div class="est-block"><h2>ホームページでやりたいこと</h2><p class="est-hint">いくつでも選べます。</p><div class="chips" id="estGoals"></div></div>
+          <div class="est-block" id="estNextBox"><h2>ご予算に入らなかったもの</h2><div id="estNext"></div></div>
+        </div>
+        <div id="estWants">
+          <div class="est-block"><h2>ご依頼の内容</h2><div class="chips">
+            <label><input type="radio" name="kind" value="new"><span>ホームページを作る・作り直す</span></label>
+            <label><input type="radio" name="kind" value="ai"><span>今のサイトのAI対策だけ</span></label></div></div>
+          <div id="estNew">
+            <div class="est-block"><h2>ページ</h2><p class="est-hint">トップページは必ず入ります。ほかに必要なものを選んでください。</p><div class="chips" id="estPages"></div>
+              <div class="est-step"><span>そのほかのページ</span><button type="button" id="estMinus" aria-label="1ページ減らす">−</button><output id="estExtra">0</output><button type="button" id="estPlus" aria-label="1ページ増やす">＋</button></div></div>
+            <div class="est-block"><h2>機能</h2><p class="est-hint">お問い合わせフォームは、どのプランにも入っています。</p><div class="chips" id="estFeats"></div></div>
+            <div class="est-block"><h2>いっしょに頼みたいこと</h2><p class="est-hint">内容を伺ってからお見積もりします。</p><div class="chips" id="estAsks"></div></div>
+          </div>
+          <div id="estAi"><div class="est-block"><h2>対策の範囲</h2><div class="chips" id="estAiPick"></div><p class="est-hint" id="estAiNote" style="margin-top:12px"></p>
+            <p class="est-hint">診断は無料です。くわしくは<a href="ai-taisaku.html">船橋のAI対策</a>をご覧ください。</p></div></div>
+        </div>
+        <button type="button" class="est-reset" id="estReset">最初からやり直す</button>
+      </div>
+      <div class="est-sheet" id="estSheet"></div>
+    </div>
+    <p class="svc-note">この試算は<a href="pricing.html">料金プラン</a>の金額をもとにした目安です。</p>
+  </div>
+</section>
+<div class="est-bar" id="estBar"><div aria-live="polite"><span id="estBarL"></span><b id="estBarV"></b></div><button type="button" id="estSee">結果を見る</button></div>
+
+<section class="closing-cta">
+  <div class="closing-cta__inner reveal">
+    <div class="closing-cta__eyebrow">CONTACT</div>
+    <h2 class="closing-cta__title">試算と違う内容でも、大丈夫。</h2>
+    <p class="closing-cta__sub">「これも頼める？」というご相談も歓迎です。初回ヒアリングは無料・オンラインOK、ご返信は24時間以内。<br>いっしょに「次の一歩」を考えましょう。</p>
+    <div class="closing-cta__actions">
+      <a href="contact.html" class="btn btn--primary">無料で相談する<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      <a href="pricing.html" class="closing-cta__link">料金プランを見る</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__logo"><span style="display:inline-flex;align-items:center;gap:4px;font-family:var(--hand);font-weight:600;font-size:1.5rem;color:var(--ink);letter-spacing:-.01em;line-height:1"><span style="display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:0 60% 0 60%;transform:rotate(8deg)"></span>Linplan<span style="color:var(--orange)">.</span></span></div>
+  <div class="site-footer__tag">AIから選ばれるサイト作りを。</div>
+  <nav class="site-footer__nav"><a href="about.html">私について</a><a href="services.html">サービス</a><a href="ai-taisaku.html">AI対策</a><a href="pricing.html">料金</a><a href="works.html">制作実績</a><a href="faq.html">よくある質問</a><a href="blog/">相談室</a><a href="contact.html">お問い合わせ</a><a href="aeo-geo.html">AEO・GEO対応とは</a><a href="./">船橋のホームページ制作</a><a href="area/funabashi.html">対応エリア・対面サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a><a href="https://www.instagram.com/linplan.wb/" target="_blank" rel="noopener">Instagram</a></nav>
+  <div class="site-footer__meta">千葉県船橋市を拠点に全国対応（打ち合わせはオンラインで完結） ／ c.tsuboyama@linplan.jp</div>
+  <div class="site-footer__copy">© 2026 Linplan — Web・アプリ・AI、ひとりで一気通貫。</div>
+</footer>
+
+<script>
+/* Linplan サイト共通スクリプト（軽量・依存なし） */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    /* ---- nav scroll state ---- */
+    var nav = document.querySelector('.site-nav');
+    function onScroll() {
+      if (!nav) return;
+      if (window.scrollY > 30) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---- mobile menu ---- */
+    var ham = document.querySelector('.hamburger');
+    var menu = document.querySelector('.mobile-menu');
+    var close = document.querySelector('.mobile-menu__close');
+    if (ham && menu) {
+      function closeMenu(){ menu.classList.remove('open'); ham.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+      function openMenu(){ menu.classList.add('open'); ham.classList.add('open'); ham.setAttribute('aria-expanded','true'); }
+      ham.addEventListener('click', function () { (menu.classList.contains('open') ? closeMenu : openMenu)(); });
+      if (close) close.addEventListener('click', closeMenu);
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    }
+
+    /* ---- scroll reveal ---- */
+    var revs = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revs.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      revs.forEach(function (el) { io.observe(el); });
+    } else {
+      revs.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    /* ---- FAQ accordion ---- */
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      var q = item.querySelector('.faq-q');
+      var a = item.querySelector('.faq-a');
+      if (!q || !a) return;
+      q.addEventListener('click', function () {
+        var isOpen = item.classList.contains('open');
+        item.classList.toggle('open');
+        a.style.maxHeight = isOpen ? null : a.scrollHeight + 'px';
+      });
+    });
+  });
+})();
+
+</script>
+<script>
+/* 料金シミュレーター。金額は pricing.html と必ずそろえる（料金を変えたら、ここの PLAN も直す） */
+(function () {
+  'use strict';
+  var TAX = 0.1;
+  /* max=ページ数の上限。price は税別 */
+  var ONCE = [
+    { id: 'mini', name: 'ミニ', price: 100000, max: 3, term: '2〜4週間', has: ['お問い合わせフォーム'] },
+    { id: 'starter', name: 'スターター', price: 350000, max: 8, term: '4〜8週間', has: ['お問い合わせフォーム'] },
+    { id: 'standard', name: 'スタンダード', price: 700000, max: 20, term: '6〜12週間', has: ['お問い合わせフォーム', '自分で更新できる仕組み', 'ブログ・お知らせ'] }
+  ];
+  var CUSTOM = { id: 'custom', name: 'カスタム', price: 800000, max: Infinity, term: '内容により相談', has: [] };
+  var BASE = ['お問い合わせフォーム', 'サーバー・ドメイン・SSLの管理', '月々の更新代行', '不具合の対応・電話やメールの相談'];
+  var MORE = ['自分で更新できる仕組み', 'ブログ・お知らせ', 'インスタ連携'];
+  var MONTH = [
+    { id: 'monthly-light', name: 'ライト', price: 9900, max: 1, has: BASE },
+    { id: 'monthly-standard', name: 'スタンダード', price: 16500, max: 6, has: BASE.concat(MORE) },
+    { id: 'monthly-premium', name: 'プレミアム', price: 22000, max: 12, has: BASE.concat(MORE, ['月1回のアクセスレポートと改善提案', '年1回のデザイン見直し', 'インスタからのブログ記事 月1本']) }
+  ];
+  var INSTA_START = 5500;   /* ライトでインスタ連携を使うときの初期設定 */
+  var PAGES = { about: '会社・お店の紹介', service: 'サービス・メニュー', price: '料金', works: '実績・事例', faq: 'よくある質問', access: 'アクセス', staff: 'スタッフ紹介', recruit: '採用' };
+  /* [名前, 買い切りで標準に入るプラン番号, 月額で入るプラン番号]（null=別途お見積もり） */
+  var FEATS = {
+    cms: ['自分で更新できる仕組み', 2, 1], blog: ['ブログ・お知らせ', 2, 1], insta: ['インスタ連携', null, 0],
+    report: ['アクセスレポートと改善提案', null, 2], reserve: ['予約の仕組み', null, null],
+    shop: ['ネット販売・会員の仕組み', 'custom', 'custom']
+  };
+  var ASKS = ['ロゴ・名刺・チラシ', '写真撮影', '文章の作成', 'Googleマップの設定', 'SNS・広告の運用'];
+  var GOALS = {
+    know: ['会社やお店を知ってもらう', ['about', 'service', 'access'], []],
+    ask: ['問い合わせを増やす', ['service', 'faq', 'price'], []],
+    update: ['自分で更新したい', ['works'], ['cms', 'blog']],
+    insta: ['インスタとつなげたい', [], ['insta']],
+    hire: ['人を採用したい', ['recruit', 'staff'], []],
+    book: ['予約を受けたい', ['price'], ['reserve']]
+  };
+  var AI = {
+    a1: ['設定の見直し', 30000, 'AIの巡回設定・構造化データ・タイトル・Bingへの登録・表記のずれを直します。'],
+    a2: ['設定＋ページ追加', 70000, '設定の見直しに加えて、よくある質問やエリアのページを足します。'],
+    a3: ['しっかり対策', 120000, '設定とページ追加に加えて、今あるページの書き直しや、お客様の声のページなどを行います。']
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var yen = function (n) { return n.toLocaleString('ja-JP') + '円'; };
+  var inc = function (n) { return n + Math.floor(n * TAX + 1e-6); };
+  var keys = Object.keys;
+  var fresh = function () { return { mode: 'budget', bpay: 'once', once: 300000, month: 20000, goals: ['know', 'ask'], kind: 'new', pages: ['about', 'service'], extra: 0, feats: [], asks: [], ai: 'a1', view: null }; };
+  var KEY = 'Linplan_estimate_state';
+  var s = fresh();
+  try { s = Object.assign(s, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
+
+  /* 必要なもの → プラン。ask=別途お見積もりになる機能 */
+  function plan(list, n, feats, col) {
+    var i = 0, ask = [];
+    while (i < list.length && n > list[i].max) i++;
+    if (col === 2) feats.forEach(function (f) { var need = FEATS[f][2]; if (typeof need === 'number' && need > i) i = need; });
+    if (feats.some(function (f) { return FEATS[f][col] === 'custom'; })) i = list.length;
+    var p = list[i] || (col === 1 ? CUSTOM : null);
+    feats.forEach(function (f) { var need = FEATS[f][col]; if (need === null || (typeof need === 'number' && need > i)) ask.push(FEATS[f][0]); });
+    return { p: p, ask: ask, start: col === 2 && i === 0 && feats.indexOf('insta') >= 0 ? INSTA_START : 0 };
+  }
+  function both(pages, extra, feats) {
+    var n = 1 + pages.length + extra;
+    return { n: n, pages: pages, extra: extra, feats: feats, once: plan(ONCE, n, feats, 1), month: plan(MONTH, n, feats, 2) };
+  }
+  /* 予算 → やりたいことを順に入れ、予算を超える分は out に回す */
+  function fit() {
+    var pages = [], feats = [], out = [], month = s.bpay === 'month', list = month ? MONTH : ONCE, k = month ? 'month' : 'once';
+    var ok = inc(list[0].price) <= s[s.bpay], cap = ok ? s[s.bpay] : inc(list[0].price);
+    var chosen = keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; });
+    var want = [];
+    for (var i = 0; i < 3; i++) chosen.forEach(function (g) { var p = GOALS[g][1][i]; if (p && want.indexOf(p) < 0) want.push(p); });
+    var cost = function (r) { return r.p ? inc(r.p.price) : Infinity; };
+    chosen.forEach(function (g) { GOALS[g][2].forEach(function (f) { if (cost(both(pages, 0, feats.concat(f))[k]) <= cap) feats.push(f); else out.push({ name: FEATS[f][0], r: both(pages, 0, feats.concat(f))[k] }); }); });
+    /* 買い切りの4ページは、ミニ（3ページ）にまとめるほうが合うので3ページで止める */
+    if (!month && want.length === 3) want.slice(2).forEach(function (p) { out.push({ name: PAGES[p] + 'のページ', r: both(want, 0, feats)[k] }); }), want = want.slice(0, 2);
+    var full = both(want, 0, feats)[k], max = cost(full) <= cap ? want.length : list.filter(function (p) { return inc(p.price) <= cap; }).pop().max - 1;
+    want.slice(max).forEach(function (p, j) { out.push({ name: PAGES[p] + 'のページ', r: both(want.slice(0, max + j + 1), 0, feats)[k] }); });
+    return { ok: ok, out: out, c: both(want.slice(0, max), 0, feats) };
+  }
+
+  var chip = function (type, name, value, label, on) { return '<label><input type="' + type + '" name="' + name + '" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + label + '</span></label>'; };
+  function chips(box, name, map, on) { $(box).innerHTML = keys(map).map(function (k) { return chip('checkbox', name, k, Array.isArray(map[k]) ? map[k][0] : map[k], on.indexOf(k) >= 0); }).join(''); }
+  function inputs() {
+    chips('estGoals', 'goals', GOALS, s.goals); chips('estPages', 'pages', PAGES, s.pages); chips('estFeats', 'feats', FEATS, s.feats);
+    $('estAsks').innerHTML = ASKS.map(function (a) { return chip('checkbox', 'asks', a, a, s.asks.indexOf(a) >= 0); }).join('');
+    $('estAiPick').innerHTML = keys(AI).map(function (k) { return chip('radio', 'ai', k, AI[k][0], s.ai === k); }).join('');
+    document.querySelectorAll('[name=bpay],[name=kind]').forEach(function (e) { e.checked = s[e.name] === e.value; });
+    amount();
+  }
+  function amount() {
+    var r = $('estRange'), once = s.bpay === 'once';
+    r.min = once ? 50000 : 5000; r.max = once ? 1000000 : 40000; r.step = once ? 10000 : 1000; r.value = s[s.bpay];
+    $('estAmt').value = s[s.bpay].toLocaleString('ja-JP'); $('estUnit').textContent = once ? '円' : '円／月';
+  }
+  var row = function (a, b) { return '<li><span>' + a + '</span>' + (b ? '<span>' + b + '</span>' : '') + '</li>'; };
+  var now = null;
+
+  function draw() {
+    var ai = s.mode === 'wants' && s.kind === 'ai', f = s.mode === 'budget' ? fit() : null;
+    var c = ai ? null : f ? f.c : both(s.pages, s.extra, s.feats);
+    var view = ai ? 'once' : s.view || (f ? s.bpay : 'once');
+    if (c && !c.month.p) view = 'once';
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === s.mode); });
+    $('estBudget').hidden = !f; $('estWants').hidden = !!f; $('estNew').hidden = ai; $('estAi').hidden = !ai;
+    $('estExtra').textContent = s.extra; $('estAiNote').textContent = AI[s.ai][2];
+
+    var L = [], h = '<h2>試算の結果</h2>', id = '', label, value;
+    if (ai) {
+      var a = AI[s.ai]; label = a[0]; value = yen(inc(a[1])) + '〜';
+      h += '<div class="est-tabs est-tabs--one"><button type="button" data-view="once" aria-pressed="true"><span>' + a[0] + '</span><b>' + value + '</b><small>税別 ' + yen(a[1]) + '〜</small></button></div><p class="est-msg">' + a[2] + '</p>';
+      L.push('今のサイトのAI対策：' + a[0], '金額の目安：' + value + '（税込）');
+    } else {
+      var o = c.once, m = c.month, on = view === 'once', p = on ? o.p : m.p;
+      id = p.id;
+      h += '<div class="est-tabs"><button type="button" data-view="once" aria-pressed="' + on + '"><span>買い切り ' + o.p.name + '</span><b>' + yen(inc(o.p.price)) + '〜</b><small>税別 ' + o.p.price / 10000 + '万円〜</small></button>'
+        + (m.p ? '<button type="button" data-view="month" aria-pressed="' + !on + '"><span>月額 ' + m.p.name + '</span><b>' + yen(inc(m.p.price)) + '</b><small>税別 ' + yen(m.p.price) + '/月</small></button></div>'
+               : '<button type="button" disabled><span>月額</span><b>要相談</b><small>内容を伺ってお見積もり</small></button></div>');
+      var msg = '';
+      if (f) {
+        var low = inc((s.bpay === 'once' ? ONCE : MONTH)[0].price), b = s[s.bpay];
+        if (s.bpay === 'once') msg = f.ok ? 'ご予算 ' + yen(b) + 'に収まります。' + (b - inc(o.p.price) >= 50000 ? '残りの' + yen(b - inc(o.p.price)) + 'は、写真や文章、機能の追加にあてられます。' : '')
+          : '買い切りは' + yen(low) + 'からです。ご予算をおさえるなら、月々' + yen(inc(MONTH[0].price)) + 'の月額プランがあります。';
+        else msg = f.ok ? '月々' + yen(b) + 'のご予算に収まります。' : '月額は' + yen(low) + 'からです。下は、いちばん小さいプランの内容です。';
+      } else if (on && c.n === 4 && o.p.id === 'starter') msg = '3ページ以内にまとめると、ミニ（' + yen(inc(ONCE[0].price)) + '〜）で作れます。';
+      if (msg) h += '<p class="est-msg">' + msg + '</p>';
+      var names = ['トップページ'].concat(keys(PAGES).filter(function (k) { return c.pages.indexOf(k) >= 0; }).map(function (k) { return PAGES[k]; }));
+      if (c.extra) names.push('そのほか' + c.extra + 'ページ');
+      var ask = (on ? o.ask : m.ask).concat(f ? [] : s.asks), has = p.has.slice();
+      if (!on && m.start) has.push('インスタ連携（初期設定 ' + yen(inc(m.start)) + '）');
+      if (p === CUSTOM) { if (s.feats.indexOf('shop') >= 0 && !f) has.push(FEATS.shop[0]); if (!has.length) has.push('大きなサイトの制作'); }
+      h += '<h3>' + c.n + 'ページ</h3><ul>' + row(names.join('、')) + '</ul><h3>入っているもの</h3><ul>' + has.map(function (x) { return row(x); }).join('') + row('スマホ対応、検索・AI対策の基本設定') + '</ul>';
+      if (ask.length) h += '<h3>別途お見積もり</h3><ul>' + ask.map(function (x) { return row(x); }).join('') + '</ul>';
+      if (m.p && o.p !== CUSTOM) {
+        var x3 = inc(o.p.price), y3 = inc(m.p.price) * 36 + inc(m.start), t = Math.max(x3, y3);
+        h += '<h3>3年間の合計（税込）</h3>' + [['買い切り', x3, on, '〜'], ['月額', y3, !on, '']].map(function (z) {
+          return '<div class="est-yr' + (z[2] ? ' is-on' : '') + '"><div><span>' + z[0] + '</span><span>' + yen(z[1]) + z[3] + '</span></div><i style="width:' + z[1] / t * 100 + '%"></i></div>';
+        }).join('') + '<p class="est-note">買い切りは、サーバーとドメインの維持費（月1,000〜3,000円ほど）が別にかかり、更新は1回ごとのお見積もりです。月額は最低12か月のご契約です。</p>';
+      }
+      h += '<p class="est-note">' + (on ? '納期の目安は' + p.term + 'です。' : '') + '金額は税込の目安です。内容を伺ってから、正式にお見積もりします。</p>';
+      label = (on ? '買い切り ' : '月額 ') + p.name; value = yen(inc(p.price)) + (on ? '〜' : '／月');
+      L.push('プラン：' + label, '金額の目安：' + value + '（税込）');
+      if (f) L.push('ご予算：' + yen(s[s.bpay]) + (s.bpay === 'month' ? '／月' : '') + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
+      L.push('ページ：' + names.join('、'));
+      if (!f && s.feats.length) L.push('機能：' + s.feats.map(function (k) { return FEATS[k][0]; }).join('、'));
+      if (ask.length) L.push('別途お見積もり：' + ask.join('、'));
+      if (f) {
+        $('estNextBox').hidden = !f.out.length;
+        $('estNext').innerHTML = f.out.map(function (x) {
+          return '<div class="est-row"><span>' + x.name + '</span><span>' + (x.r.p ? x.r.p.name + '（' + yen(inc(x.r.p.price)) + (s.bpay === 'once' ? '〜' : '／月') + '）で対応' : '別途お見積もり') + '</span></div>';
+        }).join('');
+      }
+    }
+    h += '<div class="est-go"><a class="btn btn--primary" id="estGo" href="contact.html' + (id ? '#plan=' + id : '#service=web') + '">この内容で相談する</a></div><div class="est-act">'
+      + (f ? '<button type="button" id="estEdit">内容を細かく選び直す</button>' : '') + '<button type="button" id="estCopy">結果をコピーする</button><div id="estCopied" class="est-hint" aria-live="polite"></div></div>';
+    $('estSheet').innerHTML = h; $('estBarL').textContent = label; $('estBarV').textContent = value;
+    now = { text: '【料金の試算】\n' + L.map(function (x) { return '・' + x; }).join('\n') + '\n', view: view, c: c };
+    try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function setAmount(v, typing) {
+    s[s.bpay] = Math.min(99999999, v || 0); s.view = null; $('estRange').value = s[s.bpay];
+    if (!typing) $('estAmt').value = s[s.bpay].toLocaleString('ja-JP');
+    draw();
+  }
+  var digits = function (t) { return +t.normalize('NFKC').replace(/[^0-9]/g, ''); };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button,#estGo'); if (!b) return;
+    if (b.id === 'estGo') { try { localStorage.setItem('Linplan_estimate', now.text); } catch (x) {} return; }
+    if (b.id === 'estSee') { $('estSheet').scrollIntoView(); return; }
+    if (b.id === 'estCopy') {
+      var box = $('estCopied'), t = now.text;
+      var manual = function () { box.innerHTML = '下の文章を選んでコピーしてください。<textarea readonly aria-label="試算の結果"></textarea>'; box.lastChild.value = t; box.lastChild.select(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { box.textContent = 'コピーしました。'; }, manual); else manual();
+      return;
+    }
+    var view = b.dataset.view;
+    if (b.dataset.mode) { s.mode = b.dataset.mode; s.view = null; }
+    else if (view) s.view = view;
+    else if (b.id === 'estPlus') s.extra = Math.min(30, s.extra + 1);
+    else if (b.id === 'estMinus') s.extra = Math.max(0, s.extra - 1);
+    else if (b.id === 'estReset') { s = fresh(); inputs(); }
+    else if (b.id === 'estEdit') { s.view = now.view; s.pages = now.c.pages.slice(); s.feats = now.c.feats.slice(); s.extra = 0; s.kind = 'new'; s.mode = 'wants'; inputs(); document.querySelector('.est-modes').scrollIntoView({ block: 'center' }); }
+    else return;
+    draw();
+    if (view) document.querySelector('[data-view=' + view + ']').focus();
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target, n = t.name;
+    if (t.id === 'estAmt') return setAmount(digits(t.value));
+    if (n === 'goals' || n === 'pages' || n === 'feats' || n === 'asks') { s[n] = s[n].filter(function (x) { return x !== t.value; }); if (t.checked) s[n].push(t.value); if (n === 'goals') s.view = null; }
+    else if (n === 'bpay' || n === 'kind' || n === 'ai') { s[n] = t.value; s.view = null; if (n === 'bpay') amount(); }
+    else return;
+    draw();
+  });
+  $('estAmt').addEventListener('input', function (e) { setAmount(digits(e.target.value), true); });
+  $('estRange').addEventListener('input', function (e) { setAmount(+e.target.value); });
+  inputs(); draw();
+
+  /* スマホ：結果が画面に無いあいだだけ、下に金額を出す */
+  if ('IntersectionObserver' in window) {
+    var seen = {}, io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { seen[x.target.className.split(' ')[0]] = x.isIntersecting; });
+      $('estBar').classList.toggle('is-on', !!seen.est && !seen['est-sheet']);
+    });
+    io.observe(document.querySelector('.est')); io.observe($('estSheet'));
+  }
+})();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>
