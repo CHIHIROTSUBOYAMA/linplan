@@ -75,11 +75,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 <link rel="preload" as="image" href="images/hero-consult.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Regular.subset.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Medium.subset.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Bold.subset.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-Regular.subset.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-SemiBold.subset.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Regular.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Medium.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Bold.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-Regular.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-SemiBold.core.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ZenKakuGothicNew-Regular.home.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-Regular.home.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-SemiBold.home.woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <style>
 /* index 固有 */
@@ -203,12 +206,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   transition: background .35s var(--ease), box-shadow .35s var(--ease),
     opacity .65s var(--ease), translate .65s var(--ease);
 }
-.lnhero__kicker,.lnhero__title,.lnhero__sub,.lnhero__price,.lnhero__rank,.lnhero__actions,.lnhero__art,.about-me .profile{
+.lnhero__kicker,.lnhero__title,.lnhero__price,.lnhero__rank,.lnhero__actions,.lnhero__art,.about-me .profile{
   transition: opacity .72s var(--ease), translate .72s var(--ease);
 }
 .lnhero__kicker  { transition-delay: .12s; }
 .lnhero__title   { transition-delay: .26s; }
-.lnhero__sub     { transition-delay: .42s; }
 .lnhero__price,
 .lnhero__rank    { transition-delay: .50s; }
 .lnhero__actions { transition-delay: .56s; }
@@ -219,7 +221,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .site-nav.anim { opacity: 0; translate: 0 -14px; }
 .lnhero.anim .lnhero__kicker,
 .lnhero.anim .lnhero__title,
-.lnhero.anim .lnhero__sub,
 .lnhero.anim .lnhero__price,
 .lnhero.anim .lnhero__rank,
 .lnhero.anim .lnhero__actions { opacity: 0; translate: 0 24px; }

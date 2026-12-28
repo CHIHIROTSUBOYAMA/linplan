@@ -57,16 +57,16 @@ add_action(
 	'wp_head',
 	function () {
 		$fonts = array(
-			'ZenKakuGothicNew-Regular',
-			'ZenKakuGothicNew-Medium',
-			'ZenKakuGothicNew-Bold',
-			'KleeOne-Regular',
-			'KleeOne-SemiBold',
+			'ZenKakuGothicNew-Regular.core',
+			'ZenKakuGothicNew-Medium.core',
+			'ZenKakuGothicNew-Bold.core',
+			'KleeOne-Regular.core',
+			'KleeOne-SemiBold.core',
 		);
 		foreach ( $fonts as $font ) {
 			printf(
 				'<link rel="preload" as="font" type="font/woff2" href="%s" crossorigin>' . "\n",
-				esc_url( get_theme_file_uri( 'assets/fonts/' . $font . '.subset.woff2' ) )
+				esc_url( get_theme_file_uri( 'assets/fonts/' . $font . '.woff2' ) )
 			);
 		}
 		if ( ! has_site_icon() ) {

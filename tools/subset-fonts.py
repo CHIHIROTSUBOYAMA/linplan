@@ -12,10 +12,20 @@
   **見出しやボタンに新しい漢字を使ったら klee-chars.txt に追記して再実行**
   （漏れると該当文字だけ Zen Kaku Gothic New にフォールバックする）。
 
+各フォントは表示を速くするため、tools/font-chunks.json の文字リストに沿って
+「core（多くのページ共通）/ home / area / main / blog」に分割し、残りの文字を
+`*.subset.woff2` に入れる。ブラウザは base.css の unicode-range を見て、
+そのページで使う文字の入ったファイルだけを読み込む。
+- 新しい文字は自動で `*.subset.woff2` に入る（リストに無くても表示は崩れない）。
+- **font-chunks.json を変えたときだけ** `python tools/subset-fonts.py --css` で
+  base.css の @font-face も作り直す（通常の再実行では base.css は変わらない）。
+
 元 TTF は google/fonts リポジトリから %TEMP% にダウンロードしてキャッシュする。
 """
 import glob
+import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -71,7 +81,7 @@ def add_safety_ranges(chars: set) -> set:
 def zen_chars() -> set:
     chars = set()
     targets = []
-    for pat in ("*.html", "blog/*.html", "*.css", "*.js"):
+    for pat in ("*.html", "blog/*.html", "area/*.html", "*.css", "*.js"):
         targets += glob.glob(os.path.join(ROOT, pat))
     for path in targets:
         with open(path, encoding="utf-8") as f:
@@ -102,7 +112,7 @@ def subset(src: str, dst: str, chars: set):
             f"--text-file={txt}",
             "--flavor=woff2",
             f"--output-file={os.path.join(OUT, dst)}",
-            "--layout-features=*",
+            "--layout-features=kern,palt,halt,chws,vert,vrt2,vpal,vhal,vchw,vkrn,liga,calt,ccmp,locl,mark,mkmk",
             "--no-hinting",
             "--desubroutinize",
         ],
@@ -112,15 +122,72 @@ def subset(src: str, dst: str, chars: set):
     print(f"{dst}: {size:,} bytes ({len(chars)} chars)")
 
 
+def load_chunks() -> dict:
+    with open(os.path.join(TOOLS, "font-chunks.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def subset_split(name: str, chars: set, chunks: dict):
+    """chunks の文字は個別ファイルへ、残りは <name>.subset.woff2 へ。"""
+    rest = set(chars)
+    for key, text in chunks.items():
+        subset(f"{name}.ttf", f"{name}.{key}.woff2", set(text))
+        rest -= set(text)
+    subset(f"{name}.ttf", f"{name}.subset.woff2", rest)
+
+
+def unicode_range(text: str) -> str:
+    cps = sorted(map(ord, text))
+    runs = []
+    for cp in cps:
+        if runs and cp == runs[-1][1] + 1:
+            runs[-1][1] = cp
+        else:
+            runs.append([cp, cp])
+    return ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in runs)
+
+
+FAMILIES = {
+    "KleeOne-Regular": ("Klee One", 400),
+    "KleeOne-SemiBold": ("Klee One", 600),
+    "ZenKakuGothicNew-Regular": ("Zen Kaku Gothic New", 400),
+    "ZenKakuGothicNew-Medium": ("Zen Kaku Gothic New", 500),
+    "ZenKakuGothicNew-Bold": ("Zen Kaku Gothic New", 700),
+}
+
+
+def write_css(all_chunks: dict):
+    """base.css の @font-face を書き換える。後に書いた unicode-range が優先されるので、
+    範囲指定なしの .subset（残り全部）を必ず先に置く。"""
+    out = []
+    for name, (family, weight) in FAMILIES.items():
+        for key, text in [("subset", None)] + list(all_chunks[name].items()):
+            rng = f"unicode-range:{unicode_range(text)};" if text else ""
+            out.append(
+                f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{weight};"
+                f"font-display:swap;src:url(\"fonts/{name}.{key}.woff2\") format(\"woff2\");{rng}}}"
+            )
+    path = os.path.join(ROOT, "base.css")
+    with open(path, encoding="utf-8", newline="") as f:
+        css = f.read()
+    nl = "\r\n" if "\r\n" in css else "\n"
+    block = nl.join(["/* font-face:start（tools/subset-fonts.py --css が生成） */", *out, "/* font-face:end */"])
+    css, n = re.subn(r"/\* font-face:start.*?/\* font-face:end \*/", lambda m: block, css, flags=re.S)
+    if n != 1:
+        raise SystemExit("base.css に font-face:start / end の目印がありません")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(css)
+
+
 def main():
+    all_chunks = load_chunks()
+    if "--css" in sys.argv:
+        write_css(all_chunks)
     fetch_sources()
     zen = zen_chars()
     klee = klee_chars()
-    subset("KleeOne-Regular.ttf", "KleeOne-Regular.subset.woff2", klee)
-    subset("KleeOne-SemiBold.ttf", "KleeOne-SemiBold.subset.woff2", klee)
-    subset("ZenKakuGothicNew-Regular.ttf", "ZenKakuGothicNew-Regular.subset.woff2", zen)
-    subset("ZenKakuGothicNew-Medium.ttf", "ZenKakuGothicNew-Medium.subset.woff2", zen)
-    subset("ZenKakuGothicNew-Bold.ttf", "ZenKakuGothicNew-Bold.subset.woff2", zen)
+    for name in FAMILIES:
+        subset_split(name, klee if name.startswith("Klee") else zen, all_chunks[name])
 
 
 if __name__ == "__main__":

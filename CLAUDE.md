@@ -29,9 +29,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   - `base.css` … 共通コンポーネント CSS ライブラリ（ルートは `base.css`、blog / area は `../base.css`）。**インライン `<style>` より前、`theme.css` より前**に置く。
   - `theme.css` … DS スキン。**`<head>` 内・インライン `<style>` と `base.css` の後・`</head>` の前**（最後に読込して上書きする設計）。ルートは `theme.css`、blog / area は `../theme.css`。
   - `theme.js` … 共通ナビ用スクリプト（スクロールで `.site-nav` に `.past-hero` を付与、現在ページ表示、**FAQ アコーディオンのキーボード操作対応**＝`.faq-q` に `role="button"`/`tabindex` を付与し Enter/Space で開閉）。`</body>` 直前。ルートは `theme.js`、blog / area は `../theme.js`。
-- **Web フォント（セルフホスト・サブセット済み woff2）** — `Klee One`（400;600）/ `Zen Kaku Gothic New`（400;500;700）を **`fonts/` 配下の 5 つの `*.subset.woff2`** で配信する（Google Fonts CDN・`preconnect` は全廃済み。旧 `Noto Sans JP` / `Space Grotesk` も廃止済み）。仕組みは 2 段構え：
-  1. **`@font-face` は `base.css` 冒頭**に 5 個定義（`font-display: swap`。URL は `base.css` からの相対 `fonts/...` なので blog / 404 からもそのまま解決される）。
-  2. **各 HTML の `<head>` に 5 フォントぶんの `<link rel="preload" as="font" type="font/woff2" ... crossorigin>`** を置く（`base.css` の直前）。パスは階層で変える：ルート `fonts/`、blog `../fonts/`、404.html のみルート相対 `/fonts/`。**新規ページ追加時はこの 5 行セットをコピーする**（`crossorigin` を忘れると二重ダウンロードになる）。**preload を外すと Lighthouse スコアが大きく落ちる**：フォントは CSS 経由で発見されると VeryHigh 優先度になり Lighthouse（Lantern）が FCP のブロッキング資源として扱うが、preload 経由だと High 優先度になり FCP 依存から外れる（実 UX でも FOUT が短くなる）。
+- **Web フォント（セルフホスト・サブセット済み woff2）** — `Klee One`（400;600）/ `Zen Kaku Gothic New`（400;500;700）を **`fonts/` 配下の woff2** で配信する（Google Fonts CDN・`preconnect` は全廃済み。旧 `Noto Sans JP` / `Space Grotesk` も廃止済み）。仕組みは次のとおり：
+  1. **1 書体を文字のまとまりごとに分割**している（2026-12-28。以前は全ページで 5 ファイル約 1.3MB を読み、スマホのトップの LCP が約 9 秒だった）。`*.core.woff2`（多くのページ共通）/ `*.home` / `*.area` / `*.main`（主要ページ）/ `*.blog` と、残りの文字の `*.subset.woff2`。割り当ては `tools/font-chunks.json`。
+  2. **`@font-face` は `base.css` 冒頭**の `font-face:start`〜`end`（自動生成。手で直さない）。`unicode-range` で、そのページに出てくる文字のファイルだけが読み込まれる。`*.subset` は範囲指定なしで先に置く受け皿なので、**新しい文字は `font-chunks.json` に無くても `*.subset` から表示される**。`font-chunks.json` を変えたときだけ `python tools/subset-fonts.py --css` で `base.css` も作り直す（通常の再実行では `base.css` は変わらない）。
+  3. **各 HTML の `<head>` に `*.core.woff2` 5 つぶんの `<link rel="preload" as="font" type="font/woff2" ... crossorigin>`** を置く（`base.css` の直前。`index.html` だけは `*.home` 3 つも足して 8 行）。パスは階層で変える：ルート `fonts/`、blog / area `../fonts/`、404.html のみルート相対 `/fonts/`。**新規ページ追加時はこの 5 行セットをコピーする**（`crossorigin` を忘れると二重ダウンロードになる）。
+  - `tools/subset-fonts.py` の `--layout-features` から `halt` / `chws` を外さない（行末の「）」の詰めが効かなくなり、見出しの折り返しが変わる）。
   - `Klee One`（`--hand`）= 手書き風の見出し・ボタン・ロゴ
   - `Zen Kaku Gothic New`（`--font` / `--en`）= 本文・英字ラベル
   - **再生成**：`pip install fonttools brotli` して `python tools/subset-fonts.py`（元 TTF は google/fonts から自動取得）。Zen は全 HTML/CSS/JS から使用文字を自動収集するので**文章を追加・変更したら再実行**するだけでよい。Klee は `tools/klee-chars.txt` の文字＋かな・約物のみ収録（1 グリフが重いため最小化）なので、**見出し・ボタン等（`--hand` 系）に新しい漢字を使ったら `tools/klee-chars.txt` に追記して再実行**する（漏れるとその文字だけ Zen Kaku フォールバックになる）。
@@ -86,7 +88,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ├─ base.css               共通コンポーネント CSS ライブラリ（冒頭に @font-face×5。全ページ共有）
 ├─ theme.css              DS スキン（最後に読込して上書き。全ページ共有）
 ├─ theme.js               共通ナビ用スクリプト（全ページ共有）
-├─ fonts/                 セルフホストの Web フォント（サブセット済み woff2×5。
+├─ fonts/                 セルフホストの Web フォント（サブセット済み woff2。
 │                          KleeOne-{Regular,SemiBold} / ZenKakuGothicNew-{Regular,Medium,Bold}）
 ├─ tools/
 │   ├─ subset-fonts.py    fonts/ の再生成スクリプト（fonttools + brotli が必要）
