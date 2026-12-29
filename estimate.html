@@ -47,15 +47,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .est-intro { text-align: center; margin-bottom: 18px; }
 .est-intro h1 { font-family: var(--hand); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.5; }
 .est-intro p { font-size: .88rem; color: var(--ink-soft); line-height: 1.7; }
-.est-app { max-width: 860px; min-height: 580px; margin: 0 auto; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border-soft); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); scroll-margin-top: 100px; }
+.est-app { max-width: 860px; min-height: 540px; margin: 0 auto; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border-soft); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); scroll-margin-top: 100px; }
 .est-app button, .est-app input { font-family: var(--font); color: var(--ink); }
 .est-app button { cursor: pointer; }
 .est-app :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .est-app h2:focus { outline: none; }
 .est-app svg { flex: none; }
 
+/* 文節の途中で折り返さない（対応ブラウザのみ） */
+main h2, .est-lead, .est-card small, .est-msg, .est-note { word-break: auto-phrase; text-wrap: pretty; }
+main h2 { text-wrap: balance; }
+@media (min-width: 641px) { .est-app:has(.is-start) { min-height: 0; } }
+
 /* 上：進みぐあい */
 .est-top { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 14px 4px 24px; }
+.est-top[hidden] { display: none; }
+.est-view.is-start { padding-top: 36px; }
 .est-prog { flex: 1; display: flex; gap: 6px; }
 .est-prog i { flex: 1; height: 6px; border-radius: 99px; background: var(--paper2); transition: background .3s; }
 .est-prog i.is-on { background: var(--orange); }
@@ -64,8 +71,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .est-reset:hover { background: var(--bg-surface); }
 
 /* 中：質問 */
-.est-view { flex: 1; padding: 16px 32px 32px; }
-.est-view h2 { font-family: var(--hand); font-weight: 600; font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.5; }
+.est-view { flex: 1; display: flex; flex-direction: column; padding: 16px 32px 32px; }
+.est-view h2 { font-family: var(--hand); font-weight: 600; font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.5; word-break: auto-phrase; }
 .est-lead { font-size: .9rem; color: var(--ink-soft); line-height: 1.7; margin-top: 2px; }
 .est-view.is-fwd { animation: estFwd .28s var(--ease); }
 .est-view.is-back { animation: estBack .28s var(--ease); }
@@ -74,9 +81,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (prefers-reduced-motion: reduce) { .est-view.is-fwd, .est-view.is-back { animation: none; } }
 
 /* 大きな選択カード（押すと次へ進む） */
-.est-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
-.est-card { display: flex; flex-direction: column; gap: 6px; padding: 26px 24px; text-align: left; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); transition: border-color .15s, background .15s, scale .15s; }
-.est-card b { font-size: 1.15rem; line-height: 1.5; }
+.est-cards { flex: 0 1 220px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.est-card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 28px 26px; text-align: left; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); transition: border-color .15s, background .15s, scale .15s; }
+.est-card b { font-size: 1.15rem; line-height: 1.5; word-break: auto-phrase; }
+.est-card > svg { position: absolute; top: 44px; right: 26px; color: var(--border-strong); transition: color .15s, translate .15s; }
+@media (hover: hover) { .est-card:hover > svg { color: var(--orange); translate: 4px 0; } }
 .est-card small { font-size: .85rem; color: var(--ink-soft); line-height: 1.7; }
 .est-card em { font-style: normal; font-weight: 700; color: var(--orange-deep); }
 .est-ic { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; background: var(--orange-soft); color: var(--orange-deep); }
@@ -85,8 +94,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .est-card[aria-pressed=true] { border-color: var(--orange); background: #FBF1EC; }
 
 /* 複数選べるタイル */
-.est-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-top: 22px; }
-.est-tile { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 104px; padding: 16px; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); font-size: .92rem; font-weight: 500; line-height: 1.5; cursor: pointer; transition: border-color .15s, background .15s, scale .15s; }
+.est-tiles { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 12px; margin-top: 22px; }
+.est-tiles.is-4 { grid-template-columns: repeat(4, 1fr); }
+.est-tile > span:not(.est-ck) { word-break: auto-phrase; text-wrap: balance; }
+.est-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; min-height: 104px; padding: 18px; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); font-size: .92rem; font-weight: 500; line-height: 1.5; cursor: pointer; transition: border-color .15s, background .15s, scale .15s; }
 .est-tile input { position: absolute; opacity: 0; pointer-events: none; }
 .est-tile > svg { color: var(--ink-soft); }
 .est-tile .est-ck { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--border-strong); border-radius: 50%; color: transparent; }
@@ -98,13 +109,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .est-step { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 16px; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); font-size: .92rem; font-weight: 500; }
 .est-step span { flex: 1; }
 .est-step button, .est-money button { width: 48px; height: 48px; flex: none; border: 1.5px solid var(--border-strong); border-radius: 50%; background: var(--white); font-size: 1.3rem; }
+.est-step button:disabled { opacity: .4; cursor: default; }
 .est-step output { min-width: 1.6em; text-align: center; font-size: 1.15rem; font-weight: 700; }
 
 /* 予算 */
 .est-money { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 36px 0 12px; }
 .est-money label { display: flex; align-items: baseline; gap: 6px; }
 .est-money input { width: 5.4em; padding: 0; border: 0; border-bottom: 2px solid var(--border-strong); background: none; font-weight: 700; font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
-.est-app input[type=range] { display: block; width: 100%; max-width: 560px; height: 48px; margin: 0 auto; accent-color: var(--orange); }
+.est-app input[type=range] { display: block; width: 100%; max-width: 560px; height: 48px; margin: 0 auto; -webkit-appearance: none; appearance: none; background: none; cursor: pointer; --track: linear-gradient(to right, var(--orange) var(--p, 0%), var(--paper2) var(--p, 0%)); }
+.est-app input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: var(--track); }
+.est-app input[type=range]::-moz-range-track { height: 10px; border-radius: 99px; background: var(--track); }
+.est-app input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border: 3px solid var(--orange); border-radius: 50%; background: var(--white); box-shadow: 0 2px 6px rgba(95,70,40,.3); }
+.est-app input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 30px; height: 30px; border: 3px solid var(--orange); border-radius: 50%; background: var(--white); box-shadow: 0 2px 6px rgba(95,70,40,.3); }
 .est-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .est-quick button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--border-strong); border-radius: 99px; background: var(--white); font-size: .92rem; }
 .est-quick [aria-pressed=true] { background: var(--orange); border-color: var(--orange); color: var(--on-accent); font-weight: 700; }
@@ -124,11 +140,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .est-switch button { min-height: 44px; border: 0; border-radius: 99px; background: none; font-size: .95rem; font-weight: 500; }
 .est-switch [aria-pressed=true] { background: var(--white); font-weight: 700; box-shadow: 0 1px 4px rgba(95,70,40,.25); }
 .est-switch :disabled { color: var(--ink-soft); cursor: default; }
-.est-price { margin-top: 14px; padding: 24px; border-radius: var(--radius-lg); background: var(--orange); color: var(--on-accent); }
+.est-price { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 28px; margin-top: 14px; padding: 24px; border-radius: var(--radius-lg); background: var(--orange); color: var(--on-accent); }
+.est-price .est-term { padding-left: 24px; border-left: 1px solid rgba(253,251,245,.45); }
+.est-price .est-term b { font-size: 1.25rem; line-height: 1.6; }
 .est-price span, .est-price small { display: block; font-size: .9rem; line-height: 1.6; }
 .est-price b { display: block; font-size: clamp(2rem, 8vw, 2.9rem); line-height: 1.25; font-variant-numeric: tabular-nums; }
 .est-msg { margin-top: 14px; font-size: .92rem; line-height: 1.8; }
 .est-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; align-items: start; }
+.est-cols.is-1 { grid-template-columns: 1fr; }
+.est-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .est-box { padding: 18px 20px; background: var(--paper); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); }
 .est-box + .est-box { margin-top: 14px; }
 .est-box h3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .95rem; font-weight: 700; }
@@ -137,34 +157,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .est-box li { display: flex; gap: 8px; padding: 4px 0; font-size: .88rem; line-height: 1.6; }
 .est-box li svg { margin-top: .2em; color: var(--teal); }
 .est-box li small { margin-left: auto; flex: none; color: var(--ink-soft); font-size: .82rem; }
-.est-yr { font-size: .86rem; margin-top: 8px; }
-.est-yr div { display: flex; justify-content: space-between; gap: 10px; }
-.est-yr i { display: block; height: 10px; margin-top: 3px; border-radius: 99px; background: var(--border-strong); }
-.est-yr.is-on i { background: var(--orange); }
-.est-note { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 12px; }
-.est-app .est-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding: 0 18px; border: 1.5px solid var(--border-strong); border-radius: 99px; background: var(--white); font-size: .9rem; }
+.est-note { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 8px; }
+.est-cols + .est-note { margin-top: 18px; }
+.est-app .est-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--border-strong); border-radius: 99px; background: var(--white); font-size: .9rem; }
 .est-view textarea { width: 100%; height: 160px; margin-top: 8px; font-size: 16px; }
 
 @media (max-width: 360px) { #estApp #estNext svg, #estApp #estGo svg { display: none; } #estApp .est-money input { width: 4.8em; } }
 @media (max-width: 640px) {
-    /* 試算の画面を広く使う（ナビは固定せず、スクロールで隠れる） */
-    body .site-nav { position: absolute; }
-    .est-app .est-money { gap: 6px; }
-    .est-app .est-money button { width: 44px; height: 44px; }
-    #estApp { scroll-margin-top: 12px; }
+  /* 試算の画面を広く使う（ナビは固定せず、スクロールで隠れる） */
+  body .site-nav { position: absolute; }
   .est-page { padding: 84px 0 0; }
   #estWrap { padding: 0; }
   .est-intro { padding: 0 20px; margin-bottom: 10px; }
-  .est-app { min-height: calc(100vh - 170px); min-height: calc(100svh - 170px); border-width: 1px 0 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: 0 -6px 24px rgba(95,70,40,.1); scroll-margin-top: 76px; }
+  .est-app { min-height: calc(100vh - 170px); min-height: calc(100svh - 170px); border-width: 1px 0 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: 0 -6px 24px rgba(95,70,40,.1); scroll-margin-top: 12px; }
   .est-top { padding: 8px 8px 0 20px; gap: 10px; }
   .est-view { padding: 10px 16px 24px; }
-  .est-cards { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+  .est-view.is-start { padding-top: 28px; }
+  .est-cards { flex: none; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
   .est-card { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; padding: 18px 16px; }
+  .est-card > svg { display: none; }
   .est-ic { grid-row: 1 / span 3; align-self: center; margin: 0; }
-  .est-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .est-tile { padding: 14px; min-height: 96px; }
+  .est-tiles, .est-tiles.is-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .est-tile { padding: 14px 12px; min-height: 92px; font-size: .86rem; }
   .est-cols { grid-template-columns: 1fr; }
-  .est-money { gap: 8px; }
+  .est-money { gap: 6px; }
+  .est-money button { width: 44px; height: 44px; }
+  .est-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .est-quick button { padding: 0; font-size: .82rem; }
+  .est-price .est-term { flex-basis: 100%; display: flex; align-items: baseline; gap: 12px; padding: 10px 0 0; border-left: 0; border-top: 1px solid rgba(253,251,245,.45); }
+  .est-price .est-term b { font-size: 1rem; }
+  .est-acts .est-copy { flex: 1 1 100%; justify-content: center; }
   .est-foot { padding-inline: 14px; gap: 12px; border-radius: 0; }
   .est-app .est-next { padding: 0 20px; }
 }
@@ -356,7 +378,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var yen = function (n) { return n.toLocaleString('ja-JP') + '円'; };
   var inc = function (n) { return n + Math.floor(n * TAX + 1e-6); };
   var keys = Object.keys;
-  var fresh = function () { return { mode: 'budget', bpay: 'once', once: 300000, month: 20000, goals: ['know', 'ask'], kind: 'new', pages: ['about', 'service'], extra: 0, feats: [], asks: [], ai: 'a1', view: null, step: 'start', done: false }; };
+  var fresh = function () { return { mode: 'budget', bpay: 'once', once: 300000, month: 20000, goals: ['know', 'ask'], kind: 'new', pages: ['about', 'service'], extra: 0, feats: [], asks: [], ai: 'a1', view: null, step: 'start', done: false, hit: {} }; };
   var KEY = 'Linplan_estimate_state';
   var s = fresh();
   try { s = Object.assign(s, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
@@ -436,12 +458,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return s.kind === 'ai' ? ['start', 'kind', 'ai', 'result'] : ['start', 'kind', 'pages', 'feats', 'asks', 'result'];
   }
   var card = function (key, val, icon, title, sub, em) {
-    return '<button type="button" class="est-card" data-set="' + key + ':' + val + '" aria-pressed="' + (s.done && s[key] === val) + '"><span class="est-ic">' + ic(icon, 26) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small></button>';
+    return '<button type="button" class="est-card" data-set="' + key + ':' + val + '" aria-pressed="' + (!!s.hit[key] && s[key] === val) + '"><span class="est-ic">' + ic(icon, 26) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small>' + ic('arrow-right', 20) + '</button>';
   };
   var tile = function (name, val, icon, label) {
     return '<label class="est-tile"><input type="checkbox" name="' + name + '" value="' + val + '"' + (s[name].indexOf(val) >= 0 ? ' checked' : '') + '>' + ic(icon, 24) + '<span>' + label + '</span><span class="est-ck">' + ic('check', 14) + '</span></label>';
   };
-  var tiles = function (name, map) { return '<div class="est-tiles">' + keys(map).map(function (k) { return tile(name, k, PIC[k], Array.isArray(map[k]) ? map[k][0] : map[k]); }).join('') + '</div>'; };
+  var tiles = function (name, map) { return '<div class="est-tiles' + (keys(map).length % 4 ? '' : ' is-4') + '">' + keys(map).map(function (k) { return tile(name, k, PIC[k], Array.isArray(map[k]) ? map[k][0] : map[k]); }).join('') + '</div>'; };
   var ask = function (q, lead) { return '<h2 tabindex="-1">' + q + '</h2>' + (lead ? '<p class="est-lead">' + lead + '</p>' : ''); };
   var man = function (n) { return n / 10000 + '万円'; };
 
@@ -509,10 +531,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var li = function (x) { return '<li>' + ic('check', 16) + '<span>' + x + '</span></li>'; };
   var box = function (title, step, list) { return '<div class="est-box"><h3>' + title + (step ? '<button type="button" data-go="' + step + '">変更する</button>' : '') + '</h3><ul>' + list + '</ul></div>'; };
   function result() {
-    var r = sum(), h = ask('試算の結果です'), copy = '<button type="button" class="est-copy" id="estCopy">' + ic('copy', 16) + '結果をコピーする</button><div id="estCopied" class="est-lead" aria-live="polite"></div>';
+    var r = sum(), h = ask('試算の結果です'), copy = '<div class="est-acts"><button type="button" class="est-copy" id="estCopy">' + ic('copy', 16) + '結果をコピーする</button>' + (r.f ? '<button type="button" class="est-copy" id="estEdit">' + ic('pencil', 16) + 'ページや機能を選び直す</button>' : '') + '</div><div id="estCopied" class="est-lead" aria-live="polite"></div>';
     var end = '<p class="est-note">金額は税込の目安で、<a href="pricing.html">料金プラン</a>をもとにしています。内容を伺ってから、正式にお見積もりします。</p>' + copy;
-    var price = '<div class="est-price"><span>' + r.label + '</span><b>' + r.value + '</b><small>' + r.sub + '</small></div>';
-    if (r.ai) return h + price + '<div class="est-cols"><div>' + box('対策の内容', 'ai', li(r.ai[2])) + '</div></div>' + end;
+    var price = '<div class="est-price"><div><span>' + r.label + '</span><b>' + r.value + '</b><small>' + r.sub + '</small></div>' + (r.on && r.p ? '<div class="est-term"><span>納期の目安</span><b>' + r.p.term + '</b></div>' : '') + '</div>';
+    if (r.ai) return h + price + '<div class="est-cols is-1"><div>' + box('対策の内容', 'ai', li(r.ai[2])) + '</div></div>' + end;
     var o = r.c.once, m = r.c.month, f = r.f, msg = '';
     h += '<div class="est-switch"><button type="button" data-view="once" aria-pressed="' + r.on + '">買い切り</button><button type="button" data-view="month" aria-pressed="' + !r.on + '"' + (m.p ? '' : ' disabled') + '>' + (m.p ? '月額' : '月額は要相談') + '</button></div>' + price;
     if (f && (s.bpay === 'once') === r.on) {
@@ -522,24 +544,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       else msg = f.ok ? '月々' + yen(b) + 'のご予算に収まります。' : '月額は' + yen(low) + 'からです。いちばん小さいプランの内容を出しています。';
     } else if (r.on && r.c.n === 4 && r.p.id === 'starter') msg = '3ページ以内にまとめると、ミニ（' + yen(inc(ONCE[0].price)) + '〜）で作れます。';
     if (msg) h += '<p class="est-msg">' + msg + '</p>';
-    h += '<div class="est-cols"><div>' + box(r.c.n + 'ページ', f ? 'goals' : 'pages', r.names.map(li).join('')) + (r.ask.length ? box('別途お見積もり', f ? '' : 'asks', r.ask.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('')) : '') + '</div><div>'
+    h += '<div class="est-cols"><div>' + box(r.c.n + 'ページ', f ? 'goals' : 'pages', r.names.map(li).join('')) + '</div><div>'
       + box('入っているもの', f ? '' : 'feats', r.has.map(li).join(''));
     if (f && f.out.length) h += box('ご予算に入らなかったもの', 'amount', f.out.map(function (x) {
       return '<li><span>' + x.name + '</span><small>' + (x.r.p ? x.r.p.name + ' ' + (s.bpay === 'once' ? yen(inc(x.r.p.price)) + '〜' : '月 ' + yen(inc(x.r.p.price))) : '別途') + '</small></li>';
     }).join(''));
+    if (r.ask.length) h += box('別途お見積もり', f ? '' : 'asks', r.ask.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join(''));
     h += '</div></div>';
-    if (m.p && o.p !== CUSTOM) {
-      var x3 = inc(o.p.price), y3 = inc(m.p.price) * 36 + inc(m.start), t = Math.max(x3, y3);
-      h += '<div class="est-box" style="margin-top:14px"><h3>3年間の合計（税込）</h3>' + [['買い切り ' + o.p.name, x3, r.on, '〜'], ['月額 ' + m.p.name, y3, !r.on, '']].map(function (z) {
-        return '<div class="est-yr' + (z[2] ? ' is-on' : '') + '"><div><span>' + z[0] + '</span><span>' + yen(z[1]) + z[3] + '</span></div><i style="width:' + z[1] / t * 100 + '%"></i></div>';
-      }).join('') + '<p class="est-note">買い切りは、サーバーとドメインの維持費（月1,000〜3,000円ほど）が別にかかり、更新は1回ごとのお見積もりです。</p></div>';
-    }
-    if (r.on) h += '<p class="est-note">納期の目安：' + r.p.term + '</p>';
-    return h + end + (f ? ' <button type="button" class="est-copy" id="estEdit">' + ic('pencil', 16) + 'ページや機能を選び直す</button>' : '');
+    if (r.on) h += '<p class="est-note">サーバーとドメインの維持費（月1,000〜3,000円ほど）は別にかかり、更新は1回ごとのお見積もりです。</p>';
+    return h + end;
   }
 
   /* 下のバーと保存。選ぶたびに呼ぶ */
   function sync() {
+    var g = $('estRange'), x = document.querySelector('[data-extra="-1"]');
+    if (g) g.style.setProperty('--p', (g.value - g.min) / (g.max - g.min) * 100 + '%');
+    if (x) x.disabled = !s.extra;
     var last = s.step === 'result', r = sum(), pick = s.step === 'start' || s.step === 'pay' || s.step === 'kind' || (s.step === 'ai' && !s.done);
     $('estFoot').hidden = s.step === 'start';
     $('estLiveL').textContent = pick ? '' : last ? r.label : '目安　' + r.label;
@@ -555,7 +575,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (s.step === 'result') s.done = true;
     $('estProg').innerHTML = fl.slice(1).map(function (x, n) { return '<i class="' + (n < i ? 'is-on' : '') + '"></i>'; }).join('');
     $('estCount').textContent = i === 0 ? '' : s.step === 'result' ? '結果' : i + ' / ' + (fl.length - 2);
-    document.querySelector('.est-top').style.visibility = i ? '' : 'hidden';
+    document.querySelector('.est-top').hidden = !i; $('estView').classList.toggle('is-start', !i);
     var v = $('estView');
     v.innerHTML = SCREEN[s.step](); sync();
     if (!dir) return;
@@ -606,7 +626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (d.set) {
       var kv = d.set.split(':');
       if (s[kv[0]] !== kv[1] || s.step === 'start') { s.view = null; if (kv[0] !== 'ai') s.done = false; }
-      s[kv[0]] = kv[1]; fl = flow(); go(s.done ? 'result' : fl[fl.indexOf(s.step) + 1]);
+      s[kv[0]] = kv[1]; s.hit[kv[0]] = 1; fl = flow(); go(s.done ? 'result' : fl[fl.indexOf(s.step) + 1]);
     }
   });
   $('estApp').addEventListener('change', function (e) {
@@ -615,6 +635,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (t.type !== 'checkbox') return;
     s[n] = s[n].filter(function (x) { return x !== t.value; }); if (t.checked) s[n].push(t.value);
     sync();
+  });
+  $('estApp').addEventListener('keydown', function (e) {
+    if (e.target.id === 'estAmt' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('estNext').click(); }
   });
   $('estApp').addEventListener('input', function (e) {
     if (e.target.id === 'estAmt') setAmount(digits(e.target.value), true);
