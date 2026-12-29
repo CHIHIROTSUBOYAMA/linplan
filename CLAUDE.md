@@ -181,7 +181,8 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 ## 料金シミュレーター（estimate.html）
 
 - 金額は **`pricing.html` に載せているものだけ**を使う（末尾スクリプトの `ONCE` / `MONTH` / `AI` / `INSTA_START`、すべて税別）。**料金・ページ数・含まれる内容を変えたら `estimate.html` も必ず直す**。協業先がお客様に出す金額と比べられてしまうため、公開していない単価は書かず「別途お見積もり」と表示する。
-- 「この内容で相談する」は `contact.html#plan=…` に飛び、結果の文章を `localStorage` の `Linplan_estimate` で渡して本文に入れる（読んだら消す）。プランの `id` は `contact.html` の `<option value>` と一致させる。
+- 画面は **1画面1問のアプリ型**。順番は `flow()`、各画面の中身は `SCREEN`、計算は `plan()` / `both()` / `fit()`。ブラウザの「戻る」は `history.pushState` で1つ前の質問に戻る（URL は変えない）。質問文（`<h2>`）は Klee なので、新しい漢字を使ったら `tools/klee-chars.txt` に追記する。
+- 結果の「相談する」は `contact.html#plan=…` に飛び、結果の文章を `localStorage` の `Linplan_estimate` で渡して本文に入れる（読んだら消す）。プランの `id` は `contact.html` の `<option value>` と一致させる。
 
 ## Instagram「最新のお知らせ」（GitHub Actions で自動更新）
 

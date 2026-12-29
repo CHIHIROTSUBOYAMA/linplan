@@ -42,65 +42,133 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" as="font" type="font/woff2" href="fonts/KleeOne-SemiBold.core.woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <style>
-/* estimate 固有 — 料金シミュレーター */
-.est button, .est-modes button, .est-bar button { font-family: var(--font); }
-.est { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; }
-.est > *, .est-sheet > * { min-width: 0; }
-.est [hidden] { display: none; }
-.est-modes { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 40px; }
-.est-modes button { padding: 20px 24px; background: none; border: 0; text-align: left; color: var(--ink); cursor: pointer; }
-.est-modes button + button { border-left: 1px dashed var(--border-strong); }
-.est-modes b { display: block; font-family: var(--hand); font-weight: 600; font-size: 1.25rem; line-height: 1.5; }
-.est-modes span { display: block; font-size: .85rem; color: var(--ink-soft); line-height: 1.6; }
-.est-modes [aria-pressed=true] { background: var(--orange); color: var(--on-accent); }
-.est-modes [aria-pressed=true] span { color: inherit; }
-.est :focus-visible, .est-modes :focus-visible, .est-bar :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-.est .chips input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
-.est-block { padding-bottom: 32px; }
-.est-block h2, .est-sheet h2 { font-family: var(--hand); font-weight: 600; font-size: 1.2rem; line-height: 1.6; }
-.est-hint { font-size: .85rem; color: var(--ink-soft); line-height: 1.7; }
-.est .chips { margin-top: 12px; }
-.est .chips label { position: relative; }
-.est-money { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
-.est-money input { width: 7em; font: 700 1.8rem/1.4 var(--en); color: var(--ink); text-align: right; background: none; border: 0; border-bottom: 2px solid var(--ink); padding: 2px 8px; }
-.est input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); }
-.est-step { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: .92rem; }
-.est-step button { width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--paper); font-size: 1.2rem; color: var(--ink); cursor: pointer; }
-.est-step output { min-width: 2em; text-align: center; font-weight: 700; }
-.est-sheet { position: sticky; top: 104px; max-height: calc(100vh - 124px); overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 24px 26px; }
-.est-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 16px; }
-.est-tabs button { padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: var(--paper); text-align: left; color: var(--ink); cursor: pointer; }
-.est-tabs span, .est-tabs small { display: block; font-size: .8rem; line-height: 1.5; }
-.est-tabs b { display: block; font: 700 1.25rem/1.4 var(--en); white-space: nowrap; }
-.est-tabs [aria-pressed=true] { background: var(--orange); border-color: var(--orange); color: var(--on-accent); }
-.est-tabs--one { grid-template-columns: 1fr; }
-.est-msg { font-size: .9rem; line-height: 1.8; margin-bottom: 14px; }
-.est-sheet h3 { font-size: .9rem; font-weight: 700; margin: 16px 0 4px; }
-.est-sheet ul { list-style: none; }
-.est-sheet li, .est-row { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--border-strong); font-size: .88rem; line-height: 1.6; }
-.est-sheet li span:last-child:not(:first-child), .est-row span:last-child { flex: none; color: var(--ink-soft); }
-.est-yr { font-size: .85rem; margin-top: 8px; }
+/* estimate 固有 — 料金シミュレーター（1画面1問のアプリ型） */
+.est-page { padding: 104px 0 64px; }
+.est-intro { text-align: center; margin-bottom: 18px; }
+.est-intro h1 { font-family: var(--hand); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.5; }
+.est-intro p { font-size: .88rem; color: var(--ink-soft); line-height: 1.7; }
+.est-app { max-width: 860px; min-height: 580px; margin: 0 auto; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border-soft); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); scroll-margin-top: 100px; }
+.est-app button, .est-app input { font-family: var(--font); color: var(--ink); }
+.est-app button { cursor: pointer; }
+.est-app :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.est-app h2:focus { outline: none; }
+.est-app svg { flex: none; }
+
+/* 上：進みぐあい */
+.est-top { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 14px 4px 24px; }
+.est-prog { flex: 1; display: flex; gap: 6px; }
+.est-prog i { flex: 1; height: 6px; border-radius: 99px; background: var(--paper2); transition: background .3s; }
+.est-prog i.is-on { background: var(--orange); }
+.est-count { font-size: .8rem; color: var(--ink-soft); white-space: nowrap; }
+.est-reset { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; background: none; border: 0; border-radius: 99px; font-size: .8rem; white-space: nowrap; }
+.est-reset:hover { background: var(--bg-surface); }
+
+/* 中：質問 */
+.est-view { flex: 1; padding: 16px 32px 32px; }
+.est-view h2 { font-family: var(--hand); font-weight: 600; font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.5; }
+.est-lead { font-size: .9rem; color: var(--ink-soft); line-height: 1.7; margin-top: 2px; }
+.est-view.is-fwd { animation: estFwd .28s var(--ease); }
+.est-view.is-back { animation: estBack .28s var(--ease); }
+@keyframes estFwd { from { opacity: 0; translate: 28px 0; } }
+@keyframes estBack { from { opacity: 0; translate: -28px 0; } }
+@media (prefers-reduced-motion: reduce) { .est-view.is-fwd, .est-view.is-back { animation: none; } }
+
+/* 大きな選択カード（押すと次へ進む） */
+.est-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.est-card { display: flex; flex-direction: column; gap: 6px; padding: 26px 24px; text-align: left; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); transition: border-color .15s, background .15s, scale .15s; }
+.est-card b { font-size: 1.15rem; line-height: 1.5; }
+.est-card small { font-size: .85rem; color: var(--ink-soft); line-height: 1.7; }
+.est-card em { font-style: normal; font-weight: 700; color: var(--orange-deep); }
+.est-ic { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; background: var(--orange-soft); color: var(--orange-deep); }
+@media (hover: hover) { .est-card:hover, .est-tile:hover { border-color: var(--orange); } }
+.est-card:active, .est-tile:active { scale: .98; }
+.est-card[aria-pressed=true] { border-color: var(--orange); background: #FBF1EC; }
+
+/* 複数選べるタイル */
+.est-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-top: 22px; }
+.est-tile { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 104px; padding: 16px; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); font-size: .92rem; font-weight: 500; line-height: 1.5; cursor: pointer; transition: border-color .15s, background .15s, scale .15s; }
+.est-tile input { position: absolute; opacity: 0; pointer-events: none; }
+.est-tile > svg { color: var(--ink-soft); }
+.est-tile .est-ck { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--border-strong); border-radius: 50%; color: transparent; }
+.est-tile:has(:checked) { border-color: var(--orange); background: #FBF1EC; }
+.est-tile:has(:checked) > svg { color: var(--orange-deep); }
+.est-tile:has(:checked) .est-ck { background: var(--orange); border-color: var(--orange); color: var(--on-accent); }
+.est-tile:has(:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+.est-tile.is-fixed { cursor: default; border-style: dashed; }
+.est-step { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 16px; background: var(--paper); border: 2px solid var(--border-soft); border-radius: var(--radius-lg); font-size: .92rem; font-weight: 500; }
+.est-step span { flex: 1; }
+.est-step button, .est-money button { width: 48px; height: 48px; flex: none; border: 1.5px solid var(--border-strong); border-radius: 50%; background: var(--white); font-size: 1.3rem; }
+.est-step output { min-width: 1.6em; text-align: center; font-size: 1.15rem; font-weight: 700; }
+
+/* 予算 */
+.est-money { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 36px 0 12px; }
+.est-money label { display: flex; align-items: baseline; gap: 6px; }
+.est-money input { width: 5.4em; padding: 0; border: 0; border-bottom: 2px solid var(--border-strong); background: none; font-weight: 700; font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+.est-app input[type=range] { display: block; width: 100%; max-width: 560px; height: 48px; margin: 0 auto; accent-color: var(--orange); }
+.est-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.est-quick button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--border-strong); border-radius: 99px; background: var(--white); font-size: .92rem; }
+.est-quick [aria-pressed=true] { background: var(--orange); border-color: var(--orange); color: var(--on-accent); font-weight: 700; }
+
+/* 下：戻る・金額・次へ */
+.est-foot { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--white); border-top: 1px solid var(--border-soft); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+.est-foot[hidden] { display: none; }
+.est-back { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1.5px solid var(--border-strong); border-radius: 50%; background: var(--white); }
+.est-live { flex: 1; min-width: 0; }
+.est-live span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; color: var(--ink-soft); line-height: 1.4; }
+.est-live b { display: block; font-size: 1.2rem; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.est-app .est-next { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--orange); color: var(--on-accent); font-weight: 700; font-size: 1rem; white-space: nowrap; }
+.est-app .est-next:hover { background: var(--orange-deep); color: var(--on-accent); }
+
+/* 結果 */
+.est-switch { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; padding: 4px; background: var(--paper2); border-radius: 99px; }
+.est-switch button { min-height: 44px; border: 0; border-radius: 99px; background: none; font-size: .95rem; font-weight: 500; }
+.est-switch [aria-pressed=true] { background: var(--white); font-weight: 700; box-shadow: 0 1px 4px rgba(95,70,40,.25); }
+.est-switch :disabled { color: var(--ink-soft); cursor: default; }
+.est-price { margin-top: 14px; padding: 24px; border-radius: var(--radius-lg); background: var(--orange); color: var(--on-accent); }
+.est-price span, .est-price small { display: block; font-size: .9rem; line-height: 1.6; }
+.est-price b { display: block; font-size: clamp(2rem, 8vw, 2.9rem); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.est-msg { margin-top: 14px; font-size: .92rem; line-height: 1.8; }
+.est-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; align-items: start; }
+.est-box { padding: 18px 20px; background: var(--paper); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); }
+.est-box + .est-box { margin-top: 14px; }
+.est-box h3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .95rem; font-weight: 700; }
+.est-app .est-box h3 button { min-height: 44px; margin: -10px -8px -10px 0; padding: 0 8px; border: 0; background: none; font-size: .85rem; color: var(--orange-deep); text-decoration: underline; text-underline-offset: 4px; }
+.est-box ul { list-style: none; margin-top: 6px; }
+.est-box li { display: flex; gap: 8px; padding: 4px 0; font-size: .88rem; line-height: 1.6; }
+.est-box li svg { margin-top: .2em; color: var(--teal); }
+.est-box li small { margin-left: auto; flex: none; color: var(--ink-soft); font-size: .82rem; }
+.est-yr { font-size: .86rem; margin-top: 8px; }
 .est-yr div { display: flex; justify-content: space-between; gap: 10px; }
-.est-yr i { display: block; height: 10px; margin-top: 3px; background: var(--border-strong); }
+.est-yr i { display: block; height: 10px; margin-top: 3px; border-radius: 99px; background: var(--border-strong); }
 .est-yr.is-on i { background: var(--orange); }
 .est-note { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 12px; }
-.est-go { position: sticky; bottom: 0; margin-top: 18px; padding: 8px 0; background: var(--bg-surface); }
-.est-act { display: grid; gap: 4px; }
-.est-go .btn { width: 100%; justify-content: center; }
-.est-act button { min-height: 44px; background: none; border: 0; font-size: .9rem; color: var(--orange-deep); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.est-act textarea { width: 100%; height: 160px; font-size: 16px; }
-.est-reset { min-height: 44px; background: none; border: 0; color: var(--ink-soft); font-size: .85rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.est-bar { display: none; }
-@media (max-width: 900px) {
-  .est { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .est-sheet { position: static; max-height: none; scroll-margin-top: 90px; }
-  .est-bar.is-on { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: fixed; inset: auto 0 0; z-index: 50; padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg-surface); border-top: 1px solid var(--border-strong); }
-  .est-bar span { display: block; font-size: .78rem; color: var(--ink-soft); line-height: 1.4; }
-  .est-bar b { font: 700 1.15rem/1.4 var(--en); }
-  .est-bar button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--orange); color: var(--on-accent); font-weight: 700; white-space: nowrap; }
+.est-app .est-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding: 0 18px; border: 1.5px solid var(--border-strong); border-radius: 99px; background: var(--white); font-size: .9rem; }
+.est-view textarea { width: 100%; height: 160px; margin-top: 8px; font-size: 16px; }
+
+@media (max-width: 360px) { #estApp #estNext svg, #estApp #estGo svg { display: none; } #estApp .est-money input { width: 4.8em; } }
+@media (max-width: 640px) {
+    /* 試算の画面を広く使う（ナビは固定せず、スクロールで隠れる） */
+    body .site-nav { position: absolute; }
+    .est-app .est-money { gap: 6px; }
+    .est-app .est-money button { width: 44px; height: 44px; }
+    #estApp { scroll-margin-top: 12px; }
+  .est-page { padding: 84px 0 0; }
+  #estWrap { padding: 0; }
+  .est-intro { padding: 0 20px; margin-bottom: 10px; }
+  .est-app { min-height: calc(100vh - 170px); min-height: calc(100svh - 170px); border-width: 1px 0 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: 0 -6px 24px rgba(95,70,40,.1); scroll-margin-top: 76px; }
+  .est-top { padding: 8px 8px 0 20px; gap: 10px; }
+  .est-view { padding: 10px 16px 24px; }
+  .est-cards { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+  .est-card { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; padding: 18px 16px; }
+  .est-ic { grid-row: 1 / span 3; align-self: center; margin: 0; }
+  .est-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .est-tile { padding: 14px; min-height: 96px; }
+  .est-cols { grid-template-columns: 1fr; }
+  .est-money { gap: 8px; }
+  .est-foot { padding-inline: 14px; gap: 12px; border-radius: 0; }
+  .est-app .est-next { padding: 0 20px; }
 }
-@media (max-width: 560px) { .est-modes button { padding: 16px 12px; } .est-modes b { font-size: 1.05rem; } .est-sheet { padding: 20px 16px; } }
-@media print { .est-bar, .est-go, .est-act { display: none !important; } .est-sheet { position: static; max-height: none; } }
+@media print { .est-top, .est-foot, .est-copy { display: none; } }
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -141,54 +209,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
 
-<header class="phero">
-  <div class="container">
-    <span class="eyebrow">Estimate</span>
-    <h1>いくらかかるか、<br>ここで試せます。</h1>
-    <p>ご予算から何が作れるかを見る。やりたい内容からいくらかかるかを見る。<br class="dt">知りたいほうを選んでください。お名前やメールアドレスの入力はいりません。</p>
-  </div>
-</header>
-
-<section class="section">
-  <div class="container">
+<section class="section est-page">
+  <div class="container" id="estWrap">
+    <div class="est-intro">
+      <h1>料金シミュレーター</h1>
+      <p>質問に答えると、料金の目安が出ます。</p>
+    </div>
     <noscript><p>この試算はJavaScriptを使っています。料金は<a href="pricing.html">料金プラン</a>をご覧ください。</p></noscript>
-    <div class="est-modes" role="group" aria-label="試算のしかた">
-      <button type="button" data-mode="budget"><b>予算から試算</b><span>予算の中で作れるものを見る</span></button>
-      <button type="button" data-mode="wants"><b>やりたい内容から試算</b><span>必要なものを選んで金額を見る</span></button>
+    <div class="est-app" id="estApp">
+      <div class="est-top"><div class="est-prog" id="estProg" aria-hidden="true"></div><span class="est-count" id="estCount"></span><button type="button" class="est-reset" id="estReset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>最初から</button></div>
+      <div class="est-view" id="estView"></div>
+      <div class="est-foot" id="estFoot"><button type="button" class="est-back" id="estBack" aria-label="前の画面に戻る"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><div class="est-live" aria-live="polite"><span id="estLiveL"></span><b id="estLiveV"></b></div><span id="estMain"></span></div>
     </div>
-    <div class="est">
-      <div>
-        <div id="estBudget">
-          <div class="est-block"><h2>お支払いのしかた</h2><div class="chips">
-            <label><input type="radio" name="bpay" value="once"><span>一度に払う（買い切り）</span></label>
-            <label><input type="radio" name="bpay" value="month"><span>毎月払う（月額）</span></label></div></div>
-          <div class="est-block"><h2><label for="estAmt">ご予算（税込）</label></h2>
-            <div class="est-money"><input id="estAmt" inputmode="numeric" autocomplete="off"><span id="estUnit">円</span></div>
-            <input type="range" id="estRange" aria-label="つまみを動かして予算を選ぶ"></div>
-          <div class="est-block"><h2>ホームページでやりたいこと</h2><p class="est-hint">いくつでも選べます。</p><div class="chips" id="estGoals"></div></div>
-          <div class="est-block" id="estNextBox"><h2>ご予算に入らなかったもの</h2><div id="estNext"></div></div>
-        </div>
-        <div id="estWants">
-          <div class="est-block"><h2>ご依頼の内容</h2><div class="chips">
-            <label><input type="radio" name="kind" value="new"><span>ホームページを作る・作り直す</span></label>
-            <label><input type="radio" name="kind" value="ai"><span>今のサイトのAI対策だけ</span></label></div></div>
-          <div id="estNew">
-            <div class="est-block"><h2>ページ</h2><p class="est-hint">トップページは必ず入ります。ほかに必要なものを選んでください。</p><div class="chips" id="estPages"></div>
-              <div class="est-step"><span>そのほかのページ</span><button type="button" id="estMinus" aria-label="1ページ減らす">−</button><output id="estExtra">0</output><button type="button" id="estPlus" aria-label="1ページ増やす">＋</button></div></div>
-            <div class="est-block"><h2>機能</h2><p class="est-hint">お問い合わせフォームは、どのプランにも入っています。</p><div class="chips" id="estFeats"></div></div>
-            <div class="est-block"><h2>いっしょに頼みたいこと</h2><p class="est-hint">内容を伺ってからお見積もりします。</p><div class="chips" id="estAsks"></div></div>
-          </div>
-          <div id="estAi"><div class="est-block"><h2>対策の範囲</h2><div class="chips" id="estAiPick"></div><p class="est-hint" id="estAiNote" style="margin-top:12px"></p>
-            <p class="est-hint">診断は無料です。くわしくは<a href="ai-taisaku.html">船橋のAI対策</a>をご覧ください。</p></div></div>
-        </div>
-        <button type="button" class="est-reset" id="estReset">最初からやり直す</button>
-      </div>
-      <div class="est-sheet" id="estSheet"></div>
-    </div>
-    <p class="svc-note">この試算は<a href="pricing.html">料金プラン</a>の金額をもとにした目安です。</p>
   </div>
 </section>
-<div class="est-bar" id="estBar"><div aria-live="polite"><span id="estBarL"></span><b id="estBarV"></b></div><button type="button" id="estSee">結果を見る</button></div>
 
 <section class="closing-cta">
   <div class="closing-cta__inner reveal">
@@ -322,7 +356,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var yen = function (n) { return n.toLocaleString('ja-JP') + '円'; };
   var inc = function (n) { return n + Math.floor(n * TAX + 1e-6); };
   var keys = Object.keys;
-  var fresh = function () { return { mode: 'budget', bpay: 'once', once: 300000, month: 20000, goals: ['know', 'ask'], kind: 'new', pages: ['about', 'service'], extra: 0, feats: [], asks: [], ai: 'a1', view: null }; };
+  var fresh = function () { return { mode: 'budget', bpay: 'once', once: 300000, month: 20000, goals: ['know', 'ask'], kind: 'new', pages: ['about', 'service'], extra: 0, feats: [], asks: [], ai: 'a1', view: null, step: 'start', done: false }; };
   var KEY = 'Linplan_estimate_state';
   var s = fresh();
   try { s = Object.assign(s, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
@@ -357,132 +391,237 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return { ok: ok, out: out, c: both(want.slice(0, max), 0, feats) };
   }
 
-  var chip = function (type, name, value, label, on) { return '<label><input type="' + type + '" name="' + name + '" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + label + '</span></label>'; };
-  function chips(box, name, map, on) { $(box).innerHTML = keys(map).map(function (k) { return chip('checkbox', name, k, Array.isArray(map[k]) ? map[k][0] : map[k], on.indexOf(k) >= 0); }).join(''); }
-  function inputs() {
-    chips('estGoals', 'goals', GOALS, s.goals); chips('estPages', 'pages', PAGES, s.pages); chips('estFeats', 'feats', FEATS, s.feats);
-    $('estAsks').innerHTML = ASKS.map(function (a) { return chip('checkbox', 'asks', a, a, s.asks.indexOf(a) >= 0); }).join('');
-    $('estAiPick').innerHTML = keys(AI).map(function (k) { return chip('radio', 'ai', k, AI[k][0], s.ai === k); }).join('');
-    document.querySelectorAll('[name=bpay],[name=kind]').forEach(function (e) { e.checked = s[e.name] === e.value; });
-    amount();
-  }
-  function amount() {
-    var r = $('estRange'), once = s.bpay === 'once';
-    r.min = once ? 50000 : 5000; r.max = once ? 1000000 : 40000; r.step = once ? 10000 : 1000; r.value = s[s.bpay];
-    $('estAmt').value = s[s.bpay].toLocaleString('ja-JP'); $('estUnit').textContent = once ? '円' : '円／月';
-  }
-  var row = function (a, b) { return '<li><span>' + a + '</span>' + (b ? '<span>' + b + '</span>' : '') + '</li>'; };
-  var now = null;
+  /* アイコン：Lucide（ISC License, https://lucide.dev） */
+  var ICON = {
+    'arrow-right': '<path d="M5 12h14" /> <path d="m12 5 7 7-7 7" />',
+    'badge-check': '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" />',
+    'calendar-check': '<path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" />',
+    'calendar-days': '<path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" />',
+    'camera': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" />',
+    'chart-line': '<path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" />',
+    'check': '<path d="M20 6 9 17l-5-5" />',
+    'circle-help': '<circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" />',
+    'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />',
+    'credit-card': '<rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" />',
+    'files': '<path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" />',
+    'images': '<path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" />',
+    'instagram': '<rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />',
+    'japanese-yen': '<path d="M12 9.5V21m0-11.5L6 3m6 6.5L18 3" /> <path d="M6 15h12" /> <path d="M6 11h12" />',
+    'layout-list': '<rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /> <path d="M14 4h7" /> <path d="M14 9h7" /> <path d="M14 15h7" /> <path d="M14 20h7" />',
+    'mail': '<rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />',
+    'map': '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" />',
+    'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" />',
+    'megaphone': '<path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />',
+    'newspaper': '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /> <path d="M18 14h-8" /> <path d="M15 18h-5" /> <path d="M10 6h8v4h-8V6Z" />',
+    'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />',
+    'pen-line': '<path d="M12 20h9" /> <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />',
+    'pencil': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />',
+    'settings': '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" />',
+    'shopping-cart': '<circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />',
+    'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" />',
+    'store': '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />',
+    'user-plus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" />',
+    'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />',
+    'wallet': '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />'
+  };
+  var ic = function (n, z) { return '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; };
+  var PIC = { know: 'store', ask: 'mail', update: 'pencil', insta: 'instagram', hire: 'user-plus', book: 'calendar-check',
+    about: 'store', service: 'layout-list', price: 'japanese-yen', works: 'images', faq: 'circle-help', access: 'map-pin', staff: 'users', recruit: 'user-plus',
+    cms: 'pencil', blog: 'newspaper', report: 'chart-line', reserve: 'calendar-check', shop: 'shopping-cart' };
+  var ASKPIC = ['palette', 'camera', 'pen-line', 'map', 'megaphone'];
 
-  function draw() {
-    var ai = s.mode === 'wants' && s.kind === 'ai', f = s.mode === 'budget' ? fit() : null;
-    var c = ai ? null : f ? f.c : both(s.pages, s.extra, s.feats);
-    var view = ai ? 'once' : s.view || (f ? s.bpay : 'once');
-    if (c && !c.month.p) view = 'once';
-    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === s.mode); });
-    $('estBudget').hidden = !f; $('estWants').hidden = !!f; $('estNew').hidden = ai; $('estAi').hidden = !ai;
-    $('estExtra').textContent = s.extra; $('estAiNote').textContent = AI[s.ai][2];
+  /* 画面の順番 */
+  function flow() {
+    if (s.mode === 'budget') return ['start', 'pay', 'amount', 'goals', 'result'];
+    return s.kind === 'ai' ? ['start', 'kind', 'ai', 'result'] : ['start', 'kind', 'pages', 'feats', 'asks', 'result'];
+  }
+  var card = function (key, val, icon, title, sub, em) {
+    return '<button type="button" class="est-card" data-set="' + key + ':' + val + '" aria-pressed="' + (s.done && s[key] === val) + '"><span class="est-ic">' + ic(icon, 26) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small></button>';
+  };
+  var tile = function (name, val, icon, label) {
+    return '<label class="est-tile"><input type="checkbox" name="' + name + '" value="' + val + '"' + (s[name].indexOf(val) >= 0 ? ' checked' : '') + '>' + ic(icon, 24) + '<span>' + label + '</span><span class="est-ck">' + ic('check', 14) + '</span></label>';
+  };
+  var tiles = function (name, map) { return '<div class="est-tiles">' + keys(map).map(function (k) { return tile(name, k, PIC[k], Array.isArray(map[k]) ? map[k][0] : map[k]); }).join('') + '</div>'; };
+  var ask = function (q, lead) { return '<h2 tabindex="-1">' + q + '</h2>' + (lead ? '<p class="est-lead">' + lead + '</p>' : ''); };
+  var man = function (n) { return n / 10000 + '万円'; };
 
-    var L = [], h = '<h2>試算の結果</h2>', id = '', label, value;
-    if (ai) {
-      var a = AI[s.ai]; label = a[0]; value = yen(inc(a[1])) + '〜';
-      h += '<div class="est-tabs est-tabs--one"><button type="button" data-view="once" aria-pressed="true"><span>' + a[0] + '</span><b>' + value + '</b><small>税別 ' + yen(a[1]) + '〜</small></button></div><p class="est-msg">' + a[2] + '</p>';
-      L.push('今のサイトのAI対策：' + a[0], '金額の目安：' + value + '（税込）');
-    } else {
-      var o = c.once, m = c.month, on = view === 'once', p = on ? o.p : m.p;
-      id = p.id;
-      h += '<div class="est-tabs"><button type="button" data-view="once" aria-pressed="' + on + '"><span>買い切り ' + o.p.name + '</span><b>' + yen(inc(o.p.price)) + '〜</b><small>税別 ' + o.p.price / 10000 + '万円〜</small></button>'
-        + (m.p ? '<button type="button" data-view="month" aria-pressed="' + !on + '"><span>月額 ' + m.p.name + '</span><b>' + yen(inc(m.p.price)) + '</b><small>税別 ' + yen(m.p.price) + '/月</small></button></div>'
-               : '<button type="button" disabled><span>月額</span><b>要相談</b><small>内容を伺ってお見積もり</small></button></div>');
-      var msg = '';
-      if (f) {
-        var low = inc((s.bpay === 'once' ? ONCE : MONTH)[0].price), b = s[s.bpay];
-        if (s.bpay === 'once') msg = f.ok ? 'ご予算 ' + yen(b) + 'に収まります。' + (b - inc(o.p.price) >= 50000 ? '残りの' + yen(b - inc(o.p.price)) + 'は、写真や文章、機能の追加にあてられます。' : '')
-          : '買い切りは' + yen(low) + 'からです。ご予算をおさえるなら、月々' + yen(inc(MONTH[0].price)) + 'の月額プランがあります。';
-        else msg = f.ok ? '月々' + yen(b) + 'のご予算に収まります。' : '月額は' + yen(low) + 'からです。下は、いちばん小さいプランの内容です。';
-      } else if (on && c.n === 4 && o.p.id === 'starter') msg = '3ページ以内にまとめると、ミニ（' + yen(inc(ONCE[0].price)) + '〜）で作れます。';
-      if (msg) h += '<p class="est-msg">' + msg + '</p>';
-      var names = ['トップページ'].concat(keys(PAGES).filter(function (k) { return c.pages.indexOf(k) >= 0; }).map(function (k) { return PAGES[k]; }));
-      if (c.extra) names.push('そのほか' + c.extra + 'ページ');
-      var ask = (on ? o.ask : m.ask).concat(f ? [] : s.asks), has = p.has.slice();
-      if (!on && m.start) has.push('インスタ連携（初期設定 ' + yen(inc(m.start)) + '）');
-      if (p === CUSTOM) { if (s.feats.indexOf('shop') >= 0 && !f) has.push(FEATS.shop[0]); if (!has.length) has.push('大きなサイトの制作'); }
-      h += '<h3>' + c.n + 'ページ</h3><ul>' + row(names.join('、')) + '</ul><h3>入っているもの</h3><ul>' + has.map(function (x) { return row(x); }).join('') + row('スマホ対応、検索・AI対策の基本設定') + '</ul>';
-      if (ask.length) h += '<h3>別途お見積もり</h3><ul>' + ask.map(function (x) { return row(x); }).join('') + '</ul>';
-      if (m.p && o.p !== CUSTOM) {
-        var x3 = inc(o.p.price), y3 = inc(m.p.price) * 36 + inc(m.start), t = Math.max(x3, y3);
-        h += '<h3>3年間の合計（税込）</h3>' + [['買い切り', x3, on, '〜'], ['月額', y3, !on, '']].map(function (z) {
-          return '<div class="est-yr' + (z[2] ? ' is-on' : '') + '"><div><span>' + z[0] + '</span><span>' + yen(z[1]) + z[3] + '</span></div><i style="width:' + z[1] / t * 100 + '%"></i></div>';
-        }).join('') + '<p class="est-note">買い切りは、サーバーとドメインの維持費（月1,000〜3,000円ほど）が別にかかり、更新は1回ごとのお見積もりです。月額は最低12か月のご契約です。</p>';
-      }
-      h += '<p class="est-note">' + (on ? '納期の目安は' + p.term + 'です。' : '') + '金額は税込の目安です。内容を伺ってから、正式にお見積もりします。</p>';
-      label = (on ? '買い切り ' : '月額 ') + p.name; value = yen(inc(p.price)) + (on ? '〜' : '／月');
-      L.push('プラン：' + label, '金額の目安：' + value + '（税込）');
-      if (f) L.push('ご予算：' + yen(s[s.bpay]) + (s.bpay === 'month' ? '／月' : '') + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
-      L.push('ページ：' + names.join('、'));
-      if (!f && s.feats.length) L.push('機能：' + s.feats.map(function (k) { return FEATS[k][0]; }).join('、'));
-      if (ask.length) L.push('別途お見積もり：' + ask.join('、'));
-      if (f) {
-        $('estNextBox').hidden = !f.out.length;
-        $('estNext').innerHTML = f.out.map(function (x) {
-          return '<div class="est-row"><span>' + x.name + '</span><span>' + (x.r.p ? x.r.p.name + '（' + yen(inc(x.r.p.price)) + (s.bpay === 'once' ? '〜' : '／月') + '）で対応' : '別途お見積もり') + '</span></div>';
-        }).join('');
-      }
+  var SCREEN = {
+    start: function () {
+      return ask('どちらから試算しますか？') + '<div class="est-cards">'
+        + card('mode', 'budget', 'wallet', '予算から試算', 'ご予算の中で、何が作れるかを見ます。')
+        + card('mode', 'wants', 'layout-list', 'やりたい内容から試算', '必要なものを選んで、いくらかかるかを見ます。') + '</div>';
+    },
+    pay: function () {
+      return ask('お支払いは、どちらがいいですか？', 'あとから切り替えて比べられます。') + '<div class="est-cards">'
+        + card('bpay', 'once', 'credit-card', '一度に払う（買い切り）', '自社の資産として持てます。更新は必要なときだけ。', yen(inc(ONCE[0].price)) + '〜')
+        + card('bpay', 'month', 'calendar-days', '毎月払う（月額）', '更新や管理もまとめて任せられます。最低12か月。', '月 ' + yen(inc(MONTH[0].price)) + '〜') + '</div>';
+    },
+    amount: function () {
+      var once = s.bpay === 'once', q = once ? [110000, 200000, 300000, 500000, 800000] : [11000, 15000, 20000, 25000, 30000];
+      return ask(once ? 'ご予算は、いくらくらいですか？' : '毎月いくらまでなら払えますか？', '税込の金額で選んでください。')
+        + '<div class="est-money"><button type="button" data-add="-1" aria-label="減らす">−</button><label><input id="estAmt" inputmode="numeric" autocomplete="off" aria-label="ご予算（税込・円）" value="' + s[s.bpay].toLocaleString('ja-JP') + '">円</label><button type="button" data-add="1" aria-label="増やす">＋</button></div>'
+        + '<input type="range" id="estRange" aria-label="つまみを動かして予算を選ぶ" min="' + (once ? 50000 : 5000) + '" max="' + (once ? 1000000 : 40000) + '" step="' + (once ? 10000 : 1000) + '" value="' + s[s.bpay] + '">'
+        + '<div class="est-quick">' + q.map(function (n) { return '<button type="button" data-amt="' + n + '">' + man(n) + '</button>'; }).join('') + '</div>';
+    },
+    goals: function () { return ask('ホームページで何をしたいですか？', 'いくつでも選べます。') + tiles('goals', GOALS); },
+    kind: function () {
+      return ask('どんなご依頼ですか？') + '<div class="est-cards">'
+        + card('kind', 'new', 'files', 'ホームページを作る・作り直す', '新しく作りたい方、今のサイトを新しくしたい方に。')
+        + card('kind', 'ai', 'sparkles', '今のサイトのAI対策だけ', '今のサイトはそのままで、AIや検索に伝わりやすくします。') + '</div>';
+    },
+    pages: function () {
+      return ask('どのページが必要ですか？', 'トップページは必ず入ります。') + tiles('pages', PAGES)
+        + '<div class="est-step"><span>そのほかのページ</span><button type="button" data-extra="-1" aria-label="1ページ減らす">−</button><output id="estExtra">' + s.extra + '</output><button type="button" data-extra="1" aria-label="1ページ増やす">＋</button></div>';
+    },
+    feats: function () { return ask('必要な機能はありますか？', 'お問い合わせフォームは最初から入っています。なければ、そのまま進んでください。') + tiles('feats', FEATS); },
+    asks: function () { return ask('いっしょに頼みたいことは？', '内容を伺ってからお見積もりします。なければ、そのまま進んでください。') + '<div class="est-tiles">' + ASKS.map(function (a, i) { return tile('asks', a, ASKPIC[i], a); }).join('') + '</div>'; },
+    ai: function () {
+      var pic = ['settings', 'files', 'badge-check'];
+      return ask('どこまで対策しますか？', '診断は無料です。くわしくは<a href="ai-taisaku.html">船橋のAI対策</a>をご覧ください。') + '<div class="est-cards">'
+        + keys(AI).map(function (k, i) { return card('ai', k, pic[i], AI[k][0], AI[k][2], yen(inc(AI[k][1])) + '〜'); }).join('') + '</div>';
+    },
+    result: result
+  };
+
+  /* 今の選択から、金額・表示・相談フォームに渡す文章をまとめる */
+  function sum() {
+    if (s.mode === 'wants' && s.kind === 'ai') {
+      var a = AI[s.ai], v = yen(inc(a[1])) + '〜';
+      return { ai: a, label: a[0], value: v, sub: '税別 ' + yen(a[1]) + '〜', href: '#service=web', lines: ['今のサイトのAI対策：' + a[0], '金額の目安：' + v + '（税込）'] };
     }
-    h += '<div class="est-go"><a class="btn btn--primary" id="estGo" href="contact.html' + (id ? '#plan=' + id : '#service=web') + '">この内容で相談する</a></div><div class="est-act">'
-      + (f ? '<button type="button" id="estEdit">内容を細かく選び直す</button>' : '') + '<button type="button" id="estCopy">結果をコピーする</button><div id="estCopied" class="est-hint" aria-live="polite"></div></div>';
-    $('estSheet').innerHTML = h; $('estBarL').textContent = label; $('estBarV').textContent = value;
-    now = { text: '【料金の試算】\n' + L.map(function (x) { return '・' + x; }).join('\n') + '\n', view: view, c: c };
+    var f = s.mode === 'budget' ? fit() : null, c = f ? f.c : both(s.pages, s.extra, s.feats), o = c.once, m = c.month;
+    var on = !m.p || (s.view || (f ? s.bpay : 'once')) === 'once', p = on ? o.p : m.p;
+    var r = { f: f, c: c, on: on, p: p, label: (on ? '買い切り ' : '月額 ') + p.name, value: on ? yen(inc(p.price)) + '〜' : '月 ' + yen(inc(p.price)), href: '#plan=' + p.id };
+    r.sub = on ? '税込（税別 ' + man(p.price) + '〜）' : '税込（税別 ' + yen(p.price) + '）・最低12か月';
+    r.names = ['トップページ'].concat(keys(PAGES).filter(function (k) { return c.pages.indexOf(k) >= 0; }).map(function (k) { return PAGES[k]; }));
+    if (c.extra) r.names.push('そのほか' + c.extra + 'ページ');
+    r.ask = (on ? o.ask : m.ask).concat(f ? [] : s.asks);
+    r.has = p.has.concat('スマホ対応', '検索・AI対策の基本設定');
+    if (!on && m.start) r.has.unshift('インスタ連携（初期設定 ' + yen(inc(m.start)) + '）');
+    if (p === CUSTOM) r.has.unshift(s.feats.indexOf('shop') >= 0 ? FEATS.shop[0] : '大きなサイトの制作');
+    r.lines = ['プラン：' + r.label, '金額の目安：' + r.value + '（税込）'];
+    if (f) r.lines.push('ご予算：' + (s.bpay === 'month' ? '月 ' : '') + yen(s[s.bpay]) + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
+    r.lines.push('ページ：' + r.names.join('、'));
+    if (!f && s.feats.length) r.lines.push('機能：' + s.feats.map(function (k) { return FEATS[k][0]; }).join('、'));
+    if (r.ask.length) r.lines.push('別途お見積もり：' + r.ask.join('、'));
+    return r;
+  }
+  var li = function (x) { return '<li>' + ic('check', 16) + '<span>' + x + '</span></li>'; };
+  var box = function (title, step, list) { return '<div class="est-box"><h3>' + title + (step ? '<button type="button" data-go="' + step + '">変更する</button>' : '') + '</h3><ul>' + list + '</ul></div>'; };
+  function result() {
+    var r = sum(), h = ask('試算の結果です'), copy = '<button type="button" class="est-copy" id="estCopy">' + ic('copy', 16) + '結果をコピーする</button><div id="estCopied" class="est-lead" aria-live="polite"></div>';
+    var end = '<p class="est-note">金額は税込の目安で、<a href="pricing.html">料金プラン</a>をもとにしています。内容を伺ってから、正式にお見積もりします。</p>' + copy;
+    var price = '<div class="est-price"><span>' + r.label + '</span><b>' + r.value + '</b><small>' + r.sub + '</small></div>';
+    if (r.ai) return h + price + '<div class="est-cols"><div>' + box('対策の内容', 'ai', li(r.ai[2])) + '</div></div>' + end;
+    var o = r.c.once, m = r.c.month, f = r.f, msg = '';
+    h += '<div class="est-switch"><button type="button" data-view="once" aria-pressed="' + r.on + '">買い切り</button><button type="button" data-view="month" aria-pressed="' + !r.on + '"' + (m.p ? '' : ' disabled') + '>' + (m.p ? '月額' : '月額は要相談') + '</button></div>' + price;
+    if (f && (s.bpay === 'once') === r.on) {
+      var low = inc((r.on ? ONCE : MONTH)[0].price), b = s[s.bpay], left = b - inc(r.p.price);
+      if (r.on) msg = f.ok ? 'ご予算' + yen(b) + 'に収まります。' + (left >= 50000 ? '残りの' + yen(left) + 'は、写真や文章、機能の追加にあてられます。' : '')
+        : '買い切りは' + yen(low) + 'からです。ご予算をおさえるなら、月々' + yen(inc(MONTH[0].price)) + 'の月額プランがあります。';
+      else msg = f.ok ? '月々' + yen(b) + 'のご予算に収まります。' : '月額は' + yen(low) + 'からです。いちばん小さいプランの内容を出しています。';
+    } else if (r.on && r.c.n === 4 && r.p.id === 'starter') msg = '3ページ以内にまとめると、ミニ（' + yen(inc(ONCE[0].price)) + '〜）で作れます。';
+    if (msg) h += '<p class="est-msg">' + msg + '</p>';
+    h += '<div class="est-cols"><div>' + box(r.c.n + 'ページ', f ? 'goals' : 'pages', r.names.map(li).join('')) + (r.ask.length ? box('別途お見積もり', f ? '' : 'asks', r.ask.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('')) : '') + '</div><div>'
+      + box('入っているもの', f ? '' : 'feats', r.has.map(li).join(''));
+    if (f && f.out.length) h += box('ご予算に入らなかったもの', 'amount', f.out.map(function (x) {
+      return '<li><span>' + x.name + '</span><small>' + (x.r.p ? x.r.p.name + ' ' + (s.bpay === 'once' ? yen(inc(x.r.p.price)) + '〜' : '月 ' + yen(inc(x.r.p.price))) : '別途') + '</small></li>';
+    }).join(''));
+    h += '</div></div>';
+    if (m.p && o.p !== CUSTOM) {
+      var x3 = inc(o.p.price), y3 = inc(m.p.price) * 36 + inc(m.start), t = Math.max(x3, y3);
+      h += '<div class="est-box" style="margin-top:14px"><h3>3年間の合計（税込）</h3>' + [['買い切り ' + o.p.name, x3, r.on, '〜'], ['月額 ' + m.p.name, y3, !r.on, '']].map(function (z) {
+        return '<div class="est-yr' + (z[2] ? ' is-on' : '') + '"><div><span>' + z[0] + '</span><span>' + yen(z[1]) + z[3] + '</span></div><i style="width:' + z[1] / t * 100 + '%"></i></div>';
+      }).join('') + '<p class="est-note">買い切りは、サーバーとドメインの維持費（月1,000〜3,000円ほど）が別にかかり、更新は1回ごとのお見積もりです。</p></div>';
+    }
+    if (r.on) h += '<p class="est-note">納期の目安：' + r.p.term + '</p>';
+    return h + end + (f ? ' <button type="button" class="est-copy" id="estEdit">' + ic('pencil', 16) + 'ページや機能を選び直す</button>' : '');
+  }
+
+  /* 下のバーと保存。選ぶたびに呼ぶ */
+  function sync() {
+    var last = s.step === 'result', r = sum(), pick = s.step === 'start' || s.step === 'pay' || s.step === 'kind' || (s.step === 'ai' && !s.done);
+    $('estFoot').hidden = s.step === 'start';
+    $('estLiveL').textContent = pick ? '' : last ? r.label : '目安　' + r.label;
+    $('estLiveV').textContent = pick ? '' : r.value;
+    $('estMain').innerHTML = pick && !s.done ? '' : last ? '<a class="est-next" id="estGo" href="contact.html' + r.href + '">相談する' + ic('arrow-right', 18) + '</a>'
+      : '<button type="button" class="est-next" id="estNext">' + (s.done || flow()[flow().indexOf(s.step) + 1] === 'result' ? '結果を見る' : '次へ') + ic('arrow-right', 18) + '</button>';
+    document.querySelectorAll('[data-amt]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.amt === s[s.bpay]); });
     try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   }
+  function draw(dir) {
+    var fl = flow(), i = fl.indexOf(s.step);
+    if (i < 0) { i = 0; s.step = 'start'; }
+    if (s.step === 'result') s.done = true;
+    $('estProg').innerHTML = fl.slice(1).map(function (x, n) { return '<i class="' + (n < i ? 'is-on' : '') + '"></i>'; }).join('');
+    $('estCount').textContent = i === 0 ? '' : s.step === 'result' ? '結果' : i + ' / ' + (fl.length - 2);
+    document.querySelector('.est-top').style.visibility = i ? '' : 'hidden';
+    var v = $('estView');
+    v.innerHTML = SCREEN[s.step](); sync();
+    if (!dir) return;
+    v.classList.remove('is-fwd', 'is-back'); void v.offsetWidth; v.classList.add(dir === 'back' ? 'is-back' : 'is-fwd');
+    v.querySelector('h2').focus({ preventScroll: true });
+    var top = $('estApp').getBoundingClientRect().top;
+    if (top < 60 || top > innerHeight / 2) $('estApp').scrollIntoView();
+  }
+  /* 画面の移動。ブラウザの「戻る」でも1つ前の質問に戻れる */
+  function go(step) {
+    s.step = step;
+    history.pushState({ est: step, n: ((history.state && history.state.n) || 0) + 1 }, '');
+    draw('fwd');
+  }
+  function back() {
+    if (history.state && history.state.n) { history.back(); return; }
+    var fl = flow(); s.step = fl[Math.max(0, fl.indexOf(s.step) - 1)]; history.replaceState({ est: s.step, n: 0 }, ''); draw('back');
+  }
+  window.addEventListener('popstate', function (e) { if (e.state && e.state.est) { s.step = e.state.est; draw('back'); } });
+
   function setAmount(v, typing) {
-    s[s.bpay] = Math.min(99999999, v || 0); s.view = null; $('estRange').value = s[s.bpay];
+    s[s.bpay] = Math.min(99999999, Math.max(0, v || 0)); s.view = null; $('estRange').value = s[s.bpay];
     if (!typing) $('estAmt').value = s[s.bpay].toLocaleString('ja-JP');
-    draw();
+    sync();
   }
   var digits = function (t) { return +t.normalize('NFKC').replace(/[^0-9]/g, ''); };
+  function copy() {
+    var out = $('estCopied'), t = text();
+    var manual = function () { out.innerHTML = '下の文章を選んでコピーしてください。<textarea readonly aria-label="試算の結果"></textarea>'; out.lastChild.value = t; out.lastChild.select(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { out.textContent = 'コピーしました。'; }, manual); else manual();
+  }
+  function text() { return '【料金の試算】\n' + sum().lines.map(function (x) { return '・' + x; }).join('\n') + '\n'; }
 
-  document.addEventListener('click', function (e) {
+  $('estApp').addEventListener('click', function (e) {
     var b = e.target.closest('button,#estGo'); if (!b) return;
-    if (b.id === 'estGo') { try { localStorage.setItem('Linplan_estimate', now.text); } catch (x) {} return; }
-    if (b.id === 'estSee') { $('estSheet').scrollIntoView(); return; }
-    if (b.id === 'estCopy') {
-      var box = $('estCopied'), t = now.text;
-      var manual = function () { box.innerHTML = '下の文章を選んでコピーしてください。<textarea readonly aria-label="試算の結果"></textarea>'; box.lastChild.value = t; box.lastChild.select(); };
-      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { box.textContent = 'コピーしました。'; }, manual); else manual();
-      return;
+    var d = b.dataset, fl = flow();
+    if (b.id === 'estGo') { try { localStorage.setItem('Linplan_estimate', text()); } catch (x) {} }
+    else if (b.id === 'estCopy') copy();
+    else if (b.id === 'estBack') back();
+    else if (b.id === 'estNext') go(s.done ? 'result' : fl[fl.indexOf(s.step) + 1]);
+    else if (b.id === 'estReset') { s = fresh(); go('start'); }
+    else if (b.id === 'estEdit') { var c = sum().c; s.pages = c.pages.slice(); s.feats = c.feats.slice(); s.extra = 0; s.asks = []; s.view = sum().on ? 'once' : 'month'; s.kind = 'new'; s.mode = 'wants'; go('pages'); }
+    else if (d.go) go(d.go);
+    else if (d.view) { s.view = d.view; draw(); document.querySelector('[data-view=' + d.view + ']').focus(); }
+    else if (d.add) setAmount(s[s.bpay] + d.add * (s.bpay === 'once' ? 10000 : 1000));
+    else if (d.amt) setAmount(+d.amt);
+    else if (d.extra) { s.extra = Math.min(30, Math.max(0, s.extra + +d.extra)); $('estExtra').textContent = s.extra; sync(); }
+    else if (d.set) {
+      var kv = d.set.split(':');
+      if (s[kv[0]] !== kv[1] || s.step === 'start') { s.view = null; if (kv[0] !== 'ai') s.done = false; }
+      s[kv[0]] = kv[1]; fl = flow(); go(s.done ? 'result' : fl[fl.indexOf(s.step) + 1]);
     }
-    var view = b.dataset.view;
-    if (b.dataset.mode) { s.mode = b.dataset.mode; s.view = null; }
-    else if (view) s.view = view;
-    else if (b.id === 'estPlus') s.extra = Math.min(30, s.extra + 1);
-    else if (b.id === 'estMinus') s.extra = Math.max(0, s.extra - 1);
-    else if (b.id === 'estReset') { s = fresh(); inputs(); }
-    else if (b.id === 'estEdit') { s.view = now.view; s.pages = now.c.pages.slice(); s.feats = now.c.feats.slice(); s.extra = 0; s.kind = 'new'; s.mode = 'wants'; inputs(); document.querySelector('.est-modes').scrollIntoView({ block: 'center' }); }
-    else return;
-    draw();
-    if (view) document.querySelector('[data-view=' + view + ']').focus();
   });
-  document.addEventListener('change', function (e) {
+  $('estApp').addEventListener('change', function (e) {
     var t = e.target, n = t.name;
     if (t.id === 'estAmt') return setAmount(digits(t.value));
-    if (n === 'goals' || n === 'pages' || n === 'feats' || n === 'asks') { s[n] = s[n].filter(function (x) { return x !== t.value; }); if (t.checked) s[n].push(t.value); if (n === 'goals') s.view = null; }
-    else if (n === 'bpay' || n === 'kind' || n === 'ai') { s[n] = t.value; s.view = null; if (n === 'bpay') amount(); }
-    else return;
-    draw();
+    if (t.type !== 'checkbox') return;
+    s[n] = s[n].filter(function (x) { return x !== t.value; }); if (t.checked) s[n].push(t.value);
+    sync();
   });
-  $('estAmt').addEventListener('input', function (e) { setAmount(digits(e.target.value), true); });
-  $('estRange').addEventListener('input', function (e) { setAmount(+e.target.value); });
-  inputs(); draw();
-
-  /* スマホ：結果が画面に無いあいだだけ、下に金額を出す */
-  if ('IntersectionObserver' in window) {
-    var seen = {}, io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { seen[x.target.className.split(' ')[0]] = x.isIntersecting; });
-      $('estBar').classList.toggle('is-on', !!seen.est && !seen['est-sheet']);
-    });
-    io.observe(document.querySelector('.est')); io.observe($('estSheet'));
-  }
+  $('estApp').addEventListener('input', function (e) {
+    if (e.target.id === 'estAmt') setAmount(digits(e.target.value), true);
+    if (e.target.id === 'estRange') setAmount(+e.target.value);
+  });
+  if (history.state && history.state.est) s.step = history.state.est; else { s.step = 'start'; s.done = false; history.replaceState({ est: 'start', n: 0 }, ''); }
+  draw();
 })();
 </script>
 <script src="theme.js"></script>
