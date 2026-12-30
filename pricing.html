@@ -16,14 +16,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:site_name" content="Linplan">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="料金プラン｜船橋のホームページ制作 月額9,900円〜【Linplan】">
-<meta property="og:description" content="Linplan の料金プラン。初期費用0円〜・月額9,900円〜のサブスク型（月額プラン）と、買い切り10万円〜の2つの持ち方から選べます。3年・5年の総額の目安も掲載。AEO/GEO標準対応。">
+<meta property="og:description" content="Linplan の料金プラン。制作費0円・初期設定3万円〜・月額9,900円〜のサブスク型（月額プラン）と、買い切り10万円〜の2つの持ち方から選べます。3年・5年の総額の目安も掲載。AEO/GEO標準対応。">
 <meta property="og:url" content="https://linplan.jp/pricing.html">
 <meta property="og:image" content="https://linplan.jp/images/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="料金プラン｜船橋のホームページ制作 月額9,900円〜【Linplan】">
-<meta name="twitter:description" content="Linplan の料金プラン。初期費用0円〜・月額9,900円〜のサブスク型（月額プラン）と、買い切り10万円〜の2つの持ち方から選べます。3年・5年の総額の目安も掲載。AEO/GEO標準対応。">
+<meta name="twitter:description" content="Linplan の料金プラン。制作費0円・初期設定3万円〜・月額9,900円〜のサブスク型（月額プラン）と、買い切り10万円〜の2つの持ち方から選べます。3年・5年の総額の目安も掲載。AEO/GEO標準対応。">
 <meta name="twitter:image" content="https://linplan.jp/images/ogp.png">
-<meta name="description" content="Linplan の料金プラン。初期費用0円〜・月額9,900円〜のサブスク型（月額プラン）と、買い切り10万円〜の2つの持ち方から選べます。3年・5年の総額の目安も掲載。AEO/GEO標準対応。">
+<meta name="description" content="Linplan の料金プラン。制作費0円・初期設定3万円〜・月額9,900円〜のサブスク型（月額プラン）と、買い切り10万円〜の2つの持ち方から選べます。3年・5年の総額の目安も掲載。AEO/GEO標準対応。">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +56,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     { "@type": "Offer", "name": "月額 スタンダード", "priceCurrency": "JPY",
       "priceSpecification": { "@type": "UnitPriceSpecification", "price": 16500, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "月額 プレミアム", "priceCurrency": "JPY",
-      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 22000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 30000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
+    { "@type": "Offer", "name": "月額 見守り（2年目から）", "priceCurrency": "JPY",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 5000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "買い切り ミニ", "priceCurrency": "JPY",
       "priceSpecification": { "@type": "PriceSpecification", "minPrice": 100000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "買い切り スターター", "priceCurrency": "JPY",
@@ -167,7 +169,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .cmp--total td:nth-child(2), .cmp--total td:nth-child(3) { font-family: var(--en); font-weight: 700; color: var(--orange-deep); white-space: nowrap; }
 /* 6列の比較表は狭い画面で横スクロール（文字が1字ずつ折り返さないように） */
 .cmp--wide { min-width: 860px; }
-@media (max-width: 760px) { .cmp--total { min-width: 560px; } .cmp--wide { min-width: 720px; } }
+@media (max-width: 760px) { .cmp--total { min-width: 560px; } .cmp--wide { min-width: 720px; } .cmp--init { min-width: 0; } .cmp--init .row-h { white-space: normal; } .cmp--init th, .cmp--init td { padding-left: 6px; padding-right: 6px; } .cmp--init th { white-space: nowrap; font-size: .8rem; } }
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -225,6 +227,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
+
 <!-- 選び方ガイド -->
 <section class="section section--white">
   <div class="container">
@@ -233,7 +236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#monthly" class="choice">
         <span class="choice__tag"><i class="choice__leaf" style="background:var(--teal)"></i>月額プラン</span>
         <div class="choice__price">¥9,900<small>〜 /月（税別）</small></div>
-        <div class="choice__note">初期費用0円〜。更新も保守もおまかせ。</div>
+        <div class="choice__note">制作費0円、初期設定3万円〜。更新も保守もおまかせ。</div>
         <ul>
           <li>初期費用をおさえて始めたい</li>
           <li>更新・保守・トラブル対応は任せたい</li>
@@ -260,16 +263,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- 月額プラン -->
 <section class="section" id="monthly">
   <div class="container">
-    <div class="section__head reveal"><span class="eyebrow">Monthly</span><h2><span class="h-seg">月額プラン（サブスク型）：</span><span class="h-seg">月々のお支払いで、ぜんぶおまかせ</span></h2><p class="section__lead">初期費用0円〜、月々のお支払いだけ。<br class="dt">更新も保守も、困ったときの相談もまとめてお任せいただけます。<br class="dt">船橋近郊へは直接お伺いします。</p></div>
+    <div class="section__head reveal"><span class="eyebrow">Monthly</span><h2><span class="h-seg">月額プラン（サブスク型）：</span><span class="h-seg">月々のお支払いで、ぜんぶおまかせ</span></h2><p class="section__lead">制作費は0円。初期設定費用3万円〜と、月々のお支払いで始められます。<br class="dt">更新も保守も、困ったときの相談もまとめてお任せいただけます。<br class="dt">船橋近郊へは直接お伺いします。</p></div>
     <div class="menu-note reveal">
       <span class="menu-note__label">3プラン共通</span>
-      <span class="menu-note__item">初期費用 0円〜（内容に応じてお見積もり）</span>
-      <span class="menu-note__item">最低契約期間 12ヶ月</span>
       <span class="menu-note__item">スマホ対応</span>
-      <span class="menu-note__item">SEO・AEO・GEO標準対応</span>
+      <span class="menu-note__item">お問い合わせフォーム</span>
       <span class="menu-note__item">サーバー・ドメイン・SSL管理</span>
-      <span class="menu-note__item">月々の更新代行</span>
-      <span class="menu-note__item">不具合対応・電話/メールサポート</span>
+      <span class="menu-note__item">バックアップと安全対策</span>
+      <span class="menu-note__item">不具合対応・困りごとの相談</span>
+      <span class="menu-note__item">SEO・AEO・GEO標準対応</span>
+      <span class="menu-note__item">最低契約期間 12か月</span>
     </div>
     <div class="menu-plans">
       <div class="menu-plan reveal">
@@ -278,35 +281,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-plan__price">¥9,900<small>/月（税別）</small></span>
         </div>
-        <p class="menu-plan__for">まずは小さく、1ページから試したい方に</p>
+        <p class="menu-plan__for">まずは1ページから、小さく始めたい方に</p>
         <div class="menu-plan__body">
           <div class="menu-plan__items">
             <ul>
-              <li>トップページ1枚のサイト制作</li>
-              <li>お問い合わせフォーム</li>
-              <li>検索エンジンへの登録・情報送信</li>
+              <li>1ページのサイト制作（制作費0円）</li>
+              <li>文章・写真の更新や軽い変更（合わせて月1回、30分以内）</li>
+              <li>お知らせの更新代行（月2回まで）</li>
+              <li>検索・AI対策のレポートと改善提案（3か月に1回）</li>
             </ul>
           </div>
           <div class="menu-plan__side">
-            <a href="contact.html#plan=monthly-light" class="btn btn--ink hand">このプランで相談する</a>
+            <a href="contact.html#plan=monthly-light" class="btn btn--primary hand" style="transform:none">このプランで相談する</a>
           </div>
         </div>
       </div>
       <div class="menu-plan reveal">
         <div class="menu-plan__head">
-          <span class="menu-plan__name">スタンダード<span class="menu-plan__badge">おすすめ</span></span>
+          <span class="menu-plan__name">スタンダード<span class="menu-plan__badge">自分でも更新できる</span></span>
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-plan__price">¥16,500<small>/月（税別）</small></span>
         </div>
-        <p class="menu-plan__for">ページを増やして、集客を伸ばしたい方に</p>
+        <p class="menu-plan__for">ページを分けて、自分でもお知らせや料金を直したい方に</p>
         <div class="menu-plan__body">
           <div class="menu-plan__items">
-            <p class="menu-plan__plus"><b>ライトの全内容</b> ＋</p>
             <ul>
-              <li>2〜6ページ構成・CMS付き</li>
-              <li>ブログ・お知らせ機能（インスタ連携で自動更新）</li>
-              <li>CMSアップデートなどの保守</li>
-              <li>ブログ運用のサポート（ネタ出し・書き方）</li>
+              <li>3ページまでのサイト制作（制作費0円）</li>
+              <li>ご自身で編集できる画面（お知らせ・料金表・よくある質問など3か所まで）</li>
+              <li>文章・写真の更新や軽い変更（合わせて月2回、1回30分以内）</li>
+              <li>お知らせの更新代行（月2回まで）</li>
+              <li>検索・AI対策のレポートと改善提案（3か月に1回）</li>
+              <li>インスタ連携</li>
             </ul>
           </div>
           <div class="menu-plan__side">
@@ -318,28 +323,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="menu-plan__head">
           <span class="menu-plan__name">プレミアム</span>
           <span class="leader" aria-hidden="true"></span>
-          <span class="menu-plan__price">¥22,000<small>/月（税別）</small></span>
+          <span class="menu-plan__price">¥30,000<small>/月（税別）</small></span>
         </div>
-        <p class="menu-plan__for">更新も分析も、しっかり運営したい方に</p>
+        <p class="menu-plan__for">更新も改善も、毎月相談しながら進めたい方に</p>
         <div class="menu-plan__body">
           <div class="menu-plan__items">
-            <p class="menu-plan__plus"><b>スタンダードの全内容</b> ＋</p>
             <ul>
-              <li>7〜12ページのしっかり構成</li>
-              <li>月1回のアクセスレポート＋改善提案</li>
-              <li>更新のご依頼を優先対応</li>
-              <li>年1回のデザイン見直し</li>
-              <li>インスタ投稿からのブログ記事 月1本</li>
+              <li>5ページまでのサイト制作（制作費0円）</li>
+              <li>ご自身で編集できる画面（3か所まで）</li>
+              <li>更新・修正・お知らせの代行（月3時間まで、回数は自由）</li>
+              <li>検索・AI対策のレポートと改善提案（毎月）</li>
+              <li>月1回のオンライン打ち合わせ（30分）</li>
+              <li>インスタ連携</li>
             </ul>
           </div>
           <div class="menu-plan__side">
-            <a href="contact.html#plan=monthly-premium" class="btn btn--ink hand">このプランで相談する</a>
+            <a href="contact.html#plan=monthly-premium" class="btn btn--outline hand" style="transform:none">このプランで相談する</a>
           </div>
         </div>
       </div>
     </div>
-    <p class="svc-note reveal">初期費用は、各プランに含まれる内容で作る場合は0円です。ページの追加、予約・ネット販売などの機能、原稿や写真の用意が必要な場合は、内容に応じて初期費用をお見積もりします。お見積もりは無料で、ご納得いただいてからのご契約です。</p>
-    <p class="svc-note reveal">ドメイン（ネット上の住所）はお客様名義でご用意します。<br class="dt">解約後もサイトを続けたい場合は、データごとのお引き渡しができます。<br>大きな改修・新機能の追加は別途お見積もりです。</p>
+    <div class="section__head reveal" style="margin-top:56px"><h2>制作費は0円です</h2><p class="section__lead">公開後の管理や更新を続けてお任せいただくため、制作費はいただいていません。<br class="dt">月額は、サーバーの管理・更新・保守・相談など、公開したあとの運用にかかる料金です。<br class="dt">制作費を分割したものではないので、12か月を過ぎても、同じ内容なら月額は変わりません。</p></div>
+    <div class="section__head reveal" style="margin-top:56px"><h2>最初にかかる費用</h2><p class="section__lead">初期設定費用は、どのプランも3万円です。<br class="dt">足りないものだけ、あとから足せます。</p></div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="cmp cmp--total cmp--init">
+        <thead><tr><th>内容（税別）</th><th>ライト</th><th>スタンダード<br>プレミアム</th></tr></thead>
+        <tbody>
+          <tr><td class="row-h">サイトの制作費<small>各プランのページ数まで</small></td><td>0円</td><td>0円</td></tr>
+          <tr><td class="row-h">初期設定<small>サーバーやドメインの設定、公開の準備</small></td><td>30,000円</td><td>30,000円</td></tr>
+          <tr><td class="row-h">ページの追加<small>1ページあたり。合計5ページまで</small></td><td>20,000円</td><td>20,000円</td></tr>
+          <tr><td class="row-h">自分で編集できる画面<small>3か所まで</small></td><td>40,000円</td><td>込み</td></tr>
+          <tr><td class="row-h">インスタ連携</td><td>5,500円</td><td>込み</td></tr>
+          <tr><td class="row-h">予約機能</td><td>－</td><td>30,000円〜</td></tr>
+          <tr><td class="row-h">ネットショップ機能</td><td>－</td><td>60,000円〜</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="svc-note reveal">予約とネットショップは、外部のサービスをつなぐ形です。<br class="dt">そのサービスの利用料は、お客様のご負担になります。<br class="dt">6ページ以上のサイトや、原稿・写真の用意が必要な場合は、別途お見積もりします。</p>
+    <div class="section__head reveal" style="margin-top:56px"><h2>2年目からは「見守り」も選べます</h2><p class="section__lead">公開から1年たったら、どのプランからも月5,000円（税別）の「見守り」に変えられます。<br class="dt">サーバーの管理・安全対策・不具合対応はそのままで、更新はご自身でする形です。<br class="dt">困りごとの相談は月1回まで。ご自身での更新には、編集できる画面が必要です。<br class="dt">ページ数と編集できる画面は、公開したときのままです。</p></div>
+    <p class="svc-note reveal">ドメイン（ネット上の住所）はお客様名義でご用意します。<br class="dt">解約後もサイトを続けたい場合は、データごとのお引き渡しができます。<br>大きな改修や、回数・時間を超える作業は、始める前にお見積もりします。</p>
   </div>
 </section>
 
@@ -447,14 +469,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <table class="cmp cmp--total">
         <thead><tr><th>プラン</th><th>3年の総額</th><th>5年の総額</th><th>含まれるもの</th></tr></thead>
         <tbody>
-          <tr><td class="row-h">月額 ライト<small>1ページ</small></td><td>356,400円</td><td>594,000円</td><td>制作・サーバー/SSL管理・更新代行・不具合対応</td></tr>
-          <tr><td class="row-h">月額 スタンダード<small>2〜6ページ・CMS</small></td><td>594,000円</td><td>990,000円</td><td>同上＋ブログ機能・CMS保守</td></tr>
+          <tr><td class="row-h">月額 ライト<small>1ページ</small></td><td>386,400円</td><td>624,000円</td><td>サーバー/SSL管理・更新代行・不具合対応（制作費0円）</td></tr>
+          <tr><td class="row-h">月額 ライト<small>1ページ、2年目から見守り</small></td><td>268,800円</td><td>388,800円</td><td>同上（2年目からの更新はご自身で）</td></tr>
+          <tr><td class="row-h">月額 スタンダード<small>3ページまで</small></td><td>624,000円</td><td>1,020,000円</td><td>同上＋自分で編集できる画面・インスタ連携</td></tr>
           <tr><td class="row-h">買い切り ミニ<small>1〜3ページ</small></td><td>10万円＋維持費</td><td>10万円＋維持費</td><td>制作一式。維持費は別途（下記）</td></tr>
           <tr><td class="row-h">買い切り スターター<small>5〜8ページ</small></td><td>35万円＋維持費</td><td>35万円＋維持費</td><td>制作一式。維持費は別途（下記）</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="svc-note reveal">金額はすべて税別の目安です。月額は「月額×月数」で計算しています（ライト 9,900円×36か月／60か月、スタンダード 16,500円×36か月／60か月）。月額プランの金額には、サーバー・SSL・ドメインの管理が含まれます（ドメインはお客様名義でご用意します）。<br>買い切りの場合、サーバー・ドメインの維持費（一般的に月1,000〜3,000円程度）がかかります。更新や保守を外部に頼む場合は、さらに月5,000〜30,000円程度が目安です（<a href="blog/hp-cost-2026.html">制作費の相場の記事</a>を参照）。<br>更新は自分たちで行うか必要なときだけ頼むなら買い切り、更新もまとめて任せたいなら月額が向いています。<br>船橋・近隣の相場は<a href="blog/funabashi-homepage-hiyo.html">こちらの記事</a>で詳しく比べています。</p>
+    <p class="svc-note reveal">金額はすべて税別の目安です。月額プランは制作費0円なので、「初期設定費用＋月額×月数」で計算しています（初期設定費用3万円、ライト 9,900円、スタンダード 16,500円、見守り 5,000円。2年目から見守りにする場合は、1年目の12か月を9,900円で計算し、ご自身で編集できる画面の費用は含めていません）。月額プランの金額には、サーバー・SSL・ドメインの管理が含まれます（ドメインはお客様名義でご用意します）。<br>買い切りの場合、サーバー・ドメインの維持費（一般的に月1,000〜3,000円程度）がかかります。更新や保守を外部に頼む場合は、さらに月5,000〜30,000円程度が目安です（<a href="blog/hp-cost-2026.html">制作費の相場の記事</a>を参照）。<br>更新は自分たちで行うか必要なときだけ頼むなら買い切り、更新もまとめて任せたいなら月額が向いています。<br>船橋・近隣の相場は<a href="blog/funabashi-homepage-hiyo.html">こちらの記事</a>で詳しく比べています。</p>
   </div>
 </section>
 
@@ -469,7 +492,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li>ランディングページ（LP）</li>
       <li>写真撮影・取材</li>
       <li>原稿（文章）の作成</li>
-      <li>ページの追加</li>
       <li>独自ドメイン・サーバーの取得</li>
       <li>独自ドメインのメール設定</li>
       <li>Googleビジネスプロフィールの初期設定</li>
@@ -478,7 +500,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li>広告運用の代行</li>
       <li>集客のご相談</li>
       <li>ブログ記事の制作</li>
-      <li>インスタ連携（投稿をサイトに自動表示）</li>
+      <li>インスタ連携（投稿を自動表示、初期設定5,500円）</li>
       <li>予約・問い合わせの仕組みづくり</li>
       <li>更新回数の追加</li>
     </ul>
