@@ -170,6 +170,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 /* 6列の比較表は狭い画面で横スクロール（文字が1字ずつ折り返さないように） */
 .cmp--wide { min-width: 860px; }
 @media (max-width: 760px) { .cmp--total { min-width: 560px; } .cmp--wide { min-width: 720px; } .cmp--init { min-width: 0; } .cmp--init .row-h { white-space: normal; } .cmp--init th, .cmp--init td { padding-left: 6px; padding-right: 6px; } .cmp--init th { white-space: nowrap; font-size: .8rem; } }
+/* お支払いの流れ */
+.pay-flow { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; max-width: 900px; margin: 0 auto; padding: 0; }
+.pay-flow li { position: relative; padding: 24px 18px 0 0; border-top: 2px solid var(--line); }
+.pay-flow li::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
+.pay-flow span { display: block; font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
+.pay-flow b { display: block; font-size: 1.08rem; line-height: 1.7; }
+.pay-flow small { display: block; font-size: .82rem; color: var(--ink-soft); line-height: 1.7; }
+/* 月額制を選ぶ前の確認表 */
+.cmp--check { max-width: 900px; min-width: 0; margin: 0 auto; }
+.cmp--check th, .cmp--check td { text-align: left; }
+.cmp--check .row-h { width: 38%; }
+@media (max-width: 760px) {
+  .pay-flow { grid-template-columns: 1fr; border-left: 2px solid var(--line); margin-left: 7px; }
+  .pay-flow li { border-top: 0; padding: 0 0 20px 20px; }
+  .pay-flow li:last-child { padding-bottom: 0; }
+  .pay-flow li::before { top: 4px; left: -8px; }
+  .cmp--check { min-width: 0; }
+  .cmp--check thead { display: none; }
+  .cmp--check tbody tr:first-child td:first-child { border-top: 2px solid var(--ink); }
+  .cmp--check td { display: block; width: auto; }
+  .cmp--check .row-h, .cmp--check tr:last-child .row-h { width: auto; border-bottom: 0; padding-bottom: 0; }
+}
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -222,7 +244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="phero">
   <div class="container">
     <span class="eyebrow">Pricing</span>
-    <h1>無理のない予算で、<br>ちゃんと成果を。</h1>
+    <h1>無理のない予算で、<br>小さく始める。</h1>
     <p>月々払いで気軽にはじめるか、買い切りで資産として持つか。<br class="dt">ご予算と運用のしかたに合わせて、2つの「持ち方」から選べます。<br class="dt">それぞれの制作内容と進め方は <a href="services.html">サービス紹介</a> にまとめています。<br class="dt">船橋市内・近隣での対面サポートや制作の進め方は<a href="./">船橋のホームページ制作（トップページ）</a>でもご紹介しています。</p>
   </div>
 </header>
@@ -356,14 +378,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr><td class="row-h">ページの追加<small>1ページあたり。合計5ページまで</small></td><td>20,000円</td><td>20,000円</td></tr>
           <tr><td class="row-h">自分で編集できる画面<small>3か所まで</small></td><td>40,000円</td><td>込み</td></tr>
           <tr><td class="row-h">インスタ連携</td><td>5,500円</td><td>込み</td></tr>
-          <tr><td class="row-h">予約機能</td><td>－</td><td>30,000円〜</td></tr>
-          <tr><td class="row-h">ネットショップ機能</td><td>－</td><td>60,000円〜</td></tr>
+          <tr><td class="row-h">予約機能</td><td>対象外</td><td>30,000円〜</td></tr>
+          <tr><td class="row-h">ネットショップ機能</td><td>対象外</td><td>60,000円〜</td></tr>
         </tbody>
       </table>
     </div>
     <p class="svc-note reveal">予約とネットショップは、外部のサービスをつなぐ形です。<br class="dt">そのサービスの利用料は、お客様のご負担になります。<br class="dt">6ページ以上のサイトや、原稿・写真の用意が必要な場合は、別途お見積もりします。</p>
+    <div class="section__head reveal" style="margin-top:56px"><h2>お支払いの流れ</h2><p class="section__lead">月額は公開したあとの料金なので、制作しているあいだはかかりません。</p></div>
+    <ol class="pay-flow reveal">
+      <li><span>ご契約</span><b>30,000円（税別）</b><small>初期設定費用です。ページや機能を足す場合は、その費用も加わります。</small></li>
+      <li><span>制作中</span><b>月額 0円</b><small>お話を伺い、設計とデザインを確認していただきながら作ります。</small></li>
+      <li><span>公開</span><b>月額スタート</b><small>管理・更新・保守・ご相談が始まります。最低12か月です。</small></li>
+      <li><span>12か月のあと</span><b>3つから選べます</b><small>同じプランを続ける、「見守り」に変える、解約する（1か月単位）。</small></li>
+    </ol>
     <div class="section__head reveal" style="margin-top:56px"><h2>2年目からは「見守り」も選べます</h2><p class="section__lead">公開から1年たったら、どのプランからも月5,000円（税別）の「見守り」に変えられます。<br class="dt">サーバーの管理・安全対策・不具合対応はそのままで、更新はご自身でする形です。<br class="dt">困りごとの相談は月1回まで。ご自身での更新には、編集できる画面が必要です。<br class="dt">ページ数と編集できる画面は、公開したときのままです。</p></div>
-    <p class="svc-note reveal">ドメイン（ネット上の住所）はお客様名義でご用意します。<br class="dt">解約後もサイトを続けたい場合は、データごとのお引き渡しができます。<br>大きな改修や、回数・時間を超える作業は、始める前にお見積もりします。</p>
+    <p class="svc-note reveal">ドメイン（ネット上の住所）はお客様名義でご用意します。<br class="dt">解約後もサイトを続けたい場合は、データごとのお引き渡しができます（別途費用）。<br>大きな改修や、回数・時間を超える作業は、始める前にお見積もりします。</p>
+    <div class="section__head reveal" style="margin-top:56px"><h2><span class="h-seg">月額制を選ぶ前に、</span><span class="h-seg">確認したい6つのこと</span></h2><p class="section__lead">同じ「月額制」でも、中身は会社によって違います。<br class="dt">他社と比べるときにも、そのままお使いください。</p></div>
+    <div class="reveal">
+      <table class="cmp cmp--check">
+        <thead><tr><th>確認すること</th><th>Linplanの場合</th></tr></thead>
+        <tbody>
+          <tr><td class="row-h">制作費のほかに、最初にかかる費用は？</td><td>初期設定費用3万円（税別）です。ページや機能を足す場合の金額は、上の表に載せています。</td></tr>
+          <tr><td class="row-h">毎月の更新は、どこまで月額に入っている？</td><td>ライトは、文章・写真の更新や軽い変更が月1回（30分以内）と、お知らせが月2回です。プランごとの回数と時間は、上に載せています。</td></tr>
+          <tr><td class="row-h">AIO・SEO対策は別料金？</td><td>基本の対策は、どのプランにも追加料金なしで入っています。</td></tr>
+          <tr><td class="row-h">相談する相手は誰？</td><td>作った本人（坪山）です。途中で担当者が変わることはありません。</td></tr>
+          <tr><td class="row-h">最低何か月の契約？</td><td>12か月です。そのあとは1か月単位で解約できます。</td></tr>
+          <tr><td class="row-h">解約したら、ドメインとサイトはどうなる？</td><td>サイトの公開は止まります。ドメイン（ネット上の住所）はお客様名義なので、そのままお持ちいただけます。サイトのデータも、ご希望があればお渡しできます（別途費用）。</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -416,7 +459,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="menu-plan reveal">
         <div class="menu-plan__head">
-          <span class="menu-plan__name">スタンダード<span class="menu-plan__badge">人気 No.1</span></span>
+          <span class="menu-plan__name">スタンダード<span class="menu-plan__badge">おすすめ</span></span>
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-plan__price">¥70<small>万円〜（税別）</small></span>
         </div>
@@ -431,7 +474,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="menu-plan__side">
             <span class="menu-plan__term">納期 6〜12週間</span>
-            <span class="menu-plan__ref">参考：制作会社に依頼した場合の一般的な相場は100万円〜です</span>
             <a href="contact.html#plan=standard" class="btn btn--primary hand" style="transform:none">このプランで相談する</a>
           </div>
         </div>
@@ -518,16 +560,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <table class="cmp cmp--wide">
         <thead><tr><th></th><th>大手制作会社</th><th>クラウドソーシング</th><th>他のフリーランス</th><th>全国の月額制作サービス</th><th class="is-lp">Linplan</th></tr></thead>
         <tbody>
-          <tr><td class="row-h">価格</td><td>100〜500万円</td><td>低価格〜不安定</td><td>まちまち</td><td>月3,000円台〜2万円程度</td><td class="is-lp">大手の半額〜1/3</td></tr>
-          <tr><td class="row-h">納期</td><td>3〜6ヶ月</td><td>バラつき</td><td>個人差</td><td>まちまち</td><td class="is-lp">4〜12週間で明確</td></tr>
-          <tr><td class="row-h">AEO/GEO対応</td><td>オプション</td><td>非対応が多い</td><td>非対応が多い</td><td>まちまち</td><td class="is-lp">標準・追加料金なし</td></tr>
-          <tr><td class="row-h">Web/アプリ/AI</td><td>部署ごと</td><td>都度発注</td><td>Web中心が多い</td><td>Web中心が多い</td><td class="is-lp">ひとりで一気通貫</td></tr>
-          <tr><td class="row-h">コード・データ所有権</td><td>制約あり</td><td>まちまち</td><td>まちまち</td><td>解約時に持ち出せない・買い取りが必要な場合がある</td><td class="is-lp">100%お渡し</td></tr>
-          <tr><td class="row-h">打ち合わせ</td><td>対面・オンライン</td><td>オンライン中心</td><td>まちまち</td><td>オンラインのみが多い</td><td class="is-lp">船橋近郊は対面、全国オンライン</td></tr>
-          <tr><td class="row-h">解約・納品後のデータ</td><td>契約による</td><td>契約による</td><td>まちまち</td><td>契約による（持ち出せない場合がある）</td><td class="is-lp">データごとお引き渡し</td></tr>
+          <tr><td class="row-h">価格</td><td>100万円を超えることが多い</td><td>幅が広い</td><td>人による</td><td>月3,000円台〜2万円程度</td><td class="is-lp">月額9,900円〜（制作費0円、初期設定3万円〜）<br>買い切り10万円〜</td></tr>
+          <tr><td class="row-h">買い切りの納期</td><td>数か月かかることが多い</td><td>人による</td><td>人による</td><td>会社による</td><td class="is-lp">2〜12週間が目安</td></tr>
+          <tr><td class="row-h">AEO/GEO対応</td><td>別料金の場合がある</td><td>人による</td><td>人による</td><td>会社による</td><td class="is-lp">標準・追加料金なし</td></tr>
+          <tr><td class="row-h">Web/アプリ/AI</td><td>担当の部署が分かれることが多い</td><td>内容ごとに依頼</td><td>人による</td><td>Webが中心</td><td class="is-lp">ひとりで一気通貫</td></tr>
+          <tr><td class="row-h">打ち合わせ</td><td>対面・オンライン</td><td>オンライン中心</td><td>人による</td><td>オンラインが中心</td><td class="is-lp">船橋近郊は対面、全国オンライン</td></tr>
+          <tr><td class="row-h">解約・納品後のデータ</td><td>契約による</td><td>契約による</td><td>契約による</td><td>契約による（持ち出せない場合がある）</td><td class="is-lp">買い切りは100%お渡し。月額は解約時に別途費用でお渡し</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="svc-note reveal">Linplan以外の欄は、よくある傾向をもとにした目安です。<br class="dt">条件は依頼先によって違うので、見積もりで確認してください。金額はすべて税別です。</p>
   </div>
 </section>
 
