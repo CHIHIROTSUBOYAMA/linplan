@@ -588,10 +588,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     pay: function () {
       return ask('お支払いは、どちらがいいですか？', 'あとから切り替えて比べられます。') + '<div class="est-cards">'
         + card('bpay', 'once', 'credit-card', '一度に払う（買い切り）', '自社の資産として持てます。更新は必要なときだけ頼めます。', yen(inc(ONCE[0].price)) + '〜')
-        + card('bpay', 'month', 'calendar-days', '毎月払う（月額）', '更新や管理もまとめて任せられます。最低12か月。', '月 ' + yen(inc(MONTH[0].price)) + '〜') + '</div>';
+        + card('bpay', 'month', 'calendar-days', '毎月払う（月額）', '制作費は0円。更新や管理もまとめて任せられます。最低12か月。', '月 ' + yen(inc(MONTH[0].price)) + '〜') + '</div>';
     },
     amount: function () {
-      if (s.bpay === 'month') return ask('どの月額なら、無理なく続けられますか？', '税込の金額です。どのプランも、最初に初期設定費用' + yen(inc(INIT.setup)) + 'がかかります。') + '<div class="est-cards">'
+      if (s.bpay === 'month') return ask('どの月額なら、無理なく続けられますか？', '税込の金額です。どのプランも制作費は0円で、最初に初期設定費用' + yen(inc(INIT.setup)) + 'がかかります。') + '<div class="est-cards">'
         + MONTH.map(function (p, i) { return card('month', i, p.icon, p.name, p.sub, '月 ' + yen(inc(p.price))); }).join('') + '</div>';
       return ask('ご予算は、いくらくらいですか？', '税込の金額で選んでください。')
         + '<div class="est-money"><button type="button" data-add="-1" aria-label="減らす">−</button><label><input id="estAmt" inputmode="numeric" autocomplete="off" aria-label="ご予算（税込・円）" value="' + s.once.toLocaleString('ja-JP') + '">円</label><button type="button" data-add="1" aria-label="増やす">＋</button></div>'
@@ -651,7 +651,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!on) m.list.slice(1).forEach(function (x) { if (!/^ページ/.test(x[0])) r.has.unshift(x[0].replace('の初期設定', '')); });
     if (p === CUSTOM) r.has.unshift(s.feats.indexOf('shop') >= 0 ? FEATS.shop[0] : '大きなサイトの制作');
     r.lines = ['プラン：' + r.label, '金額の目安：' + r.value + '（税込）'];
-    if (!on) r.lines.push('初期費用：' + r.init + '（税込）');
+    if (!on) r.lines.push('制作費：0円', '初期費用：' + r.init + '（税込）');
     if (f) r.lines.push('ご予算：' + (s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
     else r.lines.push('公開したあとの更新：' + CARE[s.care][0]);
     if (!f && s.top.length) r.lines.push('最初に開くページに載せるもの：' + picked(s.top).map(function (k) { return PAGES[k]; }).join('、'));
@@ -684,7 +684,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (r.on && r.c.n === 4 && r.p.id === 'starter') msg = '3ページ以内にまとめると、ミニ（' + yen(inc(ONCE[0].price)) + '〜）で作れます。';
     if (msg) h += '<p class="est-msg">' + msg + '</p>';
     var pay = r.on ? [['作るとき', r.value, '制作費です。月々の契約はありません。'], ['公開したあと', '月1,000〜3,000円ほど', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費です。'], ['直したいとき', '1回ごとにお見積もり', '必要なときだけ頼めます。']]
-      : [['最初に', r.init, m.list.map(function (x) { return x[0].replace(/（お知らせ.*/, '') + ' ' + yen(inc(x[1])) + (x[2] ? '〜' : ''); }).join('<br>')], ['毎月', yen(inc(m.p.price)), '最低12か月のご契約です。'], ['2年目から', '月 ' + yen(inc(m.p.price)) + 'か、月 ' + yen(inc(LATER)), '同じプランのまま続けるか、更新をご自身でする「見守り」を選べます。' + (r.has.indexOf(EDIT) < 0 ? '見守りには、編集できる画面（' + yen(inc(INIT.edit)) + '）が必要です。' : '')]];
+      : [['最初に', r.init, '制作費 0円<br>' + m.list.map(function (x) { return x[0].replace(/（お知らせ.*/, '') + ' ' + yen(inc(x[1])) + (x[2] ? '〜' : ''); }).join('<br>')], ['毎月', yen(inc(m.p.price)), '公開したあとの管理・更新・保守の料金です。最低12か月。'], ['2年目から', '月 ' + yen(inc(m.p.price)) + 'か、月 ' + yen(inc(LATER)), '同じプランのまま続けるか、更新をご自身でする「見守り」を選べます。' + (r.has.indexOf(EDIT) < 0 ? '見守りには、編集できる画面（' + yen(inc(INIT.edit)) + '）が必要です。' : '')]];
     h += '<h3 class="est-sub">お支払いの流れ</h3><ol class="est-flow">' + pay.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></li>'; }).join('') + '</ol>';
     h += '<div class="est-cols"><div>' + (!f && s.top.length ? box('最初に開くページに載せるもの', 'top', picked(s.top).map(function (k) { return li(PAGES[k]); }).join('')) : '') + box('全部で' + r.c.n + 'ページ', f ? 'goals' : 'pages', r.names.map(li).join('')) + '</div><div>'
       + (r.on ? box('入っているもの', f ? '' : 'feats', r.has.map(li).join('')) : box(m.p.name + 'でできること', f ? '' : 'care', r.has.map(li).join('')) + '<details class="est-box"><summary>どの月額プランにも入っているもの</summary><ul>' + ALL.map(li).join('') + '</ul></details>');
