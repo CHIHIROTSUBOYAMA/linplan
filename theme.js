@@ -24,13 +24,18 @@
     });
 
     /* current page indicator（PC ピルナビのみ。CTA ボタンは対象外） */
-    var here = location.pathname.replace(/\/$/, '/index.html');
+    /* 404.html はどの階層の URL でも表示されるので判定しない（<html data-page="404"> が目印） */
+    if (document.documentElement.getAttribute('data-page') === '404') return;
+    /* 末尾スラッシュは index.html に正規化して比べる（相談室リンクの href は「blog/」「./」「../blog/」） */
+    function norm(path) { return path.replace(/\/$/, '/index.html'); }
+    var here = norm(location.pathname);
     nav.querySelectorAll('.site-nav__links a:not(.site-nav__cta)').forEach(function (a) {
-      var p = a.pathname;
+      var p = norm(a.pathname);
       var dir = p.slice(0, p.lastIndexOf('/') + 1);
-      /* 完全一致、または「blog/index.html へのリンク × blog/ 配下の記事ページ」のような
-         ディレクトリ index への包含一致（ルート index は nav に無いので dir==='/' は除外） */
-      if (p === here || (p.slice(-11) === '/index.html' && dir !== '/' && here.indexOf(dir) === 0)) {
+      /* 完全一致、または「blog/ へのリンク × blog/ 配下の記事ページ」のような
+         ディレクトリ index への包含一致。ルート index へのリンクは対象外 */
+      if (p === '/index.html') return;
+      if (p === here || (p.slice(-11) === '/index.html' && here.indexOf(dir) === 0)) {
         a.classList.add('is-current');
         a.setAttribute('aria-current', 'page');
       }
