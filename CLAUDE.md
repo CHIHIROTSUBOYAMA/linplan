@@ -172,7 +172,7 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 
 ### プラン／サービスのプレフィルは「ハッシュ」で渡す（クエリ禁止）
 
-`pricing.html` の「このプランで相談する」6本と `services.html` の導線3本は、**`contact.html#plan=…` / `contact.html#service=…`**（`?` ではなく `#`）でリンクする。`contact.html` の JS は `location.hash` と `location.search` の**両方**を読む（`param()` ヘルパー）ため、旧 `?plan=` 形式のブックマークも動く。
+`pricing.html` の「このプランで相談する」7本と `services.html` の導線3本は、**`contact.html#plan=…` / `contact.html#service=…`**（`?` ではなく `#`）でリンクする。`contact.html` の JS は `location.hash` と `location.search` の**両方**を読む（`param()` ヘルパー）ため、旧 `?plan=` 形式のブックマークも動く。
 
 **クエリ（`?plan=`）に戻してはいけない** — クエリは Google にとって別 URL なので、`contact.html` の重複 URL が9種類生まれる。実際に `https://linplan.jp/contact.html?plan=custom` が単独でインデックスされ、検索から来た人のフォームに「カスタム」が勝手に選択される状態になった（2026-07 に修正）。ハッシュは URL の一部として索引されないのでこの問題が起きない。
 
@@ -180,7 +180,8 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 
 ## 料金シミュレーター（estimate.html）
 
-- 金額は **`pricing.html` に載せているものだけ**を使う（末尾スクリプトの `ONCE` / `MONTH` / `AI` / `INSTA_START`、すべて税別）。**料金・ページ数・含まれる内容を変えたら `estimate.html` も必ず直す**。協業先がお客様に出す金額と比べられてしまうため、公開していない単価は書かず「別途お見積もり」と表示する。
+- **月額の決まり（2026-12-30）**：ライト 9,900円（1ページ）／スタンダード 16,500円（3ページまで）／プレミアム 30,000円（5ページまで）。初期設定費用3万円は全プラン共通で、「初期費用0円」とは書かない。足すときは、ページ1つ2万円、編集できる画面はライトのみ4万円、予約3万円〜・ネットショップ6万円〜（スタンダード以上）。6ページ以上は別途見積もり。2年目からはどのプランも「見守り」5,000円に変えられる（すべて税別）。
+- 金額は **`pricing.html` に載せているものだけ**を使う（末尾スクリプトの `ONCE` / `MONTH` / `INIT` / `LATER` / `AI`、すべて税別）。**料金・ページ数・含まれる内容を変えたら `estimate.html` も必ず直す**。協業先がお客様に出す金額と比べられてしまうため、公開していない単価は書かず「別途お見積もり」と表示する。
 - 画面は **1画面1問のアプリ型**。順番は `flow()`、各画面の中身は `SCREEN`、計算は `plan()` / `both()` / `fit()`。ブラウザの「戻る」は `history.pushState` で1つ前の質問に戻る（URL は変えない）。質問文（`<h2>`）は Klee なので、新しい漢字を使ったら `tools/klee-chars.txt` に追記する。
 - 「やりたい内容から」は、**最初に開くページ（トップページ）に載せるもの（`s.top`。金額には影響しない）→ 別のページに分けるもの（`s.pages`。ページ数＝金額に影響）** の順に選ぶ。横の見取り図は `sketch()`。初めての人向けなので、専門用語だけの表記は避け、選択肢には `HINT` の説明を付ける。
 - アイコンは **ICOOON MONO**（<https://icooon-mono.com/license/>。商用・加工可、報告不要、素材の再配布と直リンクは禁止）の SVG を `ICON` に埋め込んでいる。足すときも同じサイトから選び、画像ファイルとしては置かない。
@@ -274,7 +275,7 @@ Works の先頭（`works.html` / `index.html`）に、自社サイトで出た�
 
 - `sitemap.xml` / `robots.txt` はリポジトリルートに配置。新規ページ追加・削除時は `sitemap.xml` の `<urlset>` も更新する。ベース URL は `https://linplan.jp/`。
 - 全 20 ページの `<head>`（`<title>` 直後）に **OGP / Twitter Card / canonical** メタを設置済み。`og:image` / `twitter:image` は `https://linplan.jp/images/ogp.png`（絶対 URL）、`og:url` / canonical はページごとの絶対 URL。**新規ページ追加時は同じ一式を入れる**（`og:title` / `og:description` / URL をそのページ用に差し替える）。
-- JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×6＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
+- JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×8（月額4・買い切り4）＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
 - `<title>` は **全角 30〜32 文字以内**に収める（Google の検索結果でそれ以上は「…」で切られる）。サフィックスの `｜ Linplan` が 9 文字ぶんを占めるので、本文側は 20 文字強が上限。`og:title` と JSON-LD の `headline` は SERP で切られないので、`<h1>` と同じフル表記のままでよい（`<title>` だけ短くする）。
 
 ### GSC「ページにリダイレクトがあります」について（正常・対応不要）
