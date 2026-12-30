@@ -53,7 +53,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 | ファイル | 役割 |
 |---|---|
-| `index.html` | トップページ — Hero / About Me / Problem / Why us / Services / Works / Process / FAQ / CTA（2026-11 に Instagram 欄は works.html へ移設、Blog 欄・Area 欄は削除。対面エリアの案内は CTA に統合） |
+| `index.html` | トップページ — Hero / Subscription（制作費無料のサブスク型の紹介。金額は `pricing.html` と同期させる） / About Me / Problem / Why us / Services / Works / Process / FAQ / CTA（2026-11 に Instagram 欄は works.html へ移設、Blog 欄・Area 欄は削除。対面エリアの案内は CTA に統合） |
 | `about.html` | 私について（プロフィール詳細・Service Map（成長ストーリー）） |
 | `services.html` | サービス紹介 |
 | `aeo-geo.html` | AEO / GEO（生成AI最適化）解説ページ |
