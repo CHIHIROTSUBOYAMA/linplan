@@ -95,6 +95,11 @@ html { scroll-behavior: auto; }
 .est-card > svg { position: absolute; top: 44px; right: 26px; color: var(--border-strong); transition: color .15s, translate .15s; }
 @media (hover: hover) { .est-card:hover > svg { color: var(--orange); translate: 4px 0; } }
 .est-card small { font-size: .88rem; color: var(--ink-soft); line-height: 1.7; }
+.est-cmp { display: block; margin-top: 12px; border-bottom: 1px solid var(--border-soft); }
+.est-cmp > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--border-soft); font-size: .88rem; line-height: 1.6; }
+.est-cmp span span { color: var(--ink-soft); }
+.est-cmp strong { margin-left: auto; font-weight: 500; }
+.est-cmp .is-yen strong { font-size: 1.2rem; font-weight: 700; color: var(--orange-deep); font-variant-numeric: tabular-nums; }
 .est-card em { font-style: normal; font-weight: 700; color: var(--orange-deep); }
 .est-ic { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; background: var(--orange-soft); color: var(--orange-deep); }
 @media (hover: hover) { .est-card:hover, .est-tile:hover { border-color: var(--orange); } }
@@ -168,6 +173,8 @@ html { scroll-behavior: auto; }
 /* 下：戻る・金額・次へ */
 .est-foot { position: sticky; bottom: 0; z-index: 5; background: var(--white); border-top: 1px solid var(--border-soft); box-shadow: 0 -4px 20px rgba(95,70,40,.08); }
 .est-foot[hidden] { display: none; }
+/* 戻るボタンしかない画面では、固定せずページの終わりに置く */
+.est-foot.is-bare { position: static; background: none; border: 0; box-shadow: none; }
 .est-in { display: flex; align-items: center; gap: 16px; max-width: 1240px; min-height: 80px; margin: 0 auto; padding: 10px 32px calc(10px + env(safe-area-inset-bottom, 0px)); }
 .est-back svg { scale: -1 1; }
 .est-back { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1.5px solid var(--border-strong); border-radius: 50%; background: var(--white); }
@@ -279,6 +286,16 @@ html { scroll-behavior: auto; }
   .est-do > div:nth-child(3) { grid-column: 1 / -1; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--border-soft); }
   .est-extra { padding: 14px 24px; }
 }
+@media (min-width: 641px) {
+  .is-pick .est-card.is-cmp { display: grid; grid-template-columns: 56px 1fr; align-content: start; gap: 0 16px; min-height: 0; padding: 22px 28px 26px; }
+  .is-cmp .est-ic { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; align-self: center; }
+  .is-cmp b { padding-right: 28px; }
+  .is-cmp .est-cmp { grid-column: 1 / -1; margin-top: 14px; }
+  .is-pick .is-cmp > svg { top: 28px; }
+}
+@media (min-width: 641px) and (max-height: 720px) {
+  .est-cmp > span { padding: 4px 0; }
+}
 @media (min-width: 1000px) {
   .est-prog, .est-count { display: none; }
   /* 結果はスクロールしなくても注意書きまで見えるようにする。戻るのは上の質問の一覧から */
@@ -336,6 +353,7 @@ html { scroll-behavior: auto; }
   .est-card { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; padding: 18px 16px; }
   .is-start .est-card { padding: 28px 18px; }
   .est-card > svg { display: none; }
+  .est-cmp { grid-column: 1 / -1; margin-top: 8px; }
   .est-ic { grid-row: 1 / span 3; align-self: center; margin: 0; }
   /* 選択肢は1列に並べ、指で押しやすく、説明も1行で読めるようにする */
   .est-tiles, .est-split .est-tiles { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 8px; }
@@ -597,8 +615,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (s.mode === 'budget') return ['start', 'pay', 'amount', 'goals', 'result'];
     return s.kind === 'ai' ? ['start', 'kind', 'ai', 'result'] : ['start', 'kind', 'top', 'pages', 'care', 'feats', 'result'];
   }
-  var card = function (key, val, icon, title, sub, em) {
-    return '<button type="button" class="est-card" data-set="' + key + ':' + val + '" aria-pressed="' + (!!s.hit[key] && s[key] === String(val)) + '"><span class="est-ic">' + ic(icon, 28) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small>' + ic('arrow-right', 16) + '</button>';
+  var card = function (key, val, icon, title, sub, em, rows) {
+    return '<button type="button" class="est-card' + (rows ? ' is-cmp' : '') + '" data-set="' + key + ':' + val + '" aria-pressed="' + (!!s.hit[key] && s[key] === String(val)) + '"><span class="est-ic">' + ic(icon, 28) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small>' + (rows || '') + ic('arrow-right', 16) + '</button>';
+  };
+  /* 買い切り（0）と月額（1）を、同じ項目・同じ順番で見せる。項目を足すときは両方の値を入れる */
+  var versus = function (n) {
+    return '<span class="est-cmp">' + [
+      ['制作費', yen(inc(ONCE[0].price)) + '〜', '0円'],
+      ['初期費用（設定費）', '0円', yen(inc(INIT.setup)) + '〜'],
+      ['保守費用（月額）', '0円', yen(inc(MONTH[0].price)) + '〜'],
+      ['契約期間', 'なし', '最低12か月'],
+      ['公開後の変更', '1回ごとにお見積もり', '月額の範囲で頼める'],
+      ['サーバーなどの維持費', '別に月1,000〜3,000円ほど', '月額に入っている']
+    ].map(function (x, i) { return '<span' + (i < 3 ? ' class="is-yen"' : '') + '><span>' + x[0] + '</span><strong>' + x[n + 1] + '</strong></span>'; }).join('') + '</span>';
   };
   var tile = function (name, val, icon, label, hint) {
     return '<label class="est-tile"><input type="checkbox" name="' + name + '" value="' + val + '"' + (s[name].indexOf(val) >= 0 ? ' checked' : '') + '>' + ic(icon, 28) + '<span>' + label + (hint ? '<small>' + hint + '</small>' : '') + '</span><span class="est-ck">' + ic('check', 12) + '</span></label>';
@@ -629,9 +658,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         + card('mode', 'wants', 'layout-list', '作りたい内容から調べる', 'いくらかかるか見当がつかない方に。必要なものを選ぶと、金額の目安がわかります。') + '</div>';
     },
     pay: function () {
-      return ask('お支払いは、どちらが合いそうですか？', '迷ったら、近いほうで大丈夫です。結果の画面で、もう一方の金額とも比べられます。') + '<div class="est-cards">'
-        + card('bpay', 'once', 'credit-card', '買い切り（まとめて払う）', '完成したホームページは自社の資産になります。変更は必要なときに、1回ごとに頼めます。サーバーなどの維持費は別です。', yen(inc(ONCE[0].price)) + '〜')
-        + card('bpay', 'month', 'calendar-days', '月額（毎月払う）', '制作費は0円。公開後の変更や管理も任せられます。最初に初期費用が' + yen(inc(INIT.setup)) + 'からかかり、契約は最低12か月です。', '月 ' + yen(inc(MONTH[0].price)) + '〜') + '</div>';
+      return ask('お支払いは、どちらが合いそうですか？', '金額は税込です。迷ったら、近いほうで大丈夫です。結果の画面で、もう一方の金額とも比べられます。') + '<div class="est-cards">'
+        + card('bpay', 'once', 'credit-card', '買い切り', '作るときにまとめて払い、公開後は必要なときだけ頼む形です。', '', versus(0))
+        + card('bpay', 'month', 'calendar-days', '月額', '最初の費用をおさえて、公開後の変更や管理も任せる形です。', '', versus(1)) + '</div>';
     },
     amount: function () {
       if (s.bpay === 'month') return ask('月々いくらまでなら、無理なく続けられそうですか？', '金額は税込です。どのプランも制作費は0円で、最初に初期設定の費用が' + yen(inc(INIT.setup)) + 'かかります。') + '<div class="est-cards">'
@@ -768,6 +797,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (x) x.disabled = !s.extra;
     var last = s.step === 'result', r = sum(), pick = s.step === 'start' || s.step === 'pay' || s.step === 'kind' || (s.step === 'amount' && s.bpay === 'month' && !s.done) || (s.step === 'care' && !s.hit.care) || (s.step === 'ai' && !s.done);
     $('estFoot').hidden = s.step === 'start' || last;
+    $('estFoot').classList.toggle('is-bare', pick && !s.done);
     $('estLiveL').textContent = pick ? '' : '目安 ' + (r.live || r.label);
     $('estLiveS').textContent = pick || !r.init ? '' : '初期費用 ' + r.init;
     $('estLiveV').textContent = pick ? '' : r.value;
