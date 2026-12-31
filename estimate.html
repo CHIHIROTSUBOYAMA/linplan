@@ -750,10 +750,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!on) m.list.slice(1).forEach(function (x) { if (!/^ページ/.test(x[0])) r.has.unshift(x[0].replace('の初期設定', '')); });
     if (p === CUSTOM) r.has.unshift(s.feats.indexOf('shop') >= 0 ? FEATS.shop[0] : 'ページ数の多いホームページの制作');
     /* 結果の金額 [名前, 金額, 説明]。買い切りも月額も、制作費・保守費用・初期費用の3つ。初期設定費用は共通で INIT.setup */
-    r.costs = on ? [['制作費', r.value, '税別 ' + man(p.price) + '〜'], ['保守費用（月額）', kp.price ? yen(inc(kp.price)) : '0円', kp.price ? '税別 ' + yen(kp.price) + '。「' + kp.name + '」の保守をつけた場合' : '保守なし。月' + yen(inc(LATER)) + 'からつけられます'], ['初期費用（設定費）', r.init, '税別 ' + yen(INIT.setup) + '。最初だけ']]
+    r.costs = on ? [['制作費', r.value, '税別 ' + man(p.price) + '〜'], ['保守費用（月額）', kp.price ? yen(inc(kp.price)) : '0円', kp.price ? '税別 ' + yen(kp.price) + '。「' + kp.name + '」の保守。1か月単位でやめられます' : '保守なし。月' + yen(inc(LATER)) + 'からつけられます'], ['初期費用（設定費）', r.init, '税別 ' + yen(INIT.setup) + '。最初だけ']]
       : [['制作費', '0円', p.name + 'に入っている' + p.inc + 'ページ' + (p.inc > 1 ? 'まで' : '分')], ['保守費用（月額）', yen(inc(p.price)), '税別 ' + yen(p.price) + '。公開してから毎月'], ['初期費用（設定費）', r.init, '税別 ' + yen(m.init) + '。最初だけ' + (m.list.length > 1 ? '（ページや機能の追加を含む）' : '')]];
     r.lines = ['プラン：' + r.label].concat(r.costs.map(function (x) { return x[0] + '：' + x[1] + (x[1] === '0円' ? '' : '（税込）'); }));
-    if (on) r.lines.push('公開したあとの保守：' + kp.name);
+    if (on) r.lines.push('公開したあとの保守：' + kp.name + (kp.price ? '（1か月単位でやめられる）' : ''));
     if (f) r.lines.push(s.bpay === 'month' ? '規模：' + sized() : 'ご予算：' + yen(s.once) + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
     else if (!on || !kp.price) r.lines.push('公開したあとの変更：' + CARE[s.care][0]);
     if (!f && s.top.length) r.lines.push('トップページに載せるもの：' + picked(s.top).map(function (k) { return PAGES[k]; }).join('、'));
@@ -815,7 +815,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }).join('') + '</div>');
     more += fold('cmp', 'ほかのプランと比べる', '選ぶと、上の金額が変わります', cmp + (tip ? '<p class="est-msg">' + tip + '</p>' : ''));
     var p1 = r.p.price, pay = r.on ? [['作るとき', yen(inc(p1 + INIT.setup)) + '〜', '制作費 ' + r.value + '<br>初期設定 ' + r.init + '<br>' + (r.keep.price ? '' : '毎月の契約はありません。')]].concat(r.keep.price
-      ? [['公開してから毎月', yen(inc(r.keep.price)), '「' + r.keep.name + '」の保守の料金です。サーバーとドメインの管理も入っています。']]
+      ? [['公開してから毎月', yen(inc(r.keep.price)), '「' + r.keep.name + '」の保守の料金です。サーバーとドメインの管理も入っています。1か月単位でやめられます。']]
       : [['公開したあと', '月1,000〜3,000円ほど', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費です。']], [['変更したいとき', '1回ごとにお見積もり', s.keep === 2 ? '保守の回数や時間を超えるときだけかかります。' : '必要なときだけ頼めます。']])
       : [['最初に', r.init, '制作費 0円<br>' + m.list.map(function (x) { return x[0].replace(/（お知らせ.*/, '') + ' ' + yen(inc(x[1])); }).join('<br>')], ['公開してから毎月', yen(inc(m.p.price)), '公開したあとの変更や管理の料金です。制作中はかかりません。契約は最低12か月です。'], ['2年目から', '月 ' + yen(inc(m.p.price)) + 'か、月 ' + yen(inc(LATER)), '同じプランを続けるか、変更をご自身で行う「見守り」に切り替えるかを選べます。1か月単位で解約もできます。' + (r.has.indexOf(EDIT) < 0 ? 'ライトには自分で編集できる画面がないので、見守りに変えたあとの更新は、1回ごとのお見積もりになります。' : '')]];
     more += fold('pay', 'いつ、いくら払うか', '', '<ol class="est-flow">' + pay.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></li>'; }).join('') + '</ol>');
