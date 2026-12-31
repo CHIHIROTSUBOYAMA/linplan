@@ -105,6 +105,9 @@ html { scroll-behavior: auto; }
 .est-fit .est-fit__t { font-size: .82rem; font-weight: 700; color: var(--orange-deep); }
 .est-rec { padding: 0 12px; border-radius: 99px; background: var(--teal); color: var(--on-accent); font-size: .78rem; font-style: normal; font-weight: 700; line-height: 1.9; white-space: nowrap; }
 .is-cmp b { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.est-in-plan { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: .84rem; line-height: 1.6; color: var(--ink-soft); }
+.est-in-plan.is-all { font-weight: 700; color: var(--teal); }
+.est-in-plan svg { margin-right: 6px; vertical-align: -2px; }
 .est-card em { font-style: normal; font-weight: 700; color: var(--orange-deep); }
 .est-ic { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; background: var(--orange-soft); color: var(--orange-deep); }
 @media (hover: hover) { .est-card:hover, .est-tile:hover { border-color: var(--orange); } }
@@ -568,7 +571,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       c.month = Object.assign({ all: MONTH.map(function (p, i) { return first(i, 1, []); }) }, first(k, c.n, feats));
       want.slice(MONTH[k].inc - 1).forEach(function (p, j) { out.push([PAGES[p] + 'のページ', c.n + j + 1 > PAGE_MAX ? '別途お見積もり' : '初期費用 ＋' + yen(inc(INIT.page))]); });
       ask.forEach(function (f) { if (feats.indexOf(f) < 0) out.push([FEATS[f][0], FEATS[f][2] > k ? MONTH[FEATS[f][2]].name + 'プランから' : '初期費用 ＋' + yen(inc(f === 'cms' ? INIT.edit : INIT[f])) + (f === 'reserve' ? '〜' : '')]); });
-      return { small: small, out: out, c: c };
+      return { small: small, out: out, c: c, want: want, ask: ask };
     }
     var low = inc(ONCE[0].price), cap = Math.max(low, s.once), use = [], max = 0;
     var cost = function (a, f) { return inc(plan(1 + a.length, f).p.price); };
@@ -578,7 +581,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /* 4ページは、ミニ（3ページ）にまとめるほうが合うので3ページで止める */
     if (want.length === 3) max = Math.min(max, 2);
     want.slice(max).forEach(function (p, j) { out.push([PAGES[p] + 'のページ', lab(want.slice(0, max + j + 1), use)]); });
-    return { ok: low <= s.once, out: out, c: both(want.slice(0, max), 0, use) };
+    return { ok: low <= s.once, out: out, want: want, ask: ask, c: both(want.slice(0, max), 0, use) };
   }
 
   /* アイコン：ICOOON MONO（https://icooon-mono.com/license/） */
@@ -623,13 +626,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   /* 質問の短い名前（上の一覧と、結果の変更ボタン） */
   var NAMES = { pay: 'お支払い', amount: 'ご予算', goals: 'やりたいこと', kind: 'ご依頼', top: 'トップページ', pages: 'ほかのページ', care: '公開後の変更', feats: '機能', ai: '対策', result: '結果' };
-  /* 画面の順番 */
+  /* 画面の順番。予算からの場合も、金額はやりたいことを選んだあとに聞く */
   function flow() {
-    if (s.mode === 'budget') return ['start', 'pay', 'amount', 'goals', 'result'];
+    if (s.mode === 'budget') return ['start', 'pay', 'goals', 'amount', 'result'];
     return s.kind === 'ai' ? ['start', 'kind', 'ai', 'result'] : ['start', 'kind', 'top', 'pages', 'care', 'feats', 'result'];
   }
   var card = function (key, val, icon, title, sub, em, rows) {
-    return '<button type="button" class="est-card' + (rows ? ' is-cmp' : '') + '" data-set="' + key + ':' + val + '" aria-pressed="' + (!!s.hit[key] && s[key] === String(val)) + '"><span class="est-ic">' + ic(icon, 28) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small>' + (rows || '') + ic('arrow-right', 16) + '</button>';
+    return '<button type="button" class="est-card' + (key === 'bpay' ? ' is-cmp' : '') + '" data-set="' + key + ':' + val + '" aria-pressed="' + (!!s.hit[key] && s[key] === String(val)) + '"><span class="est-ic">' + ic(icon, 28) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small>' + (rows || '') + ic('arrow-right', 16) + '</button>';
   };
   /* 買い切り（0）と月額（1）を「どんな方に合うか」で対比させる。金額はここでは出さない */
   var FIT = [
@@ -650,8 +653,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* 説明の図。1ページ目と、分けたページを小さく描く。goals は予算に入る分だけ出す */
   var picked = function (list) { return keys(PAGES).filter(function (k) { return list.indexOf(k) >= 0; }); };
   function sketch() {
-    var st = s.step, c = st === 'goals' ? sum().c : null, pg = c ? c.pages : s.pages, ex = c ? 0 : s.extra, n = 1;
-    var h = '<h3>' + (c ? 'ご予算で作れる内容' : 'できあがりのイメージ') + '</h3><div class="est-sheet' + (st === 'top' ? '' : ' is-min') + '"><p><b>1ページ目</b>トップページ</p><div class="est-rows"><i>大きな写真とひとこと</i>' + (c ? [] : picked(s.top)).map(function (k) { return '<i class="is-on">' + PAGES[k] + '</i>'; }).join('') + '<i>お問い合わせ</i></div></div>';
+    var st = s.step, w = st === 'goals' ? fit() : null, c = !w ? null : s.done ? w.c : { pages: w.want, feats: w.ask }, pg = c ? c.pages : s.pages, ex = c ? 0 : s.extra, n = 1;
+    var h = '<h3>' + (c && s.done ? 'ご予算で作れる内容' : 'できあがりのイメージ') + '</h3><div class="est-sheet' + (st === 'top' ? '' : ' is-min') + '"><p><b>1ページ目</b>トップページ</p><div class="est-rows"><i>大きな写真とひとこと</i>' + (c ? [] : picked(s.top)).map(function (k) { return '<i class="is-on">' + PAGES[k] + '</i>'; }).join('') + '<i>お問い合わせ</i></div></div>';
     if (st === 'top') return h;
     h += '<div class="est-subs">' + picked(pg).map(function (k) { n++; return '<p><b>' + n + 'ページ目</b>' + PAGES[k] + '</p>'; }).join('');
     for (var i = 0; i < Math.min(ex, 4); i++) { n++; h += '<p><b>' + n + 'ページ目</b>そのほかのページ</p>'; }
@@ -664,6 +667,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var withMap = function (main, wide) { return '<div class="est-split"><div class="est-map' + (wide ? ' is-wide' : '') + '" id="estMap" aria-hidden="true"></div><div>' + main + '</div></div>'; };
   var ask = function (q, lead) { return '<h2 tabindex="-1">' + q + '</h2>' + (lead ? '<p class="est-lead">' + lead + '</p>' : ''); };
   var man = function (n) { return n ? n / 10000 + '万円' : '0円'; };
+
+  /* 月額のプラン i に、選んだ「やりたいこと」がどこまで入るか */
+  var covers = function (i) {
+    if (!s.goals.length) return '';
+    var was = s.month; s.month = String(i); var out = fit().out.map(function (x) { return x[0]; }); s.month = was;
+    return '<span class="est-in-plan' + (out.length ? '' : ' is-all') + '">' + (out.length ? '入らないもの：' + out.slice(0, 2).join('、') + (out.length > 2 ? 'など' + out.length + '件' : '') : ic('check', 14) + '選んだことが、すべて入ります') + '</span>';
+  };
 
   var SCREEN = {
     start: function () {
@@ -678,13 +688,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     },
     amount: function () {
       if (s.bpay === 'month') return ask('月々いくらまでなら、無理なく続けられそうですか？', '金額は税込です。どのプランも制作費は0円で、最初に初期設定の費用が' + yen(inc(INIT.setup)) + 'かかります。') + '<div class="est-cards">'
-        + MONTH.map(function (p, i) { return card('month', i, p.icon, p.name, p.sub, '月 ' + yen(inc(p.price))); }).join('') + '</div>';
+        + MONTH.map(function (p, i) { return card('month', i, p.icon, p.name, p.sub, '月 ' + yen(inc(p.price)), covers(i)); }).join('') + '</div>';
       return ask('ご予算は、いくらくらいですか？', '税込の、だいたいの金額で大丈夫です。買い切りは' + yen(inc(ONCE[0].price)) + 'から作れます。')
         + '<div class="est-money"><button type="button" data-add="-1" aria-label="減らす">−</button><label><input id="estAmt" inputmode="numeric" autocomplete="off" aria-label="ご予算（税込・円）" value="' + s.once.toLocaleString('ja-JP') + '">円</label><button type="button" data-add="1" aria-label="増やす">＋</button></div>'
         + '<input type="range" id="estRange" aria-label="つまみを動かして予算を選ぶ" min="50000" max="1000000" step="10000" value="' + s.once + '">'
         + '<div class="est-quick">' + [110000, 200000, 300000, 500000, 800000].map(function (n) { return '<button type="button" data-amt="' + n + '">' + man(n) + '</button>'; }).join('') + '</div>';
     },
-    goals: function () { return ask('ホームページで何をしたいですか？', 'いくつでも選べます。選んだことに合うページと機能を、ご予算に合わせて組み合わせます。') + withMap(tiles('goals', GOALS), 1); },
+    goals: function () { return ask('ホームページで何をしたいですか？', 'いくつでも選べます。選んだことに合うページと機能をまとめます。ご予算は、次の画面でお聞きします。') + withMap(tiles('goals', GOALS), 1); },
     kind: function () {
       return ask('何を頼みたいですか？') + '<div class="est-cards">'
         + card('kind', 'new', 'site', 'ホームページを作る・作り直す', 'はじめて作る方、今のホームページを新しくしたい方に。')
@@ -779,7 +789,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         + part('つける機能・設定', '', all.filter(function (x) { return !AFTER.test(x); }))
         + part(r.on && !r.keep.price ? '公開したあと' : '保守費用の内容', '', r.on ? r.keep.has : all.filter(function (x) { return AFTER.test(x); })) + '</div>';
       if (r.ask.length) body += '<p class="est-extra"><b>別途お見積もり<small>目安の金額に入っていません</small></b>' + r.ask.join('、') + '</p>';
-      edits = f ? edit('amount', s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + edit('goals', names(GOALS, keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; })) || '未選択') + '<button type="button" id="estEdit"><b>ページや機能を選び直す</b><small>1つずつ選ぶ画面に移ります</small></button>'
+      edits = f ? edit('goals', names(GOALS, keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; })) || '未選択') + edit('amount', s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + '<button type="button" id="estEdit"><b>ページや機能を選び直す</b><small>1つずつ選ぶ画面に移ります</small></button>'
         : edit('top', names(PAGES, picked(s.top)) || '写真とひとこと') + edit('pages', r.names.slice(1).join('、') || 'なし') + edit('care', CARE[s.care][0]) + edit('feats', names(FEATS, s.feats).split('、').concat(s.asks).filter(Boolean).join('、') || 'なし');
     }
     var h = ask('料金の目安が出ました', r.ai ? '選んだ内容を頼むと、このようになります。' : '選んだ内容でホームページを作ると、このようになります。') + '<div class="est-sum"><div class="est-price">'
@@ -816,12 +826,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var g = $('estRange'), x = document.querySelector('[data-extra="-1"]');
     if (g) g.style.setProperty('--p', (g.value - g.min) / (g.max - g.min) * 100 + '%');
     if (x) x.disabled = !s.extra;
-    var last = s.step === 'result', r = sum(), pick = s.step === 'start' || s.step === 'pay' || s.step === 'kind' || (s.step === 'amount' && s.bpay === 'month' && !s.done) || (s.step === 'care' && !s.hit.care) || (s.step === 'ai' && !s.done);
+    var early = s.step === 'goals' && !s.done, last = s.step === 'result', r = sum(), pick = s.step === 'start' || s.step === 'pay' || s.step === 'kind' || (s.step === 'amount' && s.bpay === 'month' && !s.done) || (s.step === 'care' && !s.hit.care) || (s.step === 'ai' && !s.done);
     $('estFoot').hidden = s.step === 'start' || last;
     $('estFoot').classList.toggle('is-bare', pick && !s.done);
-    $('estLiveL').textContent = pick ? '' : '目安 ' + (r.live || r.label);
-    $('estLiveS').textContent = pick || !r.init ? '' : '初期費用 ' + r.init;
-    $('estLiveV').textContent = pick ? '' : r.value;
+    $('estLiveL').textContent = pick || early ? '' : '目安 ' + (r.live || r.label);
+    $('estLiveS').textContent = pick || early || !r.init ? '' : '初期費用 ' + r.init;
+    $('estLiveV').textContent = pick || early ? '' : r.value;
     $('estMain').innerHTML = pick && !s.done ? '' : '<button type="button" class="est-next" id="estNext">' + (s.done || flow()[flow().indexOf(s.step) + 1] === 'result' ? '結果を見る' : '次へ') + ic('arrow-right', 16) + '</button>';
     document.querySelectorAll('[data-amt]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.amt === s[s.bpay]); });
     try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
