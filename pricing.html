@@ -170,10 +170,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width: 560px) { #monthly .section__head h2 { font-size: 1.45rem; } }
 .cmp--total { max-width: 900px; margin: 0 auto; }
 .cmp--total .row-h { white-space: nowrap; }
-.cmp--total td:nth-child(2), .cmp--total td:nth-child(3) { font-family: var(--en); font-weight: 700; color: var(--orange-deep); white-space: nowrap; }
+.cmp--total td:nth-child(2), .cmp--total td:nth-child(3), .cmp--init td:nth-child(4) { font-family: var(--en); font-weight: 700; color: var(--orange-deep); white-space: nowrap; }
 /* 6列の比較表は狭い画面で横スクロール（文字が1字ずつ折り返さないように） */
 .cmp--wide { min-width: 860px; }
-@media (max-width: 760px) { .cmp--total { min-width: 560px; } .cmp--wide { min-width: 720px; } .cmp--init { min-width: 0; } .cmp--init .row-h { white-space: normal; } .cmp--init th, .cmp--init td { padding-left: 6px; padding-right: 6px; } .cmp--init th { white-space: nowrap; font-size: .8rem; } }
+@media (max-width: 760px) { .cmp--total { min-width: 560px; } .cmp--wide { min-width: 720px; } .cmp--init { min-width: 0; } .cmp--init .row-h { white-space: normal; } .cmp--init th, .cmp--init td { padding-left: 6px; padding-right: 6px; } .cmp--init th { white-space: nowrap; font-size: .75rem; } .cmp--init td:nth-child(n+2) { font-size: .78rem; } }
 /* お支払いの流れ */
 .pay-flow { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; max-width: 900px; margin: 0 auto; padding: 0; }
 .pay-flow li { position: relative; padding: 24px 18px 0 0; border-top: 2px solid var(--line); }
@@ -313,7 +313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-plan__price">¥9,900<small>/月（税別）</small></span>
         </div>
-        <p class="menu-plan__for">まずは1ページから、小さく始めたい方に</p>
+        <p class="menu-plan__for">まずは1ページから、更新はまかせて小さく始めたい方に</p>
         <div class="menu-plan__body">
           <div class="menu-plan__items">
             <ul>
@@ -340,6 +340,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <ul>
               <li>3ページまでのサイト制作（制作費0円）</li>
               <li>ご自身で編集できる画面（お知らせ・料金表・よくある質問など3か所まで）</li>
+              <li>WordPressでの制作にも対応</li>
               <li>文章・写真の更新や軽い変更（合わせて月2回、1回30分以内）</li>
               <li>お知らせの更新代行（月2回まで）</li>
               <li>検索・AI対策のレポートと改善提案（3か月に1回）</li>
@@ -357,11 +358,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-plan__price">¥30,000<small>/月（税別）</small></span>
         </div>
-        <p class="menu-plan__for">更新も改善も、毎月相談しながら進めたい方に</p>
+        <p class="menu-plan__for">予約の受付や商品の販売もして、毎月相談しながら進めたい方に</p>
         <div class="menu-plan__body">
           <div class="menu-plan__items">
             <ul>
               <li>5ページまでのサイト制作（制作費0円）</li>
+              <li>予約機能・ネットショップ機能</li>
               <li>ご自身で編集できる画面（3か所まで）</li>
               <li>更新・修正・お知らせの代行（月3時間まで、回数は自由）</li>
               <li>検索・AI対策のレポートと改善提案（毎月）</li>
@@ -379,15 +381,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section__head reveal" style="margin-top:56px"><h2>最初にかかる費用</h2><p class="section__lead">初期設定費用は、どのプランも3万円です。<br class="dt">足りないものだけ、あとから足せます。</p></div>
     <div class="reveal" style="overflow-x:auto">
       <table class="cmp cmp--total cmp--init">
-        <thead><tr><th>内容（税別）</th><th>ライト</th><th>スタンダード<br>プレミアム</th></tr></thead>
+        <thead><tr><th>内容（税別）</th><th>ライト</th><th>スタンダード</th><th>プレミアム</th></tr></thead>
         <tbody>
-          <tr><td class="row-h">サイトの制作費<small>各プランのページ数まで</small></td><td>0円</td><td>0円</td></tr>
-          <tr><td class="row-h">初期設定<small>サーバーやドメインの設定、公開の準備</small></td><td>30,000円</td><td>30,000円</td></tr>
-          <tr><td class="row-h">ページの追加<small>1ページあたり。合計5ページまで</small></td><td>20,000円</td><td>20,000円</td></tr>
-          <tr><td class="row-h">自分で編集できる画面<small>3か所まで</small></td><td>40,000円</td><td>込み</td></tr>
-          <tr><td class="row-h">インスタ連携</td><td>5,500円</td><td>込み</td></tr>
-          <tr><td class="row-h">予約機能</td><td>対象外</td><td>30,000円〜</td></tr>
-          <tr><td class="row-h">ネットショップ機能</td><td>対象外</td><td>60,000円〜</td></tr>
+          <tr><td class="row-h">サイトの制作費<small>各プランのページ数まで</small></td><td>0円</td><td>0円</td><td>0円</td></tr>
+          <tr><td class="row-h">初期設定<small>サーバーやドメインの設定、公開の準備</small></td><td>30,000円</td><td>30,000円</td><td>30,000円</td></tr>
+          <tr><td class="row-h">ページの追加<small>1ページあたり。合計5ページまで</small></td><td>20,000円</td><td>20,000円</td><td>込み</td></tr>
+          <tr><td class="row-h">自分で編集できる画面<small>3か所まで</small></td><td>40,000円</td><td>込み</td><td>込み</td></tr>
+          <tr><td class="row-h">インスタ連携</td><td>5,500円</td><td>込み</td><td>込み</td></tr>
+          <tr><td class="row-h">予約機能</td><td>対象外</td><td>30,000円〜</td><td>込み</td></tr>
+          <tr><td class="row-h">ネットショップ機能</td><td>対象外</td><td>60,000円〜</td><td>込み</td></tr>
         </tbody>
       </table>
     </div>
