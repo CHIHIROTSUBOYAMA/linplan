@@ -99,7 +99,12 @@ html { scroll-behavior: auto; }
 .est-cmp > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--border-soft); font-size: .88rem; line-height: 1.6; }
 .est-cmp span span { color: var(--ink-soft); }
 .est-cmp strong { margin-left: auto; font-weight: 500; }
-.est-cmp .is-yen strong { font-size: 1.2rem; font-weight: 700; color: var(--orange-deep); font-variant-numeric: tabular-nums; }
+.est-fit { display: grid; align-content: start; gap: 6px; word-break: auto-phrase; margin-top: 10px; font-size: .95rem; line-height: 1.6; }
+.est-fit > span { display: flex; gap: 8px; }
+.est-fit svg { margin-top: .35em; flex: none; color: var(--teal); }
+.est-fit .est-fit__t { font-size: .82rem; font-weight: 700; color: var(--orange-deep); }
+.est-rec { padding: 0 12px; border-radius: 99px; background: var(--teal); color: var(--on-accent); font-size: .78rem; font-style: normal; font-weight: 700; line-height: 1.9; white-space: nowrap; }
+.is-cmp b { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
 .est-card em { font-style: normal; font-weight: 700; color: var(--orange-deep); }
 .est-ic { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; background: var(--orange-soft); color: var(--orange-deep); }
 @media (hover: hover) { .est-card:hover, .est-tile:hover { border-color: var(--orange); } }
@@ -290,7 +295,8 @@ html { scroll-behavior: auto; }
   .is-pick .est-card.is-cmp { display: grid; grid-template-columns: 56px 1fr; align-content: start; gap: 0 16px; min-height: 0; padding: 22px 28px 26px; }
   .is-cmp .est-ic { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; align-self: center; }
   .is-cmp b { padding-right: 28px; }
-  .is-cmp .est-cmp { grid-column: 1 / -1; margin-top: 14px; }
+  .is-cmp .est-cmp, .is-cmp .est-fit { grid-column: 1 / -1; margin-top: 14px; }
+  .est-card.is-cmp { grid-template-rows: auto auto 1fr auto; }
   .is-pick .is-cmp > svg { top: 28px; }
 }
 @media (min-width: 641px) and (max-height: 720px) {
@@ -353,7 +359,8 @@ html { scroll-behavior: auto; }
   .est-card { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; padding: 18px 16px; }
   .is-start .est-card { padding: 28px 18px; }
   .est-card > svg { display: none; }
-  .est-cmp { grid-column: 1 / -1; margin-top: 8px; }
+  .est-cmp, .est-fit { grid-column: 1 / -1; margin-top: 10px; }
+  .is-cmp .est-ic { grid-row: 1 / span 2; }
   .est-ic { grid-row: 1 / span 3; align-self: center; margin: 0; }
   /* 選択肢は1列に並べ、指で押しやすく、説明も1行で読めるようにする */
   .est-tiles, .est-split .est-tiles { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 8px; }
@@ -618,16 +625,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var card = function (key, val, icon, title, sub, em, rows) {
     return '<button type="button" class="est-card' + (rows ? ' is-cmp' : '') + '" data-set="' + key + ':' + val + '" aria-pressed="' + (!!s.hit[key] && s[key] === String(val)) + '"><span class="est-ic">' + ic(icon, 28) + '</span><b>' + title + '</b>' + (em ? '<em>' + em + '</em>' : '') + '<small>' + sub + '</small>' + (rows || '') + ic('arrow-right', 16) + '</button>';
   };
-  /* 買い切り（0）と月額（1）を、同じ項目・同じ順番で見せる。項目を足すときは両方の値を入れる */
+  /* 買い切り（0）と月額（1）を「どんな方に合うか」で対比させる。金額はここでは出さない */
+  var FIT = [
+    ['サイトを自分の資産として持ちたい', '公開後の更新や保守は、自分で行いたい', '毎月の契約はせず、必要なときだけ頼みたい'],
+    ['公開後も任せて、サイトをよりよくしていきたい', '事業を始めたばかりで、初期費用をおさえたい', '契約が終わったあとは、サイトを残さなくてもよい']
+  ];
   var versus = function (n) {
-    return '<span class="est-cmp">' + [
-      ['制作費', yen(inc(ONCE[0].price)) + '〜', '0円'],
-      ['初期費用（設定費）', '0円', yen(inc(INIT.setup)) + '〜'],
-      ['保守費用（月額）', '0円', yen(inc(MONTH[0].price)) + '〜'],
-      ['契約期間', 'なし', '最低12か月'],
-      ['公開後の変更', '1回ごとにお見積もり', '月額の範囲で頼める'],
-      ['サーバーなどの維持費', '別に月1,000〜3,000円ほど', '月額に入っている']
-    ].map(function (x, i) { return '<span' + (i < 3 ? ' class="is-yen"' : '') + '><span>' + x[0] + '</span><strong>' + x[n + 1] + '</strong></span>'; }).join('') + '</span>';
+    return '<span class="est-fit"><span class="est-fit__t">こんな方に合います</span>' + FIT[n].map(function (x) { return '<span>' + ic('check', 14) + '<span>' + x + '</span></span>'; }).join('') + '</span><span class="est-cmp">' + [
+      ['更新・保守', '自分で行う（任せることもできます）', 'まとめて任せる'],
+      ['サイトのデータ', 'すべてお渡しします', '解約時に買い取れます（別途費用）'],
+      ['契約期間', 'なし', '最低12か月']
+    ].map(function (x) { return '<span><span>' + x[0] + '</span><strong>' + x[n + 1] + '</strong></span>'; }).join('') + '</span>';
   };
   var tile = function (name, val, icon, label, hint) {
     return '<label class="est-tile"><input type="checkbox" name="' + name + '" value="' + val + '"' + (s[name].indexOf(val) >= 0 ? ' checked' : '') + '>' + ic(icon, 28) + '<span>' + label + (hint ? '<small>' + hint + '</small>' : '') + '</span><span class="est-ck">' + ic('check', 12) + '</span></label>';
@@ -658,9 +666,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         + card('mode', 'wants', 'layout-list', '作りたい内容から調べる', 'いくらかかるか見当がつかない方に。必要なものを選ぶと、金額の目安がわかります。') + '</div>';
     },
     pay: function () {
-      return ask('お支払いは、どちらが合いそうですか？', '金額は税込です。迷ったら、近いほうで大丈夫です。結果の画面で、もう一方の金額とも比べられます。') + '<div class="est-cards">'
-        + card('bpay', 'once', 'credit-card', '買い切り', '作るときにまとめて払い、公開後は必要なときだけ頼む形です。', '', versus(0))
-        + card('bpay', 'month', 'calendar-days', '月額', '最初の費用をおさえて、公開後の変更や管理も任せる形です。', '', versus(1)) + '</div>';
+      return ask('買い切りと月額、どちらが合いそうですか？', 'どちらを選んでも、公開後の調整・更新・保守を任せるプランをつけられます。') + '<div class="est-cards">'
+        + card('bpay', 'once', 'credit-card', '買い切り', '完成したサイトを、自分のものとして持つ形です。', '', versus(0))
+        + card('bpay', 'month', 'calendar-days', '月額（サブスク）<i class="est-rec">おすすめ</i>', '作ったあとも任せて、サイトを育てていく形です。', '', versus(1)) + '</div>';
     },
     amount: function () {
       if (s.bpay === 'month') return ask('月々いくらまでなら、無理なく続けられそうですか？', '金額は税込です。どのプランも制作費は0円で、最初に初期設定の費用が' + yen(inc(INIT.setup)) + 'かかります。') + '<div class="est-cards">'
@@ -722,7 +730,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!on) m.list.slice(1).forEach(function (x) { if (!/^ページ/.test(x[0])) r.has.unshift(x[0].replace('の初期設定', '')); });
     if (p === CUSTOM) r.has.unshift(s.feats.indexOf('shop') >= 0 ? FEATS.shop[0] : 'ページ数の多いホームページの制作');
     /* 結果の3つの金額 [名前, 金額, 説明]。買い切りは制作費だけ、月額は保守費用と初期費用 */
-    r.costs = on ? [['制作費', r.value, '税別 ' + man(p.price) + '〜'], ['保守費用（月額）', '0円', '保守なし。変更は1回ごとにお見積もり'], ['初期費用（設定費）', '0円', '制作費に含まれています']]
+    r.costs = on ? [['制作費', r.value, '税別 ' + man(p.price) + '〜'], ['保守費用（月額）', '0円', '保守をつけない場合の金額です'], ['初期費用（設定費）', '0円', '制作費に含まれています']]
       : [['制作費', '0円', p.name + 'に入っている' + p.inc + 'ページ' + (p.inc > 1 ? 'まで' : '分')], ['保守費用（月額）', yen(inc(p.price)), '税別 ' + yen(p.price) + '。公開してから毎月'], ['初期費用（設定費）', r.init, '税別 ' + yen(m.init) + (m.open ? '〜' : '') + '。最初だけ' + (m.list.length > 1 ? '（ページや機能の追加を含む）' : '')]];
     r.lines = ['プラン：' + r.label].concat(r.costs.map(function (x) { return x[0] + '：' + x[1] + (x[1] === '0円' ? '' : '（税込）'); }));
     if (f) r.lines.push('ご予算：' + (s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
@@ -761,7 +769,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var all = r.has.concat(r.on ? [] : ALL), on = !f && s.top.length ? '<small>載せるもの：' + names(PAGES, picked(s.top)) + '</small>' : '<small>最初に開くページ</small>';
       body = '<div class="est-do">' + part('作るページ', '全部で' + r.c.n + 'ページ', ['トップページ' + on].concat(r.names.slice(1)))
         + part('つける機能・設定', '', all.filter(function (x) { return !AFTER.test(x); }))
-        + part(r.on ? '公開したあと' : '保守費用の内容', '', r.on ? ['変更は、必要なときに1回ごとにお見積もり', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費は別で、月1,000〜3,000円ほど'] : all.filter(function (x) { return AFTER.test(x); })) + '</div>';
+        + part(r.on ? '公開したあと' : '保守費用の内容', '', r.on ? ['変更は、必要なときに1回ごとにお見積もり', '更新や保守をまとめて任せるプランもつけられます（別途お見積もり）', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費は別で、月1,000〜3,000円ほど'] : all.filter(function (x) { return AFTER.test(x); })) + '</div>';
       if (r.ask.length) body += '<p class="est-extra"><b>別途お見積もり<small>目安の金額に入っていません</small></b>' + r.ask.join('、') + '</p>';
       edits = f ? edit('amount', s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + edit('goals', names(GOALS, keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; })) || '未選択') + '<button type="button" id="estEdit"><b>ページや機能を選び直す</b><small>1つずつ選ぶ画面に移ります</small></button>'
         : edit('top', names(PAGES, picked(s.top)) || '写真とひとこと') + edit('pages', r.names.slice(1).join('、') || 'なし') + edit('care', CARE[s.care][0]) + edit('feats', names(FEATS, s.feats).split('、').concat(s.asks).filter(Boolean).join('、') || 'なし');
