@@ -259,7 +259,8 @@ html { scroll-behavior: auto; }
 .est-sub small { margin-left: 10px; font-size: .78rem; font-weight: 400; color: var(--ink-soft); }
 .est-cards.is-2 { grid-template-columns: 1fr 1fr; }
 .est-switch :disabled { color: var(--ink-soft); cursor: default; }
-.est-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.est-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
+.est-prev { min-height: 44px; padding: 0 8px; border: 0; background: none; font-size: .9rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; }
 .est-note { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 8px; }
 .est-app .est-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--border-strong); border-radius: 99px; background: var(--white); font-size: .9rem; }
 .est-view textarea { width: 100%; height: 160px; margin-top: 8px; font-size: 16px; }
@@ -294,7 +295,7 @@ html { scroll-behavior: auto; }
   .est-do { padding: 32px 44px 36px; }
   .est-extra { padding: 16px 44px; }
 }
-@media (max-width: 360px) { #estApp #estNext svg, #estApp #estGo svg { display: none; } #estApp .est-next { padding: 0 14px; font-size: .92rem; } #estApp .est-in { gap: 8px; } #estApp .est-live b { font-size: 1.05rem; } #estApp .est-money input { width: 4.8em; } }
+@media (max-width: 360px) { #estApp #estNext svg { display: none; } #estApp .est-next { padding: 0 14px; font-size: .92rem; } #estApp .est-in { gap: 8px; } #estApp .est-live b { font-size: 1.05rem; } #estApp .est-money input { width: 4.8em; } }
 @media (max-width: 640px) {
   .est-top { height: 52px; padding: 0 8px; gap: 4px; }
   .est-close { margin: 0; padding: 0; }
@@ -347,7 +348,7 @@ html { scroll-behavior: auto; }
   .est-money button { width: 44px; height: 44px; }
   .est-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .est-quick button { padding: 0; font-size: .82rem; }
-  .est-acts .est-copy { flex: 1 1 100%; justify-content: center; }
+  .est-acts > * { flex: 1 1 100%; justify-content: center; }
   .est-in { min-height: 68px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
   .est-live span { font-size: .76rem; }
   .est-live b { font-size: 1.2rem; }
@@ -687,8 +688,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var fold = function (id, title, sub, inner) { return '<details data-fold="' + id + '"' + (s.open.indexOf(id) >= 0 ? ' open' : '') + '><summary>' + title + (sub ? '<small>' + sub + '</small>' : '') + '</summary><div>' + inner + '</div></details>'; };
   function result() {
     var r = sum(), f = r.f, m = r.m, msg = '', edits, body, more = '';
-    var end = '<p class="est-note">' + (r.ai ? '金額は税込の目安です。無料の診断で今の状態を確認してから、正式にお見積もりします。AIの回答に必ず表示されることを保証するものではありません。' : '金額は税込の目安で、<a href="pricing.html">料金プラン</a>をもとにしています。内容を伺ってから、正式にお見積もりします。') + (!r.ai && !r.on && m.open ? '予約機能とネットショップ機能は外部のサービスをつなぐ形で、その利用料は別にかかります。' : '') + '</p><p class="est-note">初回のご相談は無料です（30分・オンライン可）。お見積もりだけでもお気軽にどうぞ。24時間以内にご返信します。</p>'
-      + '<div class="est-acts"><button type="button" class="est-copy" id="estCopy">' + ic('copy', 15) + '結果をコピーする</button>' + '</div><div id="estCopied" class="est-lead" aria-live="polite"></div>';
+    var end = '<p class="est-note">' + (r.ai ? '金額は税込の目安です。無料の診断で今の状態を確認してから、正式にお見積もりします。AIの回答に必ず表示されることを保証するものではありません。' : '金額は税込の目安で、<a href="pricing.html">料金プラン</a>をもとにしています。内容を伺ってから、正式にお見積もりします。') + (!r.ai && !r.on && m.open ? '予約機能とネットショップ機能は外部のサービスをつなぐ形で、その利用料は別にかかります。' : '') + '</p><p class="est-note">初回のご相談は無料です（30分・オンライン可）。お見積もりだけでもお気軽にどうぞ。24時間以内にご返信します。</p>';
+    /* 結果の画面は下のバーを出さず、相談ボタンは1枚のすぐ下に置く */
+    var acts = '<div class="est-acts"><a class="est-next" id="estGo" href="contact.html' + r.href + '">この内容で無料相談する' + ic('arrow-right', 16) + '</a><button type="button" class="est-copy" id="estCopy">' + ic('copy', 15) + '結果をコピーする</button><button type="button" class="est-prev" data-back>前の質問に戻る</button></div><div id="estCopied" class="est-lead" aria-live="polite"></div>';
     if (f && r.on && s.bpay === 'once') {
       var left = s.once - inc(r.p.price);
       msg = f.ok ? '目安の金額は、ご予算' + yen(s.once) + 'の範囲内です。' + (left >= 50000 ? '差額の' + yen(left) + 'は、写真撮影や文章の作成、機能の追加にあてられます。' : '')
@@ -711,7 +713,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var h = ask('料金の目安が出ました', r.ai ? '選んだ内容を頼むと、このようになります。' : '選んだ内容でホームページを作ると、このようになります。') + '<div class="est-sum"><div class="est-price">'
       + (r.ai ? '<div class="est-main"><span>' + r.label + '</span><b>' + r.value + '</b><small>' + r.sub + '</small></div>'
         : '<div class="est-plan"><b>' + r.label + '</b><small>' + (r.on ? '税込・納期の目安 ' + r.p.term : '税込・最低12か月') + '</small></div><div class="est-costs">' + r.costs.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>')
-      + '</div>' + body + '</div>' + (msg ? '<p class="est-msg">' + msg + '</p>' : '') + end;
+      + '</div>' + body + '</div>' + acts + (msg ? '<p class="est-msg">' + msg + '</p>' : '') + end;
     edits = '<div class="est-more"><h3>内容やプランを変える</h3><div class="est-edit">' + edits + '</div>';
     if (r.ai) return h + edits + '</div>';
 
@@ -738,12 +740,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (g) g.style.setProperty('--p', (g.value - g.min) / (g.max - g.min) * 100 + '%');
     if (x) x.disabled = !s.extra;
     var last = s.step === 'result', r = sum(), pick = s.step === 'start' || s.step === 'pay' || s.step === 'kind' || (s.step === 'amount' && s.bpay === 'month' && !s.done) || (s.step === 'care' && !s.hit.care) || (s.step === 'ai' && !s.done);
-    $('estFoot').hidden = s.step === 'start';
-    $('estLiveL').textContent = pick ? '' : (last ? '' : '目安 ') + (r.live || r.label);
+    $('estFoot').hidden = s.step === 'start' || last;
+    $('estLiveL').textContent = pick ? '' : '目安 ' + (r.live || r.label);
     $('estLiveS').textContent = pick || !r.init ? '' : '初期費用 ' + r.init;
     $('estLiveV').textContent = pick ? '' : r.value;
-    $('estMain').innerHTML = pick && !s.done ? '' : last ? '<a class="est-next" id="estGo" href="contact.html' + r.href + '">無料で相談' + ic('arrow-right', 16) + '</a>'
-      : '<button type="button" class="est-next" id="estNext">' + (s.done || flow()[flow().indexOf(s.step) + 1] === 'result' ? '結果を見る' : '次へ') + ic('arrow-right', 16) + '</button>';
+    $('estMain').innerHTML = pick && !s.done ? '' : '<button type="button" class="est-next" id="estNext">' + (s.done || flow()[flow().indexOf(s.step) + 1] === 'result' ? '結果を見る' : '次へ') + ic('arrow-right', 16) + '</button>';
     document.querySelectorAll('[data-amt]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.amt === s[s.bpay]); });
     try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   }
@@ -794,7 +795,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var d = b.dataset, fl = flow();
     if (b.id === 'estGo') { try { localStorage.setItem('Linplan_estimate', text()); } catch (x) {} }
     else if (b.id === 'estCopy') copy();
-    else if (b.id === 'estBack') back();
+    else if (b.id === 'estBack' || b.hasAttribute('data-back')) back();
     else if (b.id === 'estNext') go(s.done ? 'result' : fl[fl.indexOf(s.step) + 1]);
     else if (b.id === 'estReset') { s = fresh(); go('start'); }
     else if (b.id === 'estEdit') { var c = sum().c; s.pages = c.pages.slice(); s.done = false; if (c.pages.length) s.top = c.pages.slice(); s.care = c.feats.indexOf('report') >= 0 ? 'full' : c.feats.indexOf('cms') >= 0 ? 'self' : sum().on ? 'none' : 'some'; s.feats = c.feats.filter(function (f) { return f !== 'cms' && f !== 'report'; }); s.pick = null; s.extra = 0; s.asks = []; s.view = null; s.kind = 'new'; s.mode = 'wants'; go('top'); }
