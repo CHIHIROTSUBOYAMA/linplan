@@ -66,7 +66,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     { "@type": "Offer", "name": "買い切り スタンダード", "priceCurrency": "JPY",
       "priceSpecification": { "@type": "PriceSpecification", "minPrice": 700000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "買い切り カスタム", "priceCurrency": "JPY",
-      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 800000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } }
+      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 800000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
+    { "@type": "Offer", "name": "買い切りの保守 見守り", "priceCurrency": "JPY",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 5000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
+    { "@type": "Offer", "name": "買い切りの保守 ライト", "priceCurrency": "JPY",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 9900, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } }
   ]
 }
 </script>
@@ -178,6 +182,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .pay-flow b { display: block; font-size: 1.08rem; line-height: 1.7; }
 .pay-flow small { display: block; font-size: .82rem; color: var(--ink-soft); line-height: 1.7; }
 /* 月額制を選ぶ前の確認表 */
+.cmp--keep { max-width: 900px; margin: 0 auto; }
+.cmp--keep th small { display: block; font-family: var(--font); font-size: .8rem; font-weight: 500; }
+.cmp--keep .row-h { width: 44%; }
+@media (max-width: 760px) { .cmp--keep { min-width: 0; } .cmp--keep .row-h { width: 40%; } }
 .cmp--check { max-width: 900px; min-width: 0; margin: 0 auto; }
 .cmp--check th, .cmp--check td { text-align: left; }
 .cmp--check .row-h { width: 38%; }
@@ -413,7 +421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- 買い切りプラン -->
 <section class="section section--white" id="onetime">
   <div class="container">
-    <div class="section__head reveal"><span class="eyebrow">One-time</span><h2>買い切りで、自社の資産に</h2><p class="section__lead">一度のお支払いで、コード・データを100%お渡しします。<br class="dt">月々の固定費を抑えて、自社のペースで運用できます。<br class="dt">公開後の更新や修正も、必要なときに1回ごとのお見積もりでお受けします。</p></div>
+    <div class="section__head reveal"><span class="eyebrow">One-time</span><h2>買い切りで、自社の資産に</h2><p class="section__lead">一度のお支払いで、コード・データを100%お渡しします。<br class="dt">月々の固定費を抑えて、自社のペースで運用できます。<br class="dt">公開後の更新や修正は、1回ごとのお見積もりでも、月々の保守でもお受けします。</p></div>
     <div class="menu-plans">
       <div class="menu-plan reveal">
         <div class="menu-plan__head">
@@ -502,6 +510,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <p class="svc-note reveal">表示はすべて税別の目安です。<br class="dt">ご予算が限られる場合も、必要な分だけでお見積もりしますので、お気軽にご相談ください。</p>
+    <div class="section__head reveal" id="keep" style="margin-top:56px"><h2><span class="h-seg">買い切りにも、</span><span class="h-seg">保守をつけられます</span></h2><p class="section__lead">つけるかどうかは自由です。<br class="dt">内容と金額は、月額プランの「見守り」「ライト」と同じです。</p></div>
+    <div class="reveal">
+      <table class="cmp cmp--keep">
+        <thead><tr><th>保守の内容</th><th>見守り<small>月5,000円（税別）</small></th><th>ライト<small>月9,900円（税別）</small></th></tr></thead>
+        <tbody>
+          <tr><td class="row-h">サーバー・ドメインの管理</td><td>あり</td><td>あり</td></tr>
+          <tr><td class="row-h">安全対策・不具合の対応</td><td>あり</td><td>あり</td></tr>
+          <tr><td class="row-h">文章・写真の更新や軽い変更</td><td>ご自身で</td><td>合わせて月1回、30分以内</td></tr>
+          <tr><td class="row-h">お知らせの更新代行</td><td>なし</td><td>月2回まで</td></tr>
+          <tr><td class="row-h">検索・AI対策のレポートと改善提案</td><td>なし</td><td>3か月に1回</td></tr>
+          <tr><td class="row-h">困りごとの相談</td><td>月1回まで</td><td>あり</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -521,7 +543,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </tbody>
       </table>
     </div>
-    <p class="svc-note reveal">金額はすべて税別の目安です。月額プランは制作費0円なので、「初期設定費用＋月額×月数」で計算しています（初期設定費用3万円、ライト 9,900円、スタンダード 16,500円、見守り 5,000円。2年目から見守りにする場合は、1年目の12か月を9,900円で計算し、ご自身で編集できる画面の費用は含めていません）。月額プランの金額には、サーバー・SSL・ドメインの管理が含まれます（ドメインはお客様名義でご用意します）。<br>買い切りの場合、サーバー・ドメインの維持費（一般的に月1,000〜3,000円程度）がかかります。更新や保守を外部に頼む場合は、さらに月5,000〜30,000円程度が目安です（<a href="blog/hp-cost-2026.html">制作費の相場の記事</a>を参照）。<br>更新は自分たちで行うか必要なときだけ頼むなら買い切り、更新もまとめて任せたいなら月額が向いています。<br>船橋・近隣の相場は<a href="blog/funabashi-homepage-hiyo.html">こちらの記事</a>で詳しく比べています。</p>
+    <p class="svc-note reveal">金額はすべて税別の目安です。月額プランは制作費0円なので、「初期設定費用＋月額×月数」で計算しています（初期設定費用3万円、ライト 9,900円、スタンダード 16,500円、見守り 5,000円。2年目から見守りにする場合は、1年目の12か月を9,900円で計算し、ご自身で編集できる画面の費用は含めていません）。月額プランの金額には、サーバー・SSL・ドメインの管理が含まれます（ドメインはお客様名義でご用意します）。<br>買い切りの場合、サーバー・ドメインの維持費（一般的に月1,000〜3,000円程度）がかかります。更新や保守を任せたい場合は、<a href="#keep">月5,000円か9,900円の保守</a>をつけられます（サーバー・ドメインの管理を含みます）。外部に頼む場合の相場は月5,000〜30,000円程度です（<a href="blog/hp-cost-2026.html">制作費の相場の記事</a>を参照）。<br>更新は自分たちで行うか必要なときだけ頼むなら買い切り、更新もまとめて任せたいなら月額が向いています。<br>船橋・近隣の相場は<a href="blog/funabashi-homepage-hiyo.html">こちらの記事</a>で詳しく比べています。</p>
   </div>
 </section>
 

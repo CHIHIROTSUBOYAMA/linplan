@@ -468,6 +468,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     { id: 'monthly-standard', name: 'スタンダード', icon: 'pencil', sub: '3ページまで。自分でも編集でき、文章や写真の変更は月2回まで頼めます。', price: 16500, inc: 3, has: [EDIT, '文章・写真の更新や軽い変更（合わせて月2回、1回30分以内）', NEWS, REPORT + '（3か月に1回）', 'インスタ連携'] },
     { id: 'monthly-premium', name: 'プレミアム', icon: 'users', sub: '5ページまで。変更は月3時間まで何回でも頼めて、月1回の打ち合わせもつきます。', price: 30000, inc: 5, has: [EDIT, '更新・修正・お知らせの代行（月3時間まで、回数は自由）', REPORT + '（毎月）', '月1回のオンライン打ち合わせ（30分）', 'インスタ連携'] }
   ];
+  /* 買い切りにつけられる保守。内容も金額も月額と同じ（見守り＝LATER、ライト＝MONTH[0]）。name は表示、has は「保守費用の内容」 */
+  var KEEP = function () {
+    return [{ name: '保守なし', price: 0, sub: '変更は1回ごとにお見積もり', has: ['変更は、必要なときに1回ごとにお見積もり', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費は別で、月1,000〜3,000円ほど'] },
+      { name: '見守り', price: LATER, sub: '管理は任せて、更新は自分で', has: [ALL[2], '安全対策・不具合の対応', '困りごとの相談（月1回まで）', '文章や写真の更新は、ご自身で行う形です'] },
+      { name: MONTH[0].name, price: MONTH[0].price, sub: '更新も管理もまとめて任せる', has: MONTH[0].has.concat(ALL[2], ALL[3]) }];
+  };
   var PAGE_MAX = 5;
   /* 最初にかかる費用（税別）。edit と insta はライトのときだけ、reserve と shop は「〜」 */
   var INIT = { setup: 30000, page: 20000, edit: 40000, insta: 5500, reserve: 30000, shop: 60000 };
@@ -514,8 +520,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var yen = function (n) { return n.toLocaleString('ja-JP') + '円'; };
   var inc = function (n) { return n + Math.floor(n * TAX + 1e-6); };
   var keys = Object.keys;
-  var fresh = function () { return { mode: 'budget', bpay: 'month', once: 300000, month: '1', care: 'some', pick: null, goals: ['know', 'ask'], kind: 'new', top: ['about', 'service', 'access'], pages: [], extra: 0, feats: [], asks: [], ai: 'a1', view: null, step: 'start', done: false, hit: {}, open: [] }; };
-  var KEY = 'Linplan_estimate_state5';
+  var fresh = function () { return { mode: 'budget', bpay: 'month', once: 300000, month: '1', care: 'some', pick: null, keep: 0, goals: ['know', 'ask'], kind: 'new', top: ['about', 'service', 'access'], pages: [], extra: 0, feats: [], asks: [], ai: 'a1', view: null, step: 'start', done: false, hit: {}, open: [] }; };
+  var KEY = 'Linplan_estimate_state6';
   var s = fresh();
   try { s = Object.assign(s, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
 
@@ -633,7 +639,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var versus = function (n) {
     return '<span class="est-fit"><span class="est-fit__t">こんな方に合います</span>' + FIT[n].map(function (x) { return '<span>' + ic('check', 14) + '<span>' + x + '</span></span>'; }).join('') + '</span><span class="est-cmp">' + [
       ['更新・保守', '自分で行う（任せることもできます）', 'まとめて任せる'],
-      ['サイトのデータ', 'すべてお渡しします', '解約時に買い取れます（別途費用）'],
+      ['サイトのデータ', 'すべてお渡しします', '解約時に買い取れます（別途お見積もり）'],
       ['契約期間', 'なし', '最低12か月']
     ].map(function (x) { return '<span><span>' + x[0] + '</span><strong>' + x[n + 1] + '</strong></span>'; }).join('') + '</span>';
   };
@@ -720,7 +726,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var f = s.mode === 'budget' ? fit() : null, c = f ? f.c : both(s.pages, s.extra, CARE[s.care][3].concat(s.feats)), o = c.once, best = c.month, m = best;
     if (!f && s.pick !== null) m = best.all.filter(function (x) { return x.i === s.pick; })[0] || best;
     var on = !m.p || (s.view || (f ? s.bpay : s.care === 'none' ? 'once' : 'month')) === 'once', p = on ? o.p : m.p;
-    var r = { f: f, c: c, on: on, p: p, m: m, best: best, label: (on ? '買い切り ' : '月額 ') + p.name, value: on ? yen(inc(p.price)) + '〜' : '月 ' + yen(inc(p.price)), href: '#plan=' + p.id };
+    var kp = KEEP()[s.keep];
+    var r = { f: f, c: c, keep: kp, on: on, p: p, m: m, best: best, label: (on ? '買い切り ' : '月額 ') + p.name, value: on ? yen(inc(p.price)) + '〜' : '月 ' + yen(inc(p.price)), href: '#plan=' + p.id };
     r.names = [TOP].concat(keys(PAGES).filter(function (k) { return c.pages.indexOf(k) >= 0; }).map(function (k) { return PAGES[k]; }));
     if (c.extra) r.names.push('そのほかのページ（' + c.extra + 'ページ）');
     r.init = on ? '' : yen(inc(m.init)) + (m.open ? '〜' : '');
@@ -730,11 +737,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!on) m.list.slice(1).forEach(function (x) { if (!/^ページ/.test(x[0])) r.has.unshift(x[0].replace('の初期設定', '')); });
     if (p === CUSTOM) r.has.unshift(s.feats.indexOf('shop') >= 0 ? FEATS.shop[0] : 'ページ数の多いホームページの制作');
     /* 結果の3つの金額 [名前, 金額, 説明]。買い切りは制作費だけ、月額は保守費用と初期費用 */
-    r.costs = on ? [['制作費', r.value, '税別 ' + man(p.price) + '〜'], ['保守費用（月額）', '0円', '保守をつけない場合の金額です'], ['初期費用（設定費）', '0円', '制作費に含まれています']]
+    r.costs = on ? [['制作費', r.value, '税別 ' + man(p.price) + '〜'], ['保守費用（月額）', kp.price ? yen(inc(kp.price)) : '0円', kp.price ? '税別 ' + yen(kp.price) + '。「' + kp.name + '」の保守をつけた場合' : '保守なし。月' + yen(inc(LATER)) + 'からつけられます'], ['初期費用（設定費）', '0円', '制作費に含まれています']]
       : [['制作費', '0円', p.name + 'に入っている' + p.inc + 'ページ' + (p.inc > 1 ? 'まで' : '分')], ['保守費用（月額）', yen(inc(p.price)), '税別 ' + yen(p.price) + '。公開してから毎月'], ['初期費用（設定費）', r.init, '税別 ' + yen(m.init) + (m.open ? '〜' : '') + '。最初だけ' + (m.list.length > 1 ? '（ページや機能の追加を含む）' : '')]];
     r.lines = ['プラン：' + r.label].concat(r.costs.map(function (x) { return x[0] + '：' + x[1] + (x[1] === '0円' ? '' : '（税込）'); }));
+    if (on) r.lines.push('公開したあとの保守：' + kp.name);
     if (f) r.lines.push('ご予算：' + (s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + '（税込）', 'やりたいこと：' + (keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; }).map(function (g) { return GOALS[g][0]; }).join('、') || '未選択'));
-    else r.lines.push('公開したあとの変更：' + CARE[s.care][0]);
+    else if (!on || !kp.price) r.lines.push('公開したあとの変更：' + CARE[s.care][0]);
     if (!f && s.top.length) r.lines.push('トップページに載せるもの：' + picked(s.top).map(function (k) { return PAGES[k]; }).join('、'));
     r.lines.push('ページ（全部で' + c.n + 'ページ）：' + r.names.join('、'));
     if (!f && s.feats.length) r.lines.push('機能：' + s.feats.map(function (k) { return FEATS[k][0]; }).join('、'));
@@ -769,7 +777,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var all = r.has.concat(r.on ? [] : ALL), on = !f && s.top.length ? '<small>載せるもの：' + names(PAGES, picked(s.top)) + '</small>' : '<small>最初に開くページ</small>';
       body = '<div class="est-do">' + part('作るページ', '全部で' + r.c.n + 'ページ', ['トップページ' + on].concat(r.names.slice(1)))
         + part('つける機能・設定', '', all.filter(function (x) { return !AFTER.test(x); }))
-        + part(r.on ? '公開したあと' : '保守費用の内容', '', r.on ? ['変更は、必要なときに1回ごとにお見積もり', '更新や保守をまとめて任せるプランもつけられます（別途お見積もり）', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費は別で、月1,000〜3,000円ほど'] : all.filter(function (x) { return AFTER.test(x); })) + '</div>';
+        + part(r.on && !r.keep.price ? '公開したあと' : '保守費用の内容', '', r.on ? r.keep.has : all.filter(function (x) { return AFTER.test(x); })) + '</div>';
       if (r.ask.length) body += '<p class="est-extra"><b>別途お見積もり<small>目安の金額に入っていません</small></b>' + r.ask.join('、') + '</p>';
       edits = f ? edit('amount', s.bpay === 'month' ? '月 ' + yen(inc(MONTH[+s.month].price)) : yen(s.once)) + edit('goals', names(GOALS, keys(GOALS).filter(function (g) { return s.goals.indexOf(g) >= 0; })) || '未選択') + '<button type="button" id="estEdit"><b>ページや機能を選び直す</b><small>1つずつ選ぶ画面に移ります</small></button>'
         : edit('top', names(PAGES, picked(s.top)) || '写真とひとこと') + edit('pages', r.names.slice(1).join('、') || 'なし') + edit('care', CARE[s.care][0]) + edit('feats', names(FEATS, s.feats).split('、').concat(s.asks).filter(Boolean).join('、') || 'なし');
@@ -789,8 +797,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }).join('') + '</div>';
     var tip = !f && !r.on ? (m.i !== r.best.i ? r.best.p.name + 'のほうが、1年目の合計は安くなります。' : s.care === 'full' ? '月1回の打ち合わせと毎月のレポートがつくのは、' + m.p.name + 'だけです。' : 'この内容なら、1年目の合計は' + m.p.name + 'がいちばん安くなります。')
       : r.on && r.c.n === 4 && r.p.id === 'starter' ? '3ページ以内にまとめると、ミニ（' + yen(inc(ONCE[0].price)) + '〜）で作れます。' : '';
+    if (r.on) more += fold('keep', '保守をつける', '選ぶと、上の金額が変わります', '<div class="est-plans">' + KEEP().map(function (k, i) {
+      return '<button type="button" data-keep="' + i + '" aria-pressed="' + (s.keep === i) + '"><b>' + k.name + '</b><span>' + (k.price ? '月 ' + yen(inc(k.price)) : '0円') + '</span><small>' + k.sub + '</small></button>';
+    }).join('') + '</div>');
     more += fold('cmp', 'ほかのプランと比べる', '選ぶと、上の金額が変わります', cmp + (tip ? '<p class="est-msg">' + tip + '</p>' : ''));
-    var pay = r.on ? [['作るとき', r.value, '制作費です。毎月の契約はありません。'], ['公開したあと', '月1,000〜3,000円ほど', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費です。'], ['変更したいとき', '1回ごとにお見積もり', '必要なときだけ頼めます。']]
+    var pay = r.on ? [['作るとき', r.value, '制作費です。' + (r.keep.price ? '' : '毎月の契約はありません。')]].concat(r.keep.price
+      ? [['公開してから毎月', yen(inc(r.keep.price)), '「' + r.keep.name + '」の保守の料金です。サーバーとドメインの管理も入っています。']]
+      : [['公開したあと', '月1,000〜3,000円ほど', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費です。']], [['変更したいとき', '1回ごとにお見積もり', s.keep === 2 ? '保守の回数や時間を超えるときだけかかります。' : '必要なときだけ頼めます。']])
       : [['最初に', r.init, '制作費 0円<br>' + m.list.map(function (x) { return x[0].replace(/（お知らせ.*/, '') + ' ' + yen(inc(x[1])) + (x[2] ? '〜' : ''); }).join('<br>')], ['公開してから毎月', yen(inc(m.p.price)), '公開したあとの変更や管理の料金です。制作中はかかりません。契約は最低12か月です。'], ['2年目から', '月 ' + yen(inc(m.p.price)) + 'か、月 ' + yen(inc(LATER)), '同じプランを続けるか、変更をご自身で行う「見守り」に切り替えるかを選べます。1か月単位で解約もできます。' + (r.has.indexOf(EDIT) < 0 ? '見守りには、自分で編集できる画面（' + yen(inc(INIT.edit)) + '）が必要です。' : '')]];
     more += fold('pay', 'いつ、いくら払うか', '', '<ol class="est-flow">' + pay.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></li>'; }).join('') + '</ol>');
     if (f && f.out.length && (s.bpay === 'once') === r.on) more += fold('out', r.on ? 'ご予算に入らなかったもの' : '追加できるもの', f.out.length + '件' + (r.on ? '（右は、入れられるプランと金額）' : ''), '<ul>' + f.out.map(function (x) { return '<li><span>' + x[0] + '</span><small>' + x[1] + '</small></li>'; }).join('') + '</ul>');
@@ -866,6 +879,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (b.id === 'estEdit') { var c = sum().c; s.pages = c.pages.slice(); s.done = false; if (c.pages.length) s.top = c.pages.slice(); s.care = c.feats.indexOf('report') >= 0 ? 'full' : c.feats.indexOf('cms') >= 0 ? 'self' : sum().on ? 'none' : 'some'; s.feats = c.feats.filter(function (f) { return f !== 'cms' && f !== 'report'; }); s.pick = null; s.extra = 0; s.asks = []; s.view = null; s.kind = 'new'; s.mode = 'wants'; go('top'); }
     else if (d.go) { if (d.go !== s.step) go(d.go); }
     else if (d.plan) { if (s.mode === 'budget') s.month = d.plan; else s.pick = +d.plan; draw(); document.querySelector('[data-plan="' + d.plan + '"]').focus(); }
+    else if (d.keep) { s.keep = +d.keep; draw(); document.querySelector('[data-keep="' + d.keep + '"]').focus(); }
     else if (d.view) { s.view = d.view; draw(); document.querySelector('[data-view=' + d.view + ']').focus(); }
     else if (d.add) setAmount(s[s.bpay] + d.add * 10000);
     else if (d.amt) setAmount(+d.amt);
