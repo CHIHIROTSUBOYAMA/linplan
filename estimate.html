@@ -275,19 +275,24 @@ html { scroll-behavior: auto; }
 .est-bill .est-tax { margin-right: -.5em; color: var(--ink-soft); font-size: .76rem; }
 .est-sum .est-acts { display: grid; gap: 12px; margin-top: 12px; }
 .est-sum .est-acts > * { justify-content: center; }
-.est-do > section { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 16px 28px; padding: 30px 0; border-top: 1px solid var(--border-strong); }
-.est-do > section:first-child, .est-msg + section { padding-top: 6px; border-top: 0; }
-.est-do h3 { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 12px; align-content: start; font-size: 1.05rem; font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
-.est-do h3 > svg { box-sizing: border-box; width: 36px; height: 36px; padding: 9px; border-radius: 12px; background: var(--orange-soft); color: var(--orange-deep); }
-.est-do h3 > span { padding-top: 5px; }
-.est-do h3 small { display: block; font-size: .82rem; font-weight: 500; line-height: 1.6; color: var(--ink-soft); }
-.est-do ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; padding-top: 5px; list-style: none; }
+/* 中身は閉じておき、押すと開く */
+.est-do { display: grid; gap: 14px; }
+.est-do > section, .est-do > details { background: var(--white); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); }
+.est-do h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; flex: 1; min-width: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
+.est-do h3 small { font-size: .84rem; font-weight: 500; line-height: 1.6; color: var(--ink-soft); }
+.est-head { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 24px 14px 20px; border-radius: inherit; list-style: none; }
+summary.est-head { cursor: pointer; }
+.est-head::-webkit-details-marker { display: none; }
+.est-head > svg { box-sizing: border-box; width: 40px; height: 40px; padding: 10px; border-radius: 12px; background: var(--orange-soft); color: var(--orange-deep); }
+summary.est-head::after { content: ''; flex: none; width: 9px; height: 9px; margin-top: -5px; border: solid var(--ink-soft); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s, margin .2s; }
+[open] > summary.est-head::after { margin-top: 5px; rotate: 225deg; }
+@media (hover: hover) { :where(.est-app:not(.is-still)) summary.est-head:hover { background: var(--bg-surface); } }
+.est-do ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; padding: 14px 24px 28px 74px; list-style: none; }
 .est-do li { display: flex; gap: 10px; font-size: .95rem; font-weight: 500; line-height: 1.6; word-break: auto-phrase; }
 .est-do li svg { margin-top: .35em; color: var(--teal); }
 .est-do li small { display: block; font-size: .82rem; font-weight: 400; line-height: 1.65; color: var(--ink-soft); }
 .est-do li.is-wide { grid-column: 1 / -1; }
-.est-add { grid-column: 2; font-size: .92rem; font-weight: 700; }
-.est-do > .est-msg { margin: 0 0 30px; padding: 14px 20px; border-radius: 14px; background: var(--paper2); font-size: .9rem; line-height: 1.7; }
+.est-do > .est-msg { margin: 0; padding: 14px 20px; border-radius: 14px; background: var(--paper2); font-size: .9rem; line-height: 1.7; }
 .est-end { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--border-strong); }
 .est-end .est-note { margin-top: 0; }
 .est-end .est-prev { margin-top: 10px; padding: 0; }
@@ -326,8 +331,6 @@ html { scroll-behavior: auto; }
 @media (min-width: 1000px) and (max-width: 1180px) {
   .est-res { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px 40px; }
   .est-sum { padding: 24px; }
-  .est-do > section { grid-template-columns: minmax(0, 1fr); }
-  .est-add { grid-column: 1; }
 }
 @media (max-width: 999px) {
   .est-view.is-result { padding-block: 32px 48px; }
@@ -395,7 +398,6 @@ html { scroll-behavior: auto; }
   .est-view, .est-in, .est-top { max-width: 1560px; }
   .est-view.is-result { max-width: 1464px; }
   .est-res { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 40px 72px; }
-  .est-do > section { grid-template-columns: 220px minmax(0, 1fr); }
   .est-view.is-pick { max-width: 1320px; }
   .is-pick .est-card { min-height: 320px; padding: 44px 40px; }
   .est-split { grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; }
@@ -452,10 +454,9 @@ html { scroll-behavior: auto; }
   .est-sum { padding: 22px 20px 24px; }
   .est-bill .is-main b { font-size: 1.9rem; }
   .est-bill b { font-size: 1.5rem; }
-  .est-do > section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; }
-  .est-do ul { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 48px; }
-  .est-add { grid-column: 1; padding-left: 48px; }
-  .est-do > .est-msg { margin-bottom: 26px; padding: 12px 16px; }
+  .est-do ul { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 18px 22px 20px; }
+  .est-head { min-height: 68px; padding: 12px 20px 12px 16px; }
+  .est-do > .est-msg { padding: 12px 16px; }
   .est-in { min-height: 68px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
   .est-live span { font-size: .76rem; }
   .est-live b { font-size: 1.2rem; }
@@ -861,9 +862,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   var li = function (x) { return '<li>' + ic('check', 14) + '<span>' + x + '</span></li>'; };
   /* やること1つぶんの欄。（ ）の中は説明なので、下に小さく分けて読みやすくする */
-  var part = function (icon, title, note, list, tail) {
-    return '<section><h3>' + ic(icon, 18) + '<span>' + title + (note ? '<small>' + note + '</small>' : '') + '</span></h3><ul>'
-      + list.map(function (x) { return li(x.replace(/^([^（）<]+)（([^（）]+)）(の[^（）]+)?$/, '$1$3<small>$2</small>')); }).join('') + '</ul>' + (tail || '') + '</section>';
+  /* open が true の欄は、閉じずに見せる（AI対策のように1つだけのとき） */
+  var part = function (icon, title, note, list, open) {
+    var head = ic(icon, 20) + '<h3>' + title + (note ? '<small>' + note + '</small>' : '') + '</h3>';
+    return (open ? '<section><div class="est-head">' + head + '</div>' : '<details><summary class="est-head">' + head + '</summary>') + '<ul>'
+      + list.map(function (x) { return li(x.replace(/^([^（）<]+)（([^（）]+)）(の[^（）]+)?$/, '$1$3<small>$2</small>')); }).join('') + '</ul>' + (open ? '</section>' : '</details>');
   };
   /* 含まれるもののうち、公開したあとに行うもの */
   var AFTER = /代行|更新や|レポート|打ち合わせ|の管理|不具合/;
@@ -881,15 +884,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (!f && !r.ai && !m.p && s.care !== 'none') msg = (PAGE_MAX + 1) + 'ページ以上は、買い切りの金額を表示しています。月額をご希望の場合はご相談ください。';
     var names = function (map, ks) { return ks.map(function (k) { return Array.isArray(map[k]) ? map[k][0] : map[k]; }).join('、'); };
     if (r.ai) {
-      body = part('sparkles', 'やること', '', [r.ai[2]]).replace('<li>', '<li class="is-wide">');
+      body = part('sparkles', 'やること', '', [r.ai[2]], true).replace('<li>', '<li class="is-wide">');
     } else {
       var all = r.has.concat(r.on ? [] : ALL), up = picked(f ? r.c.top || [] : s.top), on = up.length ? '<small>載せるもの：' + names(PAGES, up) + '</small>' : '<small>最初に開くページ</small>';
+      var make = all.filter(function (x) { return !AFTER.test(x); }), after = r.on ? (r.rep ? ['検索・AI対策のレポートと改善提案（毎月）', '月1回のオンライン打ち合わせ（30分）'] : []).concat(r.keep.has) : all.filter(function (x) { return AFTER.test(x); });
       body = part('layout-list', '作るページ', '全部で' + r.c.n + 'ページ', ['トップページ' + on].concat(r.names.slice(1)))
-        + part('settings', 'つける機能・設定', '', all.filter(function (x) { return !AFTER.test(x); }))
-        + part('calendar-check', r.on && !r.keep.price && !r.rep ? '公開したあと' : '保守費用の内容', '', r.on ? (r.rep ? ['検索・AI対策のレポートと改善提案（毎月）', '月1回のオンライン打ち合わせ（30分）'] : []).concat(r.keep.has) : all.filter(function (x) { return AFTER.test(x); }));
+        + part('settings', 'つける機能・設定', make.length + 'つ', make)
+        + part('calendar-check', r.on && !r.keep.price && !r.rep ? '公開したあと' : '保守費用の内容', r.on && !r.keep.price && !r.rep ? '保守をつけない場合' : after.length + 'つ', after);
       if (r.ask.length) {
         var add = function (mo) { return r.ask.reduce(function (x, a) { return x + (a[2] === mo ? a[1] : 0); }, 0); }, o1 = add(false), o2 = add(true);
-        body += part('pen-line', 'いっしょに頼むこと', '料金に足す金額です', r.ask.map(function (x) { return x[0] + '<small>' + (x[2] ? '月 ' : '') + yen(x[1]) + '〜（税抜）</small>'; }), '<p class="est-add">合計 ' + [o1 ? yen2(o1, '〜') : '', o2 ? '月 ' + yen2(o2, '〜') : ''].filter(Boolean).map(function (x) { return '<span class="est-nb">' + x + '</span>'; }).join('と、') + '</p>');
+        /* 料金に足す金額なので、合計は閉じていても見えるようにする */
+        body += part('pen-line', 'いっしょに頼むこと', '料金に足す金額：' + [o1 ? yen2(o1, '〜') : '', o2 ? '月 ' + yen2(o2, '〜') : ''].filter(Boolean).map(function (x) { return '<span class="est-nb">' + x + '</span>'; }).join('と、'), r.ask.map(function (x) { return x[0] + '<small>' + (x[2] ? '月 ' : '') + yen(x[1]) + '〜（税抜）</small>'; }));
       }
     }
     /* 料金の1行。main はいちばん大きく見せる金額（月額なら保守費用、買い切りなら制作費） */
