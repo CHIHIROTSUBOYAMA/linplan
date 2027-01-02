@@ -59,12 +59,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "priceSpecification": { "@type": "UnitPriceSpecification", "price": 30000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "月額 見守り（2年目から）", "priceCurrency": "JPY",
       "priceSpecification": { "@type": "UnitPriceSpecification", "price": 5000, "priceCurrency": "JPY", "unitCode": "MON", "valueAddedTaxIncluded": false } },
-    { "@type": "Offer", "name": "買い切り ミニ", "priceCurrency": "JPY",
+    { "@type": "Offer", "name": "買い切り ホームページ制作（1ページ）", "priceCurrency": "JPY",
       "priceSpecification": { "@type": "PriceSpecification", "minPrice": 100000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
-    { "@type": "Offer", "name": "買い切り スターター", "priceCurrency": "JPY",
-      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 350000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
-    { "@type": "Offer", "name": "買い切り スタンダード", "priceCurrency": "JPY",
-      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 700000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
+    { "@type": "Offer", "name": "買い切り ページの追加（1ページ）", "priceCurrency": "JPY",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": 20000, "priceCurrency": "JPY", "unitText": "ページ", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "買い切り カスタム", "priceCurrency": "JPY",
       "priceSpecification": { "@type": "PriceSpecification", "minPrice": 800000, "priceCurrency": "JPY", "valueAddedTaxIncluded": false } },
     { "@type": "Offer", "name": "買い切りの保守 見守り", "priceCurrency": "JPY",
@@ -429,65 +427,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="menu-plans">
       <div class="menu-plan reveal">
         <div class="menu-plan__head">
-          <span class="menu-plan__name">ミニ</span>
+          <span class="menu-plan__name">ホームページ制作</span>
           <span class="leader" aria-hidden="true"></span>
           <span class="menu-plan__price">¥10<small>万円〜（税抜）</small><small class="inc-tax">税込 11万円〜</small></span>
         </div>
-        <p class="menu-plan__for">まずは小さく、お店の基本情報から載せたい方に</p>
+        <p class="menu-plan__for">1ページから作れて、必要な分だけページを足せます</p>
         <div class="menu-plan__body">
           <div class="menu-plan__items">
             <ul>
-              <li>1ページ</li>
-              <li>ページの追加は1ページ2万円（合計3ページまで）</li>
+              <li>1ページで10万円〜</li>
+              <li>2ページ目からは、1ページごとに＋2万円</li>
               <li>お店・会社の紹介、アクセス、連絡先</li>
               <li>お問い合わせフォーム</li>
             </ul>
           </div>
           <div class="menu-plan__side">
-            <span class="menu-plan__term">納期 2〜4週間</span>
-            <a href="contact.html#plan=mini" class="btn btn--ink hand">このプランで相談する</a>
-          </div>
-        </div>
-      </div>
-      <div class="menu-plan reveal">
-        <div class="menu-plan__head">
-          <span class="menu-plan__name">スターター</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="menu-plan__price">¥35<small>万円〜（税抜）</small><small class="inc-tax">税込 38.5万円〜</small></span>
-        </div>
-        <p class="menu-plan__for">まずは会社・お店の「顔」になるサイトを</p>
-        <div class="menu-plan__body">
-          <div class="menu-plan__items">
-            <ul>
-              <li>コーポレート / 店舗サイト</li>
-              <li>5〜8ページ程度</li>
-              <li>お問い合わせフォーム</li>
-            </ul>
-          </div>
-          <div class="menu-plan__side">
-            <span class="menu-plan__term">納期 4〜8週間</span>
-            <a href="contact.html#plan=starter" class="btn btn--ink hand">このプランで相談する</a>
-          </div>
-        </div>
-      </div>
-      <div class="menu-plan reveal">
-        <div class="menu-plan__head">
-          <span class="menu-plan__name">スタンダード<span class="menu-plan__badge">おすすめ</span></span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="menu-plan__price">¥70<small>万円〜（税抜）</small><small class="inc-tax">税込 77万円〜</small></span>
-        </div>
-        <p class="menu-plan__for">コンテンツを増やして、自分たちでも更新したい方に</p>
-        <div class="menu-plan__body">
-          <div class="menu-plan__items">
-            <ul>
-              <li>10〜20ページ程度</li>
-              <li>CMS（ご自身で更新できる仕組み）</li>
-              <li>ブログ・お知らせ機能</li>
-            </ul>
-          </div>
-          <div class="menu-plan__side">
-            <span class="menu-plan__term">納期 6〜12週間</span>
-            <a href="contact.html#plan=standard" class="btn btn--primary hand" style="transform:none">このプランで相談する</a>
+            <span class="menu-plan__term">納期 2〜4週間（4ページ以上は4〜12週間）</span>
+            <a href="contact.html#plan=onetime" class="btn btn--ink hand">このプランで相談する</a>
           </div>
         </div>
       </div>
@@ -514,14 +470,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </div>
-    <p class="svc-note reveal">表示は制作費の目安で、すべて税抜です。<br class="dt">どのプランも、サーバーやドメインの設定、公開の準備にかかる初期設定費用3万円を別にいただきます。<br class="dt">ご予算が限られる場合も、必要な分だけでお見積もりしますので、お気軽にご相談ください。</p>
+    <div class="section__head reveal" id="pages" style="margin-top:56px"><h2><span class="h-seg">ページ数ごとの</span><span class="h-seg">合計の目安</span></h2><p class="section__lead">制作費と、初期設定費用3万円を合わせた金額です。</p></div>
+    <div class="reveal">
+      <table class="cmp cmp--keep">
+        <thead><tr><th>ページ数</th><th>合計（税抜）</th><th>税込</th></tr></thead>
+        <tbody>
+          <tr><td class="row-h">1ページ</td><td>130,000円</td><td>143,000円</td></tr>
+          <tr><td class="row-h">3ページ</td><td>170,000円</td><td>187,000円</td></tr>
+          <tr><td class="row-h">5ページ</td><td>210,000円</td><td>231,000円</td></tr>
+          <tr><td class="row-h">10ページ</td><td>310,000円</td><td>341,000円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="svc-note reveal">21ページ以上は、別途お見積もりします。<br class="dt">初期設定費用3万円（税抜）は、サーバーやドメインの設定、公開の準備にかかる費用です。カスタムでも別にいただきます。<br class="dt">ご予算が限られる場合も、必要な分だけでお見積もりしますので、お気軽にご相談ください。</p>
     <div class="section__head reveal" id="addon" style="margin-top:56px"><h2><span class="h-seg">買い切りに</span><span class="h-seg">足せるもの</span></h2><p class="section__lead">必要なものだけ、制作費に足せます。</p></div>
     <div class="reveal">
       <table class="cmp cmp--keep">
         <thead><tr><th>追加するもの</th><th>料金（税抜）</th><th>税込</th></tr></thead>
         <tbody>
-          <tr><td class="row-h">ページの追加（1ページ）<small>ミニに足す場合。合計3ページまで</small></td><td>20,000円</td><td>22,000円</td></tr>
-          <tr><td class="row-h">自分で編集できる画面<small>3か所まで。スタンダードには入っています</small></td><td>40,000円</td><td>44,000円</td></tr>
+          <tr><td class="row-h">ページの追加（1ページ）<small>2ページ目から、1ページごとに</small></td><td>20,000円</td><td>22,000円</td></tr>
+          <tr><td class="row-h">自分で編集できる画面<small>お知らせ・料金表・よくある質問など3か所まで</small></td><td>40,000円</td><td>44,000円</td></tr>
           <tr><td class="row-h">インスタ連携</td><td>30,000円</td><td>33,000円</td></tr>
           <tr><td class="row-h">予約機能</td><td>30,000円</td><td>33,000円</td></tr>
           <tr><td class="row-h">ネットショップ機能<small>商品の登録は10点まで</small></td><td>100,000円</td><td>110,000円</td></tr>
@@ -558,8 +526,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr><td class="row-h">月額 ライト<small>1ページ</small></td><td>386,400円</td><td>624,000円</td><td>サーバー/SSL管理・更新代行・不具合対応（制作費0円）</td></tr>
           <tr><td class="row-h">月額 ライト<small>1ページ、2年目から見守り</small></td><td>268,800円</td><td>388,800円</td><td>同上（2年目からの更新は1回ごとにお見積もり）</td></tr>
           <tr><td class="row-h">月額 スタンダード<small>3ページまで</small></td><td>624,000円</td><td>1,020,000円</td><td>同上＋自分で編集できる画面・インスタ連携</td></tr>
-          <tr><td class="row-h">買い切り ミニ<small>1ページ</small></td><td>13万円＋維持費</td><td>13万円＋維持費</td><td>制作一式と初期設定。維持費は別途（下記）</td></tr>
-          <tr><td class="row-h">買い切り スターター<small>5〜8ページ</small></td><td>38万円＋維持費</td><td>38万円＋維持費</td><td>制作一式と初期設定。維持費は別途（下記）</td></tr>
+          <tr><td class="row-h">買い切り<small>1ページ</small></td><td>13万円＋維持費</td><td>13万円＋維持費</td><td>制作一式と初期設定。維持費は別途（下記）</td></tr>
+          <tr><td class="row-h">買い切り<small>5ページ</small></td><td>21万円＋維持費</td><td>21万円＋維持費</td><td>制作一式と初期設定。維持費は別途（下記）</td></tr>
         </tbody>
       </table>
     </div>

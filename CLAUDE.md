@@ -172,7 +172,7 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 
 ### プラン／サービスのプレフィルは「ハッシュ」で渡す（クエリ禁止）
 
-`pricing.html` の「このプランで相談する」7本と `services.html` の導線3本は、**`contact.html#plan=…` / `contact.html#service=…`**（`?` ではなく `#`）でリンクする。`contact.html` の JS は `location.hash` と `location.search` の**両方**を読む（`param()` ヘルパー）ため、旧 `?plan=` 形式のブックマークも動く。
+`pricing.html` の「このプランで相談する」5本と `services.html` の導線3本は、**`contact.html#plan=…` / `contact.html#service=…`**（`?` ではなく `#`）でリンクする。`contact.html` の JS は `location.hash` と `location.search` の**両方**を読む（`param()` ヘルパー）ため、旧 `?plan=` 形式のブックマークも動く。
 
 **クエリ（`?plan=`）に戻してはいけない** — クエリは Google にとって別 URL なので、`contact.html` の重複 URL が9種類生まれる。実際に `https://linplan.jp/contact.html?plan=custom` が単独でインデックスされ、検索から来た人のフォームに「カスタム」が勝手に選択される状態になった（2026-07 に修正）。ハッシュは URL の一部として索引されないのでこの問題が起きない。
 
@@ -187,7 +187,7 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 - 画面は **1画面1問のアプリ型**。順番は `flow()`、各画面の中身は `SCREEN`、計算は `plan()` / `both()` / `fit()`。ブラウザの「戻る」は `history.pushState` で1つ前の質問に戻る（URL は変えない）。
 - 「やりたい内容から」は、**最初に開くページ（トップページ）に載せるもの（`s.top`。金額には影響しない）→ 別のページに分けるもの（`s.pages`。ページ数＝金額に影響）** の順に選ぶ。横の見取り図は `sketch()`。そのあと **公開後の更新のしかた（`s.care` / `CARE`）** を聞き、答えで買い切り／月額のどちらを先に見せるかと、必要なプランが決まる。
 - 「予算から」の順番は、**買い切り・月額とも 支払い方 → 予算（月額は規模）→ やりたいこと → 結果**（2027-01-02 本人の決定）。**月額は予算ではなく規模（`MONTH` の `size`）で選ぶ**。
-- **買い切りの「やりたいこと」は、予算に入るものだけ押せる**（`goalsByBudget()`）。予算が足りないものは灰色にし、「予算があと〇円あると選べます」と出す。計算は `fit()`：ミニ＋初期設定費用に機能を足し、残りの予算でページを分ける。**ミニの10万円は1ページの金額で、2・3ページ目は1ページ2万円ずつ足す**（2027-01-02 本人の決定。`priced()` の `more` / `page`。`pricing.html`・`tokushoho.html`・ブログの費用記事2本にも書いてある）。
+- **買い切りの「やりたいこと」は、予算に入るものだけ押せる**（`goalsByBudget()`）。予算が足りないものは灰色にし、「予算があと〇円あると選べます」と出す。計算は `fit()`：1ページの制作費＋初期設定費用に機能を足し、残りの予算でページを分ける。**買い切りはプランを分けず、1ページ10万円、2ページ目から1ページ2万円ずつ足す**（2027-01-02 本人の決定。ミニ・スターター・スタンダードは廃止。`plan()` の `more` / `page`、上限は `ONCE.max`。アプリや独自の仕組みを作る「カスタム」80万円〜は `pricing.html` / `services.html` に残し、シミュレーターでは扱わない）。同じ金額を `pricing.html`（`#onetime` / `#pages` / `#addon` / 総額の表 / JSON-LD）・`tokushoho.html`・`contact.html`・ブログの費用記事2本にも書いている。
 - 買い切りの「やりたいこと」の画面では、**公開後の更新・保守（つけない／見守り／ライト。`s.keep`）も選べる**（2027-01-02 本人の依頼）。毎月の料金なので、予算には含めない。
 - **買い切りに足す機能と、いっしょに頼めることの金額は `FEATS` / `ASKS`**（2027-01-02 本人の依頼で、時給3,500円×工数から決めた。編集画面4万／インスタ3万／予約3万／ネットショップ10万／レポートと打ち合わせ 月1万。ロゴ3万〜／名刺1万〜／チラシ3万〜／撮影3万〜／文章 1ページ1万〜／Googleマップ1万〜／SNS 月3万〜／広告 月2万〜）。`pricing.html` の `#addon` とオプション一覧にも載せているので、変えるときは両方直す。
 - **月額の「やりたいこと」は、選んだ規模で選べるものだけ押せる**。選べないものは隠さず、灰色と鍵のマークで「プレミアムで選べます」のように見せる（`goalsBySize()`。必要なプランは `needs()` が `FEATS` の番号から決める）。画面の上に選んだ規模と料金を出し、その場で切り替えられる。規模を下げて選べなくなったものは計算から外し、結果の画面でそのことを伝える（`lost`）。ページに分けきれない内容は、トップページに載せる（`c.top`）。
@@ -285,7 +285,7 @@ Works の先頭（`works.html` / `index.html`）に、自社サイトで出た�
 
 - `sitemap.xml` / `robots.txt` はリポジトリルートに配置。新規ページ追加・削除時は `sitemap.xml` の `<urlset>` も更新する。ベース URL は `https://linplan.jp/`。
 - 全 20 ページの `<head>`（`<title>` 直後）に **OGP / Twitter Card / canonical** メタを設置済み。`og:image` / `twitter:image` は `https://linplan.jp/images/ogp.png`（絶対 URL）、`og:url` / canonical はページごとの絶対 URL。**新規ページ追加時は同じ一式を入れる**（`og:title` / `og:description` / URL をそのページ用に差し替える）。
-- JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×10（月額4・買い切り4・買い切りの保守2）＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
+- JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×9（月額4・買い切り3・買い切りの保守2）＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
 - `<title>` は **全角 30〜32 文字以内**に収める（Google の検索結果でそれ以上は「…」で切られる）。サフィックスの `｜ Linplan` が 9 文字ぶんを占めるので、本文側は 20 文字強が上限。`og:title` と JSON-LD の `headline` は SERP で切られないので、`<h1>` と同じフル表記のままでよい（`<title>` だけ短くする）。
 
 ### GSC「ページにリダイレクトがあります」について（正常・対応不要）
