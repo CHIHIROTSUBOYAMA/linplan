@@ -289,50 +289,8 @@ html { scroll-behavior: auto; }
 .is-result > .est-msg { margin-top: 16px; font-size: .95rem; line-height: 1.7; }
 .est-end .est-note { margin-top: 14px; }
 .est-end .est-note + .est-note { margin-top: 2px; }
-.est-edit { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 18px; }
-.est-edit button { min-width: 0; min-height: 60px; padding: 9px 14px; border: 1.5px solid var(--border-strong); border-radius: 14px; background: var(--white); text-align: left; line-height: 1.5; }
-.est-edit b, .est-edit small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.est-edit b { font-size: .88rem; font-weight: 500; }
-.est-edit small { font-size: .78rem; color: var(--ink-soft); }
-@media (hover: hover) { :where(.est-app:not(.is-still)) .est-edit button:hover { border-color: var(--orange); } }
-.est-more { margin-top: 40px; }
-.est-more > h3 { margin-bottom: 10px; font-size: .95rem; font-weight: 700; }
-.est-more details { border-top: 1px solid var(--border-strong); }
-.est-more details:last-of-type { border-bottom: 1px solid var(--border-strong); }
-.est-more summary { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: .88rem; font-weight: 500; cursor: pointer; list-style: none; }
-.est-more summary::-webkit-details-marker { display: none; }
-.est-more summary small { font-size: .78rem; font-weight: 400; color: var(--ink-soft); }
-.est-more summary::after { content: ''; width: 8px; height: 8px; margin: -4px 6px 0 auto; border: solid var(--ink-soft); border-width: 0 2px 2px 0; rotate: 45deg; flex: none; }
-.est-more [open] > summary::after { margin-top: 4px; rotate: 225deg; }
-.est-more details > div { max-width: 720px; padding: 6px 0 22px; }
-.est-more .est-msg { margin-top: 14px; font-size: .88rem; line-height: 1.7; }
-.est-more ul { list-style: none; }
-.est-more li:not(.est-flow li) { display: flex; gap: 8px; padding: 4px 0; font-size: .86rem; line-height: 1.6; }
-.est-more ul svg { margin-top: .25em; color: var(--teal); }
-.est-more ul small { margin-left: auto; flex: none; color: var(--ink-soft); font-size: .82rem; }
-.est-switch { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: var(--paper2); border-radius: 99px; }
-.est-switch button { min-height: 44px; border: 0; border-radius: 99px; background: none; font-size: .95rem; font-weight: 500; }
-.est-switch [aria-pressed=true] { background: var(--white); font-weight: 700; box-shadow: 0 1px 4px rgba(95,70,40,.25); }
-.est-switch small { display: block; font-size: .78rem; font-weight: 400; line-height: 1.4; }
-.est-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
-.est-plans button { position: relative; padding: 14px 8px 12px; border: 2px solid var(--border-soft); border-radius: var(--radius-lg); background: var(--white); text-align: center; line-height: 1.5; }
-.est-plans b, .est-plans span, .est-plans small { display: block; }
-.est-plans b { font-size: .95rem; }
-.est-plans span { font-size: .95rem; font-weight: 700; color: var(--orange-deep); white-space: nowrap; }
-.est-plans small { font-size: .76rem; color: var(--ink-soft); }
-.est-plans em { position: absolute; top: -11px; left: 50%; translate: -50% 0; padding: 0 10px; border-radius: 99px; background: var(--teal); color: var(--on-accent); font-size: .72rem; font-style: normal; font-weight: 700; line-height: 1.8; white-space: nowrap; }
-.est-plans [aria-pressed=true] { border-color: var(--orange); background: #FBF1EC; }
-.est-plans :disabled { opacity: .55; cursor: default; }
-.est-flow { list-style: none; margin: 0 0 0 7px; padding: 0; border-left: 2px solid var(--border-strong); }
-.est-flow li { position: relative; padding: 0 0 16px 20px; }
-.est-flow li:last-child { padding-bottom: 0; }
-.est-flow li::before { content: ''; position: absolute; top: 3px; left: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); }
-.est-flow span { display: block; font-size: .82rem; color: var(--ink-soft); line-height: 1.4; }
-.est-flow b { display: block; font-size: 1.05rem; line-height: 1.6; }
-.est-flow small { display: block; font-size: .8rem; color: var(--ink-soft); line-height: 1.6; }
 .est-sub small { margin-left: 10px; font-size: .78rem; font-weight: 400; color: var(--ink-soft); }
 .est-cards.is-2 { grid-template-columns: 1fr 1fr; }
-.est-switch :disabled { color: var(--ink-soft); cursor: default; }
 .est-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
 .est-prev { min-height: 44px; padding: 0 8px; border: 0; background: none; font-size: .9rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; }
 .est-note { font-size: .8rem; color: var(--ink-soft); line-height: 1.7; margin-top: 8px; }
@@ -424,7 +382,7 @@ html { scroll-behavior: auto; }
 }
 /* 高さの低いノートパソコン */
 @media (min-width: 1000px) and (max-height: 720px) {
-  .est-view.is-result { padding-top: 8px; }
+  .est-view.is-result { padding-block: 8px 10px; }
   .est-price { padding-block: 8px 10px; }
   .est-costs { margin-top: 4px; padding-top: 6px; }
   .est-costs b { font-size: 1.8rem; line-height: 1.3; }
@@ -501,13 +459,7 @@ html { scroll-behavior: auto; }
   .est-do > div:first-child { border-top: 0; }
   .est-extra { padding: 14px 20px; }
   .est-extra b { display: block; }
-  .est-edit { grid-template-columns: 1fr 1fr; gap: 8px; }
   .est-sub small { display: block; margin-left: 0; }
-  .est-plans { gap: 6px; }
-  .est-plans button { padding: 14px 2px 10px; }
-  .est-plans b, .est-plans span { font-size: .84rem; }
-  .est-plans small { font-size: .74rem; }
-  .est-more summary { min-height: 52px; font-size: .92rem; }
   .est-money { gap: 6px; }
   .est-money button { width: 44px; height: 44px; }
   .est-quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -518,7 +470,7 @@ html { scroll-behavior: auto; }
   .est-live b { font-size: 1.2rem; }
   .est-app .est-next { padding: 0 20px; }
 }
-@media (max-width: 380px) { .est-count { display: none; } .est-reset { margin-left: auto; } .est-more summary small { display: none; } .est-plans small { font-size: .68rem; } }
+@media (max-width: 380px) { .est-count { display: none; } .est-reset { margin-left: auto; } }
 /* スマホを横向きにしたとき：上下のバーを細くして、質問の場所を広く取る */
 @media (max-height: 480px) and (orientation: landscape) {
   .est-bar { position: static; }
@@ -578,9 +530,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   ];
   /* 買い切りにつけられる保守。内容も金額も月額と同じ（見守り＝LATER、ライト＝MONTH[0]）。name は表示、has は「保守費用の内容」 */
   var KEEP = function () {
-    return [{ name: '保守なし', price: 0, sub: '変更は1回ごとにお見積もり', has: ['変更は、必要なときに1回ごとにお見積もり', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費は別で、月1,000〜3,000円ほど'] },
-      { name: '見守り', price: LATER, sub: '管理は任せて、更新は自分で', has: [ALL[2], '安全対策・不具合の対応', '困りごとの相談（月1回まで）', '文章や写真の更新は、ご自身で行う形です'] },
-      { name: MONTH[0].name, price: MONTH[0].price, sub: '更新も管理もまとめて任せる', has: MONTH[0].has.concat(ALL[2], ALL[3]) }];
+    return [{ name: '保守なし', price: 0, has: ['変更は、必要なときに1回ごとにお見積もり', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費は別で、月1,000〜3,000円ほど'] },
+      { name: '見守り', price: LATER, has: [ALL[2], '安全対策・不具合の対応', '困りごとの相談（月1回まで）', '文章や写真の更新は、ご自身で行う形です'] },
+      { name: MONTH[0].name, price: MONTH[0].price, has: MONTH[0].has.concat(ALL[2], ALL[3]) }];
   };
   var PAGE_MAX = 5;
   /* 最初にかかる費用（税抜）。setup は買い切りも月額も共通、page はページの追加（買い切りも月額も同じ）、insta はライトのときだけ */
@@ -642,7 +594,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var TAXED = '<i class="est-tax">（税抜）</i>';
   var keys = Object.keys;
   var ONCE_MIN = ONCE.price + INIT.setup;   /* 買い切りの最低額（税抜、制作費＋初期設定費用） */
-  var fresh = function () { return { mode: 'budget', bpay: 'month', once: 300000, month: '1', care: 'some', pick: null, keep: 0, goals: ['know', 'ask'], kind: 'new', top: ['about', 'service', 'access'], pages: [], extra: 0, feats: [], asks: [], ai: 'a1', view: null, step: 'start', done: false, hit: {}, open: [] }; };
+  var fresh = function () { return { mode: 'budget', bpay: 'month', once: 300000, month: '1', care: 'some', keep: 0, goals: ['know', 'ask'], kind: 'new', top: ['about', 'service', 'access'], pages: [], extra: 0, feats: [], asks: [], ai: 'a1', step: 'start', done: false, hit: {} }; };
   var KEY = 'Linplan_estimate_state10';
   var s = fresh();
   try { s = Object.assign(s, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
@@ -667,7 +619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var need = feats.reduce(function (x, f) { return Math.max(x, FEATS[f][2]); }, 0);
     var all = MONTH.map(function (p, i) { return i >= need ? first(i, n, feats) : null; }).filter(Boolean);
     var best = all.slice().sort(function (a, b) { return a.year - b.year; })[0];
-    return Object.assign({ all: all }, best);
+    return best;
   }
   function both(pages, extra, feats) {
     var n = 1 + pages.length + extra;
@@ -682,8 +634,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     c.top = want.slice(inc - 1);
     c.month = Object.assign({ all: MONTH.map(function (p, i) { return first(i, 1, []); }) }, first(k, c.n, ask));
     return { c: c, ok: ok, lost: chosen.filter(function (g) { return needs(g) > k; }),
-      small: MONTH.filter(function (p, j) { return j < k && 1 + want.length <= p.inc && ok.every(function (g) { return needs(g) <= j; }); })[0],
-      out: c.top.map(function (p, j) { return [PAGES[p] + 'を、別のページに分ける', c.n + j + 1 > PAGE_MAX ? '別途お見積もり' : '初期費用 ＋' + yen2(INIT.page)]; }) };
+      small: MONTH.filter(function (p, j) { return j < k && 1 + want.length <= p.inc && ok.every(function (g) { return needs(g) <= j; }); })[0] };
   }
   /* 予算 → やりたいことを順に入れ、予算を超える分は lost に回す */
   function fit() {
@@ -696,8 +647,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /* 残りの予算で足せるページ数まで、別のページに分ける */
     var room = Math.max(0, Math.min(ONCE.max - 1, Math.floor((s.once - used) / INIT.page))), c = both(want.slice(0, room), 0, ask);
     c.top = want.slice(room);
-    return { c: c, lost: lost, used: used, ok: ok,
-      out: c.top.map(function (p) { return [PAGES[p] + 'を、別のページに分ける', '＋' + yen2(INIT.page)]; }).concat(lost.map(function (g) { return [GOALS[g][0], '＋' + yen2(addOn(g))]; })) };
+    return { c: c, lost: lost, used: used, ok: ok };
   }
   /* 買い切りで、やりたいこと g に足す金額。毎月の分は予算に含めない */
   var addOn = function (g) { return GOALS[g][2].reduce(function (x, f) { return x + (f === 'report' ? 0 : FEATS[f][1]); }, 0); };
@@ -889,11 +839,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var a = AI[s.ai], v = yen(a[1]) + '〜';
       return { ai: a, label: a[0], value: v, tax: withTax(a[1]) + '〜', sub: '診断は無料です', href: '#service=web', lines: ['今のホームページのAI対策：' + a[0], '金額の目安：' + v + '（税抜）／税込 ' + withTax(a[1]) + '〜'] };
     }
-    var f = s.mode === 'budget' ? fit() : null, c = f ? f.c : both(s.pages, s.extra, CARE[s.care][3].concat(s.feats)), o = c.once, best = c.month, m = best;
-    if (!f && s.pick !== null) m = best.all.filter(function (x) { return x.i === s.pick; })[0] || best;
-    var on = !m.p || (s.view || (f ? s.bpay : s.care === 'none' ? 'once' : 'month')) === 'once', p = on ? o.p : m.p;
-    var kp = KEEP()[s.keep];
-    var r = { f: f, c: c, keep: kp, on: on, p: p, m: m, best: best, label: (on ? '' : '月額 ') + p.name, value: on ? yen(o.price) + '〜' : '月 ' + yen(p.price), tax: on ? withTax(o.price) + '〜' : '月 ' + withTax(p.price), href: '#plan=' + p.id };
+    var f = s.mode === 'budget' ? fit() : null, c = f ? f.c : both(s.pages, s.extra, CARE[s.care][3].concat(s.feats)), o = c.once, m = c.month;
+    var on = !m.p || (f ? s.bpay : s.care === 'none' ? 'once' : 'month') === 'once', p = on ? o.p : m.p;
+    var kp = KEEP()[f ? s.keep : 0];   /* 保守を選べるのは「予算から」の買い切りだけ */
+    var r = { f: f, c: c, keep: kp, on: on, p: p, m: m, label: (on ? '' : '月額 ') + p.name, value: on ? yen(o.price) + '〜' : '月 ' + yen(p.price), tax: on ? withTax(o.price) + '〜' : '月 ' + withTax(p.price), href: '#plan=' + p.id };
     r.names = [TOP].concat(keys(PAGES).filter(function (k) { return c.pages.indexOf(k) >= 0; }).map(function (k) { return PAGES[k]; }));
     if (c.extra) r.names.push('そのほかのページ（' + c.extra + 'ページ）');
     r.init = on ? yen(INIT.setup) : yen(m.init);
@@ -922,14 +871,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var li = function (x) { return '<li>' + ic('check', 14) + '<span>' + x + '</span></li>'; };
   /* やること1つぶんの欄 */
   var part = function (title, note, list) { return '<div><h3>' + title + (note ? '<small>' + note + '</small>' : '') + '</h3><ul>' + list.map(li).join('') + '</ul></div>'; };
-  /* 質問に戻って直すボタン。今の答えを小さく添える */
-  var edit = function (step, now) { return '<button type="button" data-go="' + step + '"><b>' + named(step) + 'を変える</b><small>' + now + '</small></button>'; };
   /* 含まれるもののうち、公開したあとに行うもの */
   var AFTER = /代行|更新や|レポート|打ち合わせ|の管理|不具合/;
-  /* 下に小さくたたむ情報。開いたものは s.open に覚えて、描き直しても閉じない */
-  var fold = function (id, title, sub, inner) { return '<details data-fold="' + id + '"' + (s.open.indexOf(id) >= 0 ? ' open' : '') + '><summary>' + title + (sub ? '<small>' + sub + '</small>' : '') + '</summary><div>' + inner + '</div></details>'; };
   function result() {
-    var r = sum(), f = r.f, m = r.m, msg = '', edits, body, more = '';
+    var r = sum(), f = r.f, m = r.m, msg = '', body;
     var end = '<p class="est-note">' + (r.ai ? '金額は目安です。無料の診断で今の状態を確認してから、正式にお見積もりします。AIの回答に必ず表示されることを保証するものではありません。' : '金額は目安で、<a href="pricing.html">料金プラン</a>をもとにしています。内容を伺ってから、正式にお見積もりします。') + (!r.ai && (r.on ? r.c.feats.indexOf('reserve') >= 0 || r.c.feats.indexOf('shop') >= 0 : m.i === 2) ? '予約機能とネットショップ機能は外部のサービスをつなぐ形で、その利用料は別にかかります。商品の登録が10点を超える場合は、別途お見積もりします。' : '') + '</p><p class="est-note">初回のご相談は無料です（30分・オンライン可）。お見積もりだけでもお気軽にどうぞ。24時間以内にご返信します。</p>';
     /* 結果の画面は下のバーを出さず、相談ボタンは1枚のすぐ下に置く */
     var acts = '<div class="est-end"><div class="est-acts"><a class="est-next" id="estGo" href="contact.html' + r.href + '">この内容で無料相談する' + ic('arrow-right', 16) + '</a><button type="button" class="est-copy" id="estCopy">' + ic('copy', 15) + '結果をコピーする</button><button type="button" class="est-prev" data-back>前の質問に戻る</button></div><div>' + end + '</div></div><div id="estCopied" class="est-lead" aria-live="polite"></div>';
@@ -943,7 +888,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var names = function (map, ks) { return ks.map(function (k) { return Array.isArray(map[k]) ? map[k][0] : map[k]; }).join('、'); };
     if (r.ai) {
       body = '<div class="est-do is-1">' + part('やること', '', [r.ai[2]]) + '</div>';
-      edits = edit('kind', '今のホームページのAI対策') + edit('ai', r.ai[0]);
     } else {
       var all = r.has.concat(r.on ? [] : ALL), up = picked(f ? r.c.top || [] : s.top), on = up.length ? '<small>載せるもの：' + names(PAGES, up) + '</small>' : '<small>最初に開くページ</small>';
       body = '<div class="est-do">' + part('作るページ', '全部で' + r.c.n + 'ページ', ['トップページ' + on].concat(r.names.slice(1)))
@@ -953,35 +897,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var add = function (mo) { return r.ask.reduce(function (x, a) { return x + (a[2] === mo ? a[1] : 0); }, 0); }, o1 = add(false), o2 = add(true);
         body += '<p class="est-extra"><b>いっしょに頼むこと<small>上の料金に足す金額です</small></b>' + r.ask.map(function (x) { return '<span class="est-nb">' + x[0] + ' ' + (x[2] ? '月 ' : '') + yen(x[1]) + '〜</span>'; }).join('、') + '<strong>合計 ' + [o1 ? yen2(o1, '〜') : '', o2 ? '月 ' + yen2(o2, '〜') : ''].filter(Boolean).join('と、') + '</strong></p>';
       }
-      edits = f ? edit('amount', bySize() ? sized() : yen(s.once)) + edit('goals', names(GOALS, aims()) || '未選択') + '<button type="button" id="estEdit"><b>ページや機能を選び直す</b><small>1つずつ選ぶ画面に移ります</small></button>'
-        : edit('top', names(PAGES, picked(s.top)) || '写真とひとこと') + edit('pages', r.names.slice(1).join('、') || 'なし') + edit('care', CARE[s.care][0]) + edit('feats', names(FEATS, s.feats).split('、').concat(names(ASKS, s.asks).split('、')).filter(Boolean).join('、') || 'なし');
     }
-    var h = ask('料金の目安が出ました', r.ai ? '選んだ内容を頼むと、このようになります。' : '選んだ内容でホームページを作ると、このようになります。') + '<div class="est-sum"><div class="est-price">'
+    return ask('料金の目安が出ました', r.ai ? '選んだ内容を頼むと、このようになります。' : '選んだ内容でホームページを作ると、このようになります。') + '<div class="est-sum"><div class="est-price">'
       + (r.ai ? '<div class="est-main"><span>' + r.label + '</span><b>' + r.value + TAXED + '</b><small class="est-inc">税込 ' + r.tax + '</small><small>' + r.sub + '</small></div>'
         : '<div class="est-plan"><b>' + r.label + '</b><small>' + (r.on ? '納期の目安 ' + term(r.c.n) : '最低12か月') + '</small></div><div class="est-costs">' + r.costs.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + yen(x[1]) + (x[1] ? (x[3] || '') + TAXED : '') + '</b>' + (x[1] ? '<small class="est-inc">税込 ' + withTax(x[1]) + (x[3] || '') + '</small>' : '') + '<small>' + x[2] + '</small></div>'; }).join('') + '</div>')
       + '</div>' + body + '</div>' + acts + (msg ? '<p class="est-msg">' + msg + '</p>' : '');
-    edits = '<div class="est-more"><h3>内容やプランを変える</h3><div class="est-edit">' + edits + '</div>';
-    if (r.ai) return h + edits + '</div>';
-
-    /* ほかのプランと比べる。月額は、3つのプランを押して切り替えられる */
-    var cmp = '<div class="est-switch"><button type="button" data-view="month" aria-pressed="' + !r.on + '"' + (m.p ? '' : ' disabled') + '>月額<small>' + (m.p ? '月 ' + yen2(m.p.price) : '6ページ以上はご相談') + '</small></button><button type="button" data-view="once" aria-pressed="' + r.on + '">買い切り<small>' + yen2(r.c.once.price, '〜') + '</small></button></div>';
-    if (!r.on) cmp += '<div class="est-plans">' + MONTH.map(function (p, i) {
-      var x = r.best.all.filter(function (y) { return y.i === i; })[0];
-      return '<button type="button" data-plan="' + i + '" aria-pressed="' + (m.i === i) + '"' + (x ? '' : ' disabled') + '>' + (!f && r.best.i === i ? '<em>おすすめ</em>' : '') + '<b>' + p.name + '</b><span>月 ' + yen(p.price) + '</span><small>税込 ' + withTax(p.price) + '</small><small>' + (x ? (f ? p.inc + 'ページ' + (i ? 'まで' : '') : '初期 ' + yen(x.init)) : 'この内容では選べません') + '</small></button>';
-    }).join('') + '</div>';
-    var tip = !f && !r.on ? (m.i !== r.best.i ? r.best.p.name + 'のほうが、1年目の合計は安くなります。' : s.care === 'full' ? '月1回の打ち合わせと毎月のレポートがつくのは、' + m.p.name + 'だけです。' : s.feats.indexOf('reserve') >= 0 || s.feats.indexOf('shop') >= 0 ? '予約機能やネットショップ機能がつくのは、' + m.p.name + 'だけです。' : 'この内容なら、1年目の合計は' + m.p.name + 'がいちばん安くなります。')
-      : '';
-    if (r.on) more += fold('keep', '保守をつける', '選ぶと、上の金額が変わります', '<div class="est-plans">' + KEEP().map(function (k, i) {
-      return '<button type="button" data-keep="' + i + '" aria-pressed="' + (s.keep === i) + '"><b>' + k.name + '</b><span>' + (k.price ? '月 ' + yen(k.price) : '0円') + '</span><small>' + (k.price ? '税込 ' + withTax(k.price) + '</small><small>' : '') + k.sub + '</small></button>';
-    }).join('') + '</div>');
-    more += fold('cmp', 'ほかのプランと比べる', '選ぶと、上の金額が変わります', cmp + (tip ? '<p class="est-msg">' + tip + '</p>' : ''));
-    var p1 = r.c.once.price, pay = r.on ? [['作るとき', yen2(p1 + INIT.setup, '〜'), '1ページの制作費 ' + yen(r.p.price) + '〜<br>' + (r.c.once.more ? 'ページの追加（' + r.c.once.more + 'ページ） ' + yen(r.c.once.page) + '<br>' : '') + r.c.once.adds.map(function (a) { return FEATS[a[0]][0] + ' ' + yen(a[1]) + '<br>'; }).join('') + '初期設定 ' + r.init + '<br>' + (r.keep.price || r.rep ? '' : '毎月の契約はありません。')]].concat(r.rep ? [['公開してから毎月', yen2(r.rep), '毎月のレポートと打ち合わせの料金です。1か月単位でやめられます。']] : [], r.keep.price
-      ? [['公開してから毎月', yen2(r.keep.price), '「' + r.keep.name + '」の保守の料金です。サーバーとドメインの管理も入っています。1か月単位でやめられます。']]
-      : [['公開したあと', '月1,000〜3,000円ほど', 'サーバーとドメイン（ホームページの置き場所と住所）の維持費です。']], [['変更したいとき', '1回ごとにお見積もり', s.keep === 2 ? '保守の回数や時間を超えるときだけかかります。' : '必要なときだけ頼めます。']])
-      : [['最初に', yen2(m.init), '制作費 0円<br>' + m.list.map(function (x) { return x[0].replace(/（お知らせ.*/, '') + ' ' + yen(x[1]); }).join('<br>')], ['公開してから毎月', yen2(m.p.price), '公開したあとの変更や管理の料金です。制作中はかかりません。契約は最低12か月です。'], ['2年目から', '月 ' + yen2(m.p.price) + 'か、月 ' + yen2(LATER), '同じプランを続けるか、変更をご自身で行う「見守り」に切り替えるかを選べます。1か月単位で解約もできます。' + (r.has.indexOf(EDIT) < 0 ? 'ライトには自分で編集できる画面がないので、見守りに変えたあとの更新は、1回ごとのお見積もりになります。' : '')]];
-    more += fold('pay', 'いつ、いくら払うか', '', '<ol class="est-flow">' + pay.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></li>'; }).join('') + '</ol>');
-    if (f && f.out.length && (s.bpay === 'once') === r.on) more += fold('out', r.on ? 'ご予算に入らなかったもの' : '追加できるもの', f.out.length + '件', '<ul>' + f.out.map(function (x) { return '<li><span>' + x[0] + '</span><small>' + x[1] + '</small></li>'; }).join('') + '</ul>');
-    return h + edits + more + '</div>';
   }
 
   /* 下のバーと保存。選ぶたびに呼ぶ */
@@ -1032,7 +952,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   /* 画面の移動。ブラウザの「戻る」でも1つ前の質問に戻れる */
   function go(step) {
-    s.step = step; s.open = [];
+    s.step = step;
     history.pushState({ est: step, n: ((history.state && history.state.n) || 0) + 1 }, '');
     draw('fwd');
   }
@@ -1043,7 +963,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   window.addEventListener('popstate', function (e) { if (e.state && e.state.est) { s.step = e.state.est; draw('back'); } });
 
   function setAmount(v, typing) {
-    s[s.bpay] = Math.min(99999999, Math.max(0, v || 0)); s.view = null; $('estRange').value = s[s.bpay];
+    s[s.bpay] = Math.min(99999999, Math.max(0, v || 0)); $('estRange').value = s[s.bpay];
     if (!typing) $('estAmt').value = s[s.bpay].toLocaleString('ja-JP');
     sync();
   }
@@ -1064,34 +984,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (b.id === 'estNext') go(s.done && s.step !== 'amount' ? 'result' : fl[fl.indexOf(s.step) + 1]);
     else if (b.id === 'estHome') { if (s.step !== 'start') go('start'); }
     else if (b.id === 'estReset') { s = fresh(); go('start'); }
-    else if (b.id === 'estEdit') { var c = sum().c; s.pages = c.pages.slice(); s.done = false; if (c.pages.concat(c.top || []).length) s.top = c.pages.concat(c.top || []); s.care = c.feats.indexOf('report') >= 0 ? 'full' : c.feats.indexOf('cms') >= 0 ? 'self' : sum().on ? 'none' : 'some'; s.feats = c.feats.filter(function (f) { return f !== 'cms' && f !== 'report'; }); s.pick = null; s.extra = 0; s.asks = []; s.view = sum().on ? 'once' : null; s.kind = 'new'; s.mode = 'wants'; go('top'); }
     else if (d.go) { if (d.go !== s.step) go(d.go); }
-    else if (d.plan) { if (s.mode === 'budget') s.month = d.plan; else s.pick = +d.plan; draw(); document.querySelector('[data-plan="' + d.plan + '"]').focus(); }
-    else if (d.up) { s.month = d.up; s.view = null; draw(); document.querySelector('[data-up="' + d.up + '"]').focus(); }
+    else if (d.up) { s.month = d.up; draw(); document.querySelector('[data-up="' + d.up + '"]').focus(); }
     else if (d.keep) { s.keep = +d.keep; draw(); document.querySelector('[data-keep="' + d.keep + '"]').focus(); }
-    else if (d.view) { s.view = d.view; draw(); document.querySelector('[data-view=' + d.view + ']').focus(); }
     else if (d.add) setAmount(s[s.bpay] + d.add * 10000);
     else if (d.amt) setAmount(+d.amt);
-    else if (d.extra) { s.pick = null; s.extra = Math.min(ONCE.max - 1 - s.pages.length, Math.max(0, s.extra + +d.extra)); $('estExtra').textContent = s.extra; sync(); }
+    else if (d.extra) { s.extra = Math.min(ONCE.max - 1 - s.pages.length, Math.max(0, s.extra + +d.extra)); $('estExtra').textContent = s.extra; sync(); }
     else if (d.set) {
       var kv = d.set.split(':');
-      if (s[kv[0]] !== kv[1] || s.step === 'start') { s.view = null; s.pick = null; if (['ai', 'care', 'month'].indexOf(kv[0]) < 0) s.done = false; }
+      if (s[kv[0]] !== kv[1] || s.step === 'start') { if (['ai', 'care', 'month'].indexOf(kv[0]) < 0) s.done = false; }
       s[kv[0]] = kv[1]; s.hit[kv[0]] = 1; fl = flow(); go(s.done && kv[0] !== 'month' ? 'result' : fl[fl.indexOf(s.step) + 1]);   /* 規模を変えると選べることも変わるので、やりたいことの画面に進む */
     }
   });
-  /* toggle は泡立たないので、捕まえる側で受ける */
-  $('estApp').addEventListener('toggle', function (e) {
-    var id = e.target.dataset.fold; if (!id) return;
-    s.open = s.open.filter(function (x) { return x !== id; }); if (e.target.open) s.open.push(id);
-    try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (x) {}
-  }, true);
   $('estApp').addEventListener('change', function (e) {
     var t = e.target, n = t.name;
     if (t.id === 'estAmt') return setAmount(digits(t.value));
     if (t.type !== 'checkbox') return;
     /* 買い切りは、予算に入らなかったものを外してから足し引きする（空きができても勝手に選ばれないように） */
     if (n === 'goals' && !bySize()) s.goals = aims();
-    s[n] = s[n].filter(function (x) { return x !== t.value; }); if (t.checked) s[n].push(t.value); s.pick = null;
+    s[n] = s[n].filter(function (x) { return x !== t.value; }); if (t.checked) s[n].push(t.value);
     if (n === 'goals' && !bySize()) { draw(); document.querySelector('[name=goals][value=' + t.value + ']').focus({ preventScroll: true }); return; }
     sync();
   });
