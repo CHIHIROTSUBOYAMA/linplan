@@ -235,7 +235,8 @@ html { scroll-behavior: auto; }
 .est-quick [aria-pressed=true] { background: var(--orange); border-color: var(--orange); color: var(--on-accent); font-weight: 700; }
 
 /* 下：戻る・金額・次へ */
-.est-foot { position: sticky; bottom: 0; z-index: 5; background: var(--white); border-top: 1px solid var(--border-soft); box-shadow: 0 -4px 20px rgba(95,70,40,.08); }
+/* 上のヘッダーと同じ見た目にそろえる。1000px 以上は丸い枠で浮かせ、それより狭いときは画面と同じクリーム色の帯にする */
+.est-foot { position: sticky; bottom: 0; z-index: 5; background: #F7F3EA; border-top: 1px solid var(--border-strong); }
 .est-foot[hidden] { display: none; }
 /* 戻るボタンしかない画面では、固定せずページの終わりに置く */
 .est-foot.is-bare { position: static; background: none; border: 0; box-shadow: none; }
@@ -253,6 +254,12 @@ html { scroll-behavior: auto; }
   .est-live span { font-size: .92rem; }
   .est-live b { font-size: 1.6rem; }
   .est-app .est-next { min-width: 200px; }
+  .est-foot { padding: 0 clamp(16px, 4vw, 40px) 12px; background: none; border: 0; pointer-events: none; }
+  .est-in { max-width: var(--container); gap: 24px; min-height: 68px; padding: 8px 10px; pointer-events: auto; }
+  .est-foot.is-bare { padding-bottom: 4px; }
+  .est-foot.is-bare .est-in { min-height: 0; padding-block: 4px; }
+  .est-foot .est-back, .est-foot .est-next { height: 48px; min-height: 48px; }
+  .est-foot:not(.is-bare) .est-in { background: rgba(253,251,245,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--border-strong); border-radius: 99px; box-shadow: 0 10px 30px rgba(95,70,40,.14), 0 2px 6px rgba(95,70,40,.07); }
 }
 
 /* 結果：左に料金と相談ボタン（1枚のカード）、右にその料金でやること。やることは枠に入れず、余白と線だけで分ける */
@@ -336,7 +343,7 @@ summary.est-head::after { content: ''; flex: none; width: 9px; height: 9px; marg
   .est-view.is-result { padding-block: 32px 48px; }
   .est-res { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .est-steps { display: none; }
-  .est-bar { padding: 0; pointer-events: auto; background: rgba(247,243,234,.96); }
+  .est-bar { padding: 0; pointer-events: auto; background: #F7F3EA; }
   .est-top { gap: 12px; max-width: none; padding: 0 16px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; border-radius: 0; box-shadow: none; }
   .est-split { grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; }
   .est-keep { padding: 12px 6px; }
