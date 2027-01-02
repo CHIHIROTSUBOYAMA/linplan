@@ -25,7 +25,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 外部依存
 
-- **共有ローカルファイル（全 19 ページが相対パスで読込）** — 新規ページ追加時は必ず 3 つとも入れる（＋下記 Web フォントの preload 5 行セット）：
+- **共有ローカルファイル（全 20 ページが相対パスで読込）** — 新規ページ追加時は必ず 3 つとも入れる（＋下記 Web フォントの preload 5 行セット）：
   - `base.css` … 共通コンポーネント CSS ライブラリ（ルートは `base.css`、blog / area は `../base.css`）。**インライン `<style>` より前、`theme.css` より前**に置く。
   - `theme.css` … DS スキン。**`<head>` 内・インライン `<style>` と `base.css` の後・`</head>` の前**（最後に読込して上書きする設計）。ルートは `theme.css`、blog / area は `../theme.css`。
   - `theme.js` … 共通ナビ用スクリプト（スクロールで `.site-nav` に `.past-hero` を付与、現在ページ表示、**FAQ アコーディオンのキーボード操作対応**＝`.faq-q` に `role="button"`/`tabindex` を付与し Enter/Space で開閉）。`</body>` 直前。ルートは `theme.js`、blog / area は `../theme.js`。
@@ -43,13 +43,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
     **漏れの検出方法**（目視に頼らない）：ローカルサーバーを立てて、全ページを iframe で読み込み → 各テキストノードと `::before`/`::after` の computed `font-family` が `Klee One` 始まりのものだけ文字を収集 → 各文字を canvas に「Klee One → Zen Kaku」と「Zen Kaku のみ」の2通りで描画し、**ピクセルが完全一致したらフォールバック＝サブセット漏れ**と判定する。全角文字は幅が同じなので `measureText` の幅比較では判定できない。
 
     **`✓`（U+2713）だけは直せない** — `tools/klee-chars.txt` に記載済みだが Klee One の元フォントにグリフが無いため、サブセットに入らず常に Zen Kaku で描画される（`pricing.html` の `.choice li::before` 等）。記号なので見た目の実害はない。
-- **Google Tag Manager（GTM）** — 全 19 ページの `<head>`（viewport 直後）に計測スニペット、`<body>` 直後に noscript 版を設置。コンテナ ID は `GTM-5DVGF39S`。**新規ページを追加するときは、この 2 スニペットを必ず同じ位置に入れる**（入れ忘れると計測が欠落する）。
-- **メインランドマーク（`<main>`）** — 全 19 ページとも、本文を `<main>` で囲む（モバイルメニュー閉じ `</div>` の直後に `<main>`、`<footer class="site-footer">` の直前に `</main>`）。ナビ（`.site-nav`）・モバイルメニュー・フッターは `<main>` の**外**に置く（ランドマークを入れ子にしない）。**新規ページ追加時も必ず入れる**（無いと Lighthouse の「Document does not have a main landmark」で減点される）。`<main>` はブロック要素なので見た目は変わらない。
+- **Google Tag Manager（GTM）** — 全 20 ページの `<head>`（viewport 直後）に計測スニペット、`<body>` 直後に noscript 版を設置。コンテナ ID は `GTM-5DVGF39S`。**新規ページを追加するときは、この 2 スニペットを必ず同じ位置に入れる**（入れ忘れると計測が欠落する）。
+- **メインランドマーク（`<main>`）** — 全 20 ページとも、本文を `<main>` で囲む（モバイルメニュー閉じ `</div>` の直後に `<main>`、`<footer class="site-footer">` の直前に `</main>`）。ナビ（`.site-nav`）・モバイルメニュー・フッターは `<main>` の**外**に置く（ランドマークを入れ子にしない）。**新規ページ追加時も必ず入れる**（無いと Lighthouse の「Document does not have a main landmark」で減点される）。`<main>` はブロック要素なので見た目は変わらない。
 - GSAP / SplitType / ScrollTrigger などの外部ライブラリは **使用しない**（旧 `css/` `js/vendor/` は撤去済み。リビールは自前の `IntersectionObserver` で実装）。
 - **連絡先メールは `c.tsuboyama@linplan.jp` で統一**（JSON-LD・特商法・プライバシーポリシー・フッター・mailto すべて）。個人 Gmail を使うのは Formspree の通知先だけ。**新規ページ・記事でも Gmail を書かない**。
 - **公開対象からの除外は `_config.yml` の `exclude`**（GitHub Pages＝Jekyll はフロントマターのない `.md` などもそのまま配信するため、`CLAUDE.md` と `tools` を外している）。公開したくないファイルをリポジトリ直下に置くときはここに追記する。`.` で始まるフォルダ（`.claude/` `.github/`）はもともと配信されない。
 
-## ページ一覧（19 ページ ＋ 404.html）
+## ページ一覧（20 ページ ＋ 404.html）
 
 | ファイル | 役割 |
 |---|---|
@@ -60,6 +60,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `ai-taisaku.html` | 船橋のAI対策（既存サイトにも頼めるAI対策サービス。料金：診断無料／3万・7万・12万円〜）。`aeo-geo.html`＝標準で入っている設計の説明と相互リンク |
 | `works.html` | 制作実績ギャラリー（現在の掲載は Original Products / Sample Works｜見本サイト の 2 グループ。Practice Works は非掲載） |
 | `pricing.html` | 料金プラン |
+| `estimate.html` | 料金シミュレーター（予算から／やりたい内容から）。入口は `pricing.html` のボタン |
 | `faq.html` | よくあるご質問 |
 | `contact.html` | お問い合わせフォームページ |
 | `privacy.html` | プライバシーポリシー |
@@ -171,11 +172,32 @@ JS は各 HTML 末尾のインライン（依存なし・IIFE・`DOMContentLoade
 
 ### プラン／サービスのプレフィルは「ハッシュ」で渡す（クエリ禁止）
 
-`pricing.html` の「このプランで相談する」6本と `services.html` の導線3本は、**`contact.html#plan=…` / `contact.html#service=…`**（`?` ではなく `#`）でリンクする。`contact.html` の JS は `location.hash` と `location.search` の**両方**を読む（`param()` ヘルパー）ため、旧 `?plan=` 形式のブックマークも動く。
+`pricing.html` の「このプランで相談する」5本と `services.html` の導線3本は、**`contact.html#plan=…` / `contact.html#service=…`**（`?` ではなく `#`）でリンクする。`contact.html` の JS は `location.hash` と `location.search` の**両方**を読む（`param()` ヘルパー）ため、旧 `?plan=` 形式のブックマークも動く。
 
 **クエリ（`?plan=`）に戻してはいけない** — クエリは Google にとって別 URL なので、`contact.html` の重複 URL が9種類生まれる。実際に `https://linplan.jp/contact.html?plan=custom` が単独でインデックスされ、検索から来た人のフォームに「カスタム」が勝手に選択される状態になった（2026-07 に修正）。ハッシュは URL の一部として索引されないのでこの問題が起きない。
 
 新しいプラン導線を足すときは **`#plan=` の値が `contact.html` の `<select id="plan">` の `<option value>` に必ず存在すること**を確認する（存在しないと `sel.value` が空になり、プラン未選択で着地する。`monthly-premium` が実際にこれで抜けていた）。同様に `#service=` の値は `input[name=topic]` の `value`（`web` / `app` / `ai` / `renewal` / `other`）と一致させる。
+
+## 料金シミュレーター（estimate.html）
+
+- **月額の決まり（2026-12-30）**：ライト 9,900円（1ページ）／スタンダード 16,500円（3ページまで）／プレミアム 30,000円（5ページまで）。初期設定費用3万円は全プラン共通で、「初期費用0円」とは書かない。**「制作費は0円」（各プランのページ数まで）と書き、すぐ近くに初期設定費用3万円を必ず添える。月額は公開後の管理・更新・保守の料金と説明し、「制作費は月額に込み」とは書かない**（契約期間のあとに値下げを求められるのを防ぐため。本人の決定）。足せるのはページ（1つ2万円、合計5ページまで）とライトのインスタ連携（5,500円）だけ。**編集できる画面はスタンダードから、予約とネットショップ（商品の登録は10点まで、超える分は別途見積もり）はプレミアムだけ**で、下のプランに追加料金では足せない（2027-01-01 本人の決定）。ライトから見守りに変えたあとの更新は、1回ごとの見積もり。**プランは規模と機能で分ける（2027-01-01 本人）**：ライト＝更新機能なしの HTML（Cloudflare に置く）／スタンダード＝更新機能あり（microCMS＋Cloudflare。WordPress も可）／プレミアム＝予約・ネットショップ機能つき。6ページ以上は別途見積もり。2年目からはどのプランも「見守り」5,000円に変えられる（すべて税別）。
+- **金額は「9,900円（税抜）」の形で表示し、税込の金額を小さく添える**（2027-01-02 本人の決定。`TAXED` / `withTax()` / `yen2()`。税込は税抜×1.1）。`pricing.html` の各プランの金額にも `.inc-tax` で添えてある。計算とご予算の入力は税抜。サイトの表記は「税別」ではなく**「税抜」**にそろえる（ブログの既存記事は「税別」のまま）。
+- 金額は **`pricing.html` に載せているものだけ**を使う（末尾スクリプトの `ONCE` / `MONTH` / `INIT` / `LATER` / `AI`、すべて税別）。**料金・ページ数・含まれる内容を変えたら `estimate.html` も必ず直す**。協業先がお客様に出す金額と比べられてしまうため、料金ページに載せていない単価は書かず「別途お見積もり」と表示する。
+- **全画面のアプリとして見せるページなので、サイトのナビ・モバイルメニュー・CONTACT 欄・フッター・`theme.js` は置かない**（本人の希望。このページだけの例外）。上のバー（閉じる＝`pricing.html`／質問の一覧／最初から）と下のバー（戻る・金額・次へ）を固定し（**結果の画面では下のバーを出さない**。内容が隠れるため。相談ボタンは `.est-sum` の中に置く）、広い画面では右に図や金額を出す。見出しも Klee ではなく Zen Kaku。
+- 上のバーはサイトのナビと同じ「クリーム色の丸いヘッダー」（1000px 未満は丸い枠なし）。**下のバー（`.est-foot`）も同じ見た目にそろえる**（白い帯にしない）。**ロゴと「料金シミュレーター」を押すと最初の画面に戻る**（`#estHome`。選んだ内容は残す。「最初から」は内容も消す）。
+- **押すと次へ進むカード（`.est-card`。支払い方・規模など）は、前に選んだものにも色をつけず、マウスをのせたときだけオレンジにする**（2027-01-02 本人の決定。「やりたいこと」などの複数選ぶタイルは、選択中のオレンジのまま）。画面が変わった直後は `#estApp` に `.is-still` を付け、マウスが実際に動くまでホバーの色を出さない。ホバーの色を足すときは `:where(.est-app:not(.is-still))` を付ける。
+- 画面は **1画面1問のアプリ型**。順番は `flow()`、各画面の中身は `SCREEN`、計算は `plan()` / `both()` / `fit()`。ブラウザの「戻る」は `history.pushState` で1つ前の質問に戻る（URL は変えない）。
+- 「やりたい内容から」は、**最初に開くページ（トップページ）に載せるもの（`s.top`。金額には影響しない）→ 別のページに分けるもの（`s.pages`。ページ数＝金額に影響）** の順に選ぶ。横の見取り図は `sketch()`。そのあと **公開後の更新のしかた（`s.care` / `CARE`）** を聞き、答えで買い切り／月額のどちらを先に見せるかと、必要なプランが決まる。
+- 「予算から」の順番は、**買い切り・月額とも 支払い方 → 予算（月額は規模）→ やりたいこと → 結果**（2027-01-02 本人の決定）。**月額は予算ではなく規模（`MONTH` の `size`）で選ぶ**。
+- **買い切りの「やりたいこと」は、予算に入るものだけ押せる**（`goalsByBudget()`）。予算が足りないものは灰色にし、「予算があと〇円あると選べます」と出す。計算は `fit()`：1ページの制作費＋初期設定費用に機能を足し、残りの予算でページを分ける。**買い切りはプランを分けず、1ページ10万円、2ページ目から1ページ2万円ずつ足す**（2027-01-02 本人の決定。ミニ・スターター・スタンダードは廃止。`plan()` の `more` / `page`、上限は `ONCE.max`。アプリや独自の仕組みを作る「カスタム」80万円〜は `pricing.html` / `services.html` に残し、シミュレーターでは扱わない）。同じ金額を `pricing.html`（`#onetime` / `#pages` / `#addon` / 総額の表 / JSON-LD）・`tokushoho.html`・`contact.html`・ブログの費用記事2本にも書いている。
+- 買い切りの「やりたいこと」の画面では、**公開後の更新・保守（つけない／見守り／ライト。`s.keep`）も選べる**（2027-01-02 本人の依頼）。毎月の料金なので、予算には含めない。
+- **買い切りに足す機能と、いっしょに頼めることの金額は `FEATS` / `ASKS`**（2027-01-02 本人の依頼で、時給3,500円×工数から決めた。編集画面4万／インスタ3万／予約3万／ネットショップ10万／レポートと打ち合わせ 月1万。ロゴ3万〜／名刺1万〜／チラシ3万〜／撮影3万〜／文章 1ページ1万〜／Googleマップ1万〜／SNS 月3万〜／広告 月2万〜）。`pricing.html` の `#addon` とオプション一覧にも載せているので、変えるときは両方直す。
+- **月額の「やりたいこと」は、選んだ規模で選べるものだけ押せる**。選べないものは隠さず、灰色と鍵のマークで「プレミアムで選べます」のように見せる（`goalsBySize()`。必要なプランは `needs()` が `FEATS` の番号から決める）。画面の上に選んだ規模と料金を出し、その場で切り替えられる。規模を下げて選べなくなったものは計算から外し、結果の画面でそのことを伝える（`lost`）。ページに分けきれない内容は、トップページに載せる（`c.top`）。
+- 「予算から」の支払い方の画面は、買い切りと月額を **「どんな方に合うか」（`FIT`）と、同じ項目の表（`versus()`）** で対比させる。**この画面では金額を出さず**、月額に「おすすめ」を付ける（本人の希望）。買い切りにも保守を付けられる（2026-12-31 本人の決定。**内容も金額も月額と同じ**で、見守り 5,000円／ライト 9,900円、税別。最低契約期間はなく、1か月単位でやめられる（2027-01-01 本人の決定）。`KEEP()`、選択は `s.keep`。`pricing.html#keep` と同期）。月額の解約時の買い取り料金は未定なので「別途お見積もり」と書く。
+- 結果の画面は、**左に料金と相談ボタンの1枚（`.est-sum`。PC では付いてくる）、右にその料金でやること（`.est-do`：作るページ／つける機能・設定／保守費用の内容（買い切りで保守なしのときは「公開したあと」）／いっしょに頼むこと）、下に注意書き**。スマホは料金が先、やることが後（2027-01-02 本人の希望「余白を生かして、情報を得やすく」で一新）。右側の各欄は `<details>` で閉じておき、押すと開く（2027-01-02 本人の希望。見出しの横にページ数や件数、いっしょに頼むことは足す金額を出す）。項目の（ ）の中は `part()` が小さい説明に分ける。高さの低いノートパソコンでも、料金と相談ボタンはスクロールなしで見えるようにする。**変更ボタン・ほかのプランとの比較・「いつ、いくら払うか」は置かない**（2027-01-02 本人の決定で削除。直すときは、上の質問の一覧か「前の質問に戻る」から）。料金は買い切り・月額とも **「制作費」「保守費用（月額）」「初期費用（設定費）」**を並べる（`r.costs`。本人の希望。**買い切りも、制作費とは別に初期設定費用3万円をもらう（2027-01-01 本人の決定）。「初期費用0円」と書かない**。予算と比べるときは制作費＋初期設定費用で計算する（`ONCE_MIN` / `fit()`）。AI対策だけは金額1つ）。`r.has` のうち公開後に行うものは `AFTER` の正規表現で振り分けるので、`MONTH` / `ALL` の文言を変えたら振り分けも確認する。
+- 「やりたい内容から」の月額の結果は、その内容が入るプランのうち、1年目の費用がいちばん少ないものを出す（`monthly()`）。3年などの**合計金額は出さない**（本人の決定）。初めての人向けなので、専門用語だけの表記は避け、選択肢には `HINT` の説明を付ける。
+- アイコンは **ICOOON MONO**（<https://icooon-mono.com/license/>。商用・加工可、報告不要、素材の再配布と直リンクは禁止）の SVG を `ICON` に埋め込んでいる。足すときも同じサイトから選び、画像ファイルとしては置かない。
+- 結果の「相談する」は `contact.html#plan=…` に飛び、結果の文章を `localStorage` の `Linplan_estimate` で渡して本文に入れる（読んだら消す）。プランの `id` は `contact.html` の `<option value>` と一致させる。
 
 ## Instagram「最新のお知らせ」（GitHub Actions で自動更新）
 
@@ -264,8 +286,8 @@ Works の先頭（`works.html` / `index.html`）に、自社サイトで出た�
 ## SEO / sitemap
 
 - `sitemap.xml` / `robots.txt` はリポジトリルートに配置。新規ページ追加・削除時は `sitemap.xml` の `<urlset>` も更新する。ベース URL は `https://linplan.jp/`。
-- 全 19 ページの `<head>`（`<title>` 直後）に **OGP / Twitter Card / canonical** メタを設置済み。`og:image` / `twitter:image` は `https://linplan.jp/images/ogp.png`（絶対 URL）、`og:url` / canonical はページごとの絶対 URL。**新規ページ追加時は同じ一式を入れる**（`og:title` / `og:description` / URL をそのページ用に差し替える）。
-- JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×6＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
+- 全 20 ページの `<head>`（`<title>` 直後）に **OGP / Twitter Card / canonical** メタを設置済み。`og:image` / `twitter:image` は `https://linplan.jp/images/ogp.png`（絶対 URL）、`og:url` / canonical はページごとの絶対 URL。**新規ページ追加時は同じ一式を入れる**（`og:title` / `og:description` / URL をそのページ用に差し替える）。
+- JSON-LD 構造化データは**主要ページに設置済み**：`index.html`（`ProfessionalService`＋`Person`。`sameAs` に Instagram と GBP（`https://www.google.com/maps?cid=6084748009252929878`））／ `about.html`（`AboutPage`＋`Person`）／ `services.html`（`Service`×3）／ `contact.html`（`ContactPage`）／ `faq.html`（`FAQPage`＝ページ上の全 FAQ と同期）／ `pricing.html`（`Service`＋`Offer`×9（月額4・買い切り3・買い切りの保守2）＝表示中の料金と同期。料金を変えたら必ず直す）／ `blog/index.html`（`Blog`＋`BreadcrumbList`。`blogPost` は一覧の全記事）／ works・pricing・aeo-geo・about・services・contact・faq（`BreadcrumbList`）／ ブログ記事（`Article`、FAQ を含む記事は `FAQPage` も）。**構造化データは該当ページの表示コンテンツと必ず同期させる**（FAQ を増減したら `faq.html` の JSON-LD も更新する）。
 - `<title>` は **全角 30〜32 文字以内**に収める（Google の検索結果でそれ以上は「…」で切られる）。サフィックスの `｜ Linplan` が 9 文字ぶんを占めるので、本文側は 20 文字強が上限。`og:title` と JSON-LD の `headline` は SERP で切られないので、`<h1>` と同じフル表記のままでよい（`<title>` だけ短くする）。
 
 ### GSC「ページにリダイレクトがあります」について（正常・対応不要）

@@ -132,9 +132,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <option value="monthly-premium">プレミアム（月30,000円）</option>
           </optgroup>
           <optgroup label="買い切りプラン">
-            <option value="mini">ミニ（10万円〜）</option>
-            <option value="starter">スターター（35万円〜）</option>
-            <option value="standard">スタンダード（70万円〜）</option>
+            <option value="onetime">ホームページ制作（1ページ10万円〜）</option>
             <option value="custom">カスタム（80万円〜）</option>
           </optgroup>
         </select>
@@ -264,6 +262,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var hs = new URLSearchParams(location.hash.replace(/^#/, ''));
     var param = function (key) { return qs.get(key) || hs.get(key); };
     var plan = param('plan');
+    if (/^(mini|starter|standard)$/.test(plan)) plan = 'onetime';   /* なくしたプランの古いリンク */
     if (plan) { var sel = document.getElementById('plan'); if (sel) sel.value = plan; }
     /* 月額プランを選んだら、予算が未選択のときだけ「月額プラン希望」に合わせる */
     var planSel = document.getElementById('plan'), budgetSel = document.getElementById('budget');
@@ -282,6 +281,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           msg.value = '【気になっている点】\n' + worries.map(function (w) { return '・' + w; }).join('\n') + '\n\n';
         }
         localStorage.removeItem('Linplan_worries');
+      }
+      /* estimate.html（料金シミュレーター）の結果を引き継ぐ */
+      var est = localStorage.getItem('Linplan_estimate');
+      if (est) {
+        var m2 = document.getElementById('message');
+        if (m2) m2.value = est + '\n' + m2.value;
+        localStorage.removeItem('Linplan_estimate');
       }
     } catch (e) {}
     var form = document.getElementById('contactForm');
